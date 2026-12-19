@@ -21,7 +21,7 @@
 
 ## ۱. نقشه کلی: چه چیزی از کجا می‌گذرد
 
-```
+```text
                 HTTPS (443)              HTTP (8080)
   User  ───────────────────►  WAF  ───────────────────►  Server
   (browser/app)   SSL cert on WAF        inside the LAN only
@@ -74,7 +74,7 @@ curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/
 
 در پایان چیزی شبیه این نشان می‌دهد:
 
-```
+```text
 Open:      https://<SERVER-IP>/
 Sign in:   admin / xxxxxxxxxxxxxxxx
 ```
@@ -149,7 +149,7 @@ sudo rm /opt/fubs-meet/data/initial-admin.txt
 3. **فایل زنجیره (Intermediate):** اگر جدا دارید.
 4. «نصب گواهی» را بزنید.
 
-اگر گواهی شما ‎.pfx‎ یا ‎.p12‎ است، اول روی یک کامپیوتر با OpenSSL تبدیلش کنید:
+اگر گواهی شما ‎.pfx‎ یا ‎.p12‎ است، اول روی خود سرور تبدیلش کنید (فایل را با `scp` به سرور ببرید و در همان پوشه اجرا کنید):
 
 ```bash
 openssl pkcs12 -in cert.pfx -clcerts -nokeys -out cert.crt
@@ -219,34 +219,40 @@ openssl pkcs12 -in cert.pfx -cacerts -nokeys -out chain.crt
 
 پورت‌های ۴۴۳ و ۸۰ عمومی به **WAF** می‌روند، نه به سرور.
 
-در Winbox ← New Terminal بزنید. همین دستورها با IPهای واقعی شما در پنل هم هست: **سیستم ← راهنما و برنامه‌ها ← راهنمای تنظیم شبکه**.
+**ساده‌ترین راه:** همین دستورها با IPهای واقعی شما، آماده در پنل هست: **سیستم ← راهنما و برنامه‌ها ← راهنمای تنظیم شبکه**. از همان‌جا کپی کنید و در ترمینال میکروتیک (Winbox ← New Terminal یا SSH به روتر) بچسبانید.
+
+اگر دستی می‌زنید، در هر خط `<PUBLIC-IP>` و `<SERVER-IP>` را عوض کنید. هر خط جداگانه قابل اجراست.
 
 ```
-/ip firewall nat
-add chain=dstnat dst-address=<PUBLIC-IP> protocol=udp dst-port=7882 action=dst-nat to-addresses=<SERVER-IP> to-ports=7882 comment="Meet media udp"
-add chain=dstnat dst-address=<PUBLIC-IP> protocol=tcp dst-port=7881 action=dst-nat to-addresses=<SERVER-IP> to-ports=7881 comment="Meet media tcp"
-add chain=dstnat dst-address=<PUBLIC-IP> protocol=udp dst-port=3478 action=dst-nat to-addresses=<SERVER-IP> to-ports=3478 comment="Meet TURN"
-add chain=dstnat dst-address=<PUBLIC-IP> protocol=tcp dst-port=5349 action=dst-nat to-addresses=<SERVER-IP> to-ports=5349 comment="Meet TURN TLS"
+/ip firewall nat add chain=dstnat dst-address=<PUBLIC-IP> protocol=udp dst-port=7882 action=dst-nat to-addresses=<SERVER-IP> to-ports=7882 comment="Meet media udp"
+```
+
+```
+/ip firewall nat add chain=dstnat dst-address=<PUBLIC-IP> protocol=tcp dst-port=7881 action=dst-nat to-addresses=<SERVER-IP> to-ports=7881 comment="Meet media tcp"
+```
+
+```
+/ip firewall nat add chain=dstnat dst-address=<PUBLIC-IP> protocol=udp dst-port=3478 action=dst-nat to-addresses=<SERVER-IP> to-ports=3478 comment="Meet TURN"
+```
+
+```
+/ip firewall nat add chain=dstnat dst-address=<PUBLIC-IP> protocol=tcp dst-port=5349 action=dst-nat to-addresses=<SERVER-IP> to-ports=5349 comment="Meet TURN TLS"
 ```
 
 ### ۷-۲. کاربران داخل سازمان (Hairpin NAT)
 
-کامپیوترهای داخل شبکه هم صدا و تصویر را به `<PUBLIC-IP>` می‌فرستند. برای اینکه از داخل هم کار کند:
+کامپیوترهای داخل شبکه هم صدا و تصویر را به `<PUBLIC-IP>` می‌فرستند. برای اینکه از داخل هم کار کند (زیرشبکه `192.168.10.0/24` را با LAN خودتان عوض کنید؛ برای هر زیرشبکه یک بار):
 
 ```
-/ip firewall nat
-add chain=srcnat src-address=192.168.10.0/24 dst-address=<SERVER-IP> action=masquerade comment="Meet hairpin"
+/ip firewall nat add chain=srcnat src-address=192.168.10.0/24 dst-address=<SERVER-IP> action=masquerade comment="Meet hairpin"
 ```
-
-زیرشبکه را با LAN خودتان عوض کنید. اگر چند زیرشبکه دارید، برای هر کدام یک خط بزنید.
 
 ### ۷-۳. فایروال
 
 اگر زنجیره forward به‌طور پیش‌فرض رد می‌کند:
 
 ```
-/ip firewall filter
-add chain=forward connection-nat-state=dstnat action=accept place-before=0 comment="allow port forwards"
+/ip firewall filter add chain=forward connection-nat-state=dstnat action=accept place-before=0 comment="allow port forwards"
 ```
 
 ### ۷-۴. هرگز این پورت‌ها را باز نکنید
@@ -292,7 +298,7 @@ add chain=forward connection-nat-state=dstnat action=accept place-before=0 comme
 
 نتیجه خوب:
 
-```
+```text
 ✓ Audio/video connected over direct UDP (best)
 ✓ TURN relay works
 ```
@@ -328,28 +334,34 @@ add chain=forward connection-nat-state=dstnat action=accept place-before=0 comme
 
 ## ۱۰. نصب بدون اینترنت روی سرور
 
-1. روی یک کامپیوتر با اینترنت، از پوشه `release/` این مخزن این فایل‌ها را بگیرید:
-    - همه `fubs-meet-*.part*`
-    - `install.sh`
+اگر سرور به GitHub دسترسی ندارد، روی یک لینوکس دیگرِ دارای اینترنت فایل‌ها را بگیرید و به سرور ببرید.
 
-2. تکه‌ها را به هم بچسبانید.
+**روی لینوکسِ دارای اینترنت:**
 
-در لینوکس یا مک:
+```bash
+mkdir -p ~/meet-offline && cd ~/meet-offline
+```
+
+```bash
+curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/install.sh
+```
+
+```bash
+for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-3.0.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
+```
 
 ```bash
 cat fubs-meet-3.0.0-amd64.tar.gz.part* > fubs-meet-3.0.0-amd64.tar.gz
 ```
 
-در ویندوز (CMD):
-
-```
-copy /b fubs-meet-3.0.0-amd64.tar.gz.part00 + fubs-meet-3.0.0-amd64.tar.gz.part01 fubs-meet-3.0.0-amd64.tar.gz
+```bash
+scp install.sh fubs-meet-3.0.0-amd64.tar.gz <USER>@<SERVER-IP>:~/
 ```
 
-**مرحله ۳:** دو فایل را با WinSCP به سرور ببرید و اجرا کنید:
+**روی سرور** (`<USER>` نام کاربری SSH سرور است):
 
 ```bash
-sudo bash install.sh --image fubs-meet-3.0.0-amd64.tar.gz
+cd ~ && sudo bash install.sh --image fubs-meet-3.0.0-amd64.tar.gz
 ```
 
 ---
