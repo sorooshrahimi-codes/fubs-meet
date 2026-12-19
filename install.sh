@@ -211,7 +211,7 @@ if [ -n "$IMAGE_FILE" ]; then
   VER=$(fubs-meet _load "$IMAGE_FILE" "$sums")
 else
   say "Downloading FUBS Meet"
-  VER=$(FORCE=1 fubs-meet _fetch "$FUBS_VERSION_DEFAULT")
+  VER=$(FORCE=1 fubs-meet _fetch)
 fi
 [ -n "$VER" ] || die "could not load the image"
 
