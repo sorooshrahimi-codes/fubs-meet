@@ -21,13 +21,12 @@
 
 ## ۱. نقشه کلی: چه چیزی از کجا می‌گذرد
 
-```text
-                HTTPS (443)              HTTP (8080)
-  User  ───────────────────►  WAF  ───────────────────►  Server
-  (browser/app)   SSL cert on WAF        inside the LAN only
-
-                Audio/video: UDP 7882 / TCP 7881 / UDP 3478 / TCP 5349
-  User  ───────────────────►  MikroTik  ──(direct dst-nat)──►  Server
+```mermaid
+flowchart RL
+  U["کاربر<br/>مرورگر یا اپ"] -- "HTTPS 443" --> W["WAF<br/>گواهی SSL"]
+  W -- "HTTP 8080، داخل شبکه" --> S["سرور<br/>Ubuntu"]
+  U -- "UDP 7882 · TCP 7881 · UDP 3478 · TCP 5349" --> M["میکروتیک<br/>dst-nat مستقیم"]
+  M --> S
 ```
 
 - **صفحه وب و سیگنالینگ جلسه** (WebSocket روی `/rtc`) از WAF عبور می‌کند.
