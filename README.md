@@ -1,5 +1,7 @@
 # Meet server — private meetings and calls for your organization
 
+**راهنمای کامل فارسی نصب، WAF، HTTPS و میکروتیک: [INSTALL-FA.md](INSTALL-FA.md)**
+
 Video meetings, voice and video calls, screen sharing, a waiting room and an admin panel. Everything runs on **your own server**. Audio and video never leave your network.
 
 ## Install with one command
