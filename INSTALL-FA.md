@@ -12,22 +12,22 @@
 
 | جاگذار | معنی | مثال |
 |---|---|---|
-| `<دامنه>` | آدرسی که کاربران باز می‌کنند | `meeting.aepdco.ir` |
-| `<IP-سرور>` | IP داخلی (LAN) سرور اوبونتو | `192.168.10.50` |
-| `<IP-عمومی>` | IP معتبر روی میکروتیک | `203.0.113.10` |
-| `<IP-WAF>` | IP داخلی WAF که به سرور وصل می‌شود | `192.168.10.5` |
+| `<DOMAIN>` | آدرسی که کاربران باز می‌کنند | `meeting.aepdco.ir` |
+| `<SERVER-IP>` | IP داخلی (LAN) سرور اوبونتو | `192.168.10.50` |
+| `<PUBLIC-IP>` | IP معتبر روی میکروتیک | `203.0.113.10` |
+| `<WAF-IP>` | IP داخلی WAF که به سرور وصل می‌شود | `192.168.10.5` |
 
 ---
 
 ## ۱. نقشه کلی: چه چیزی از کجا می‌گذرد
 
 ```
-                  HTTPS (443)                HTTP (8080)
-  کاربر  ─────────────────────►  WAF  ─────────────────────►  سرور
-  (مرورگر/اپ)    گواهی SSL روی WAF        فقط داخل شبکه
+                HTTPS (443)              HTTP (8080)
+  User  ───────────────────►  WAF  ───────────────────►  Server
+  (browser/app)   SSL cert on WAF        inside the LAN only
 
-                  صدا و تصویر: UDP 7882 / TCP 7881 / UDP 3478 / TCP 5349
-  کاربر  ──────────────────────────►  میکروتیک  ───(dst-nat مستقیم)───►  سرور
+                Audio/video: UDP 7882 / TCP 7881 / UDP 3478 / TCP 5349
+  User  ───────────────────►  MikroTik  ──(direct dst-nat)──►  Server
 ```
 
 - **صفحه وب و سیگنالینگ جلسه** (WebSocket روی `/rtc`) از WAF عبور می‌کند.
@@ -75,7 +75,7 @@ curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/
 در پایان چیزی شبیه این نشان می‌دهد:
 
 ```
-Open:      https://<IP-سرور>/
+Open:      https://<SERVER-IP>/
 Sign in:   admin / xxxxxxxxxxxxxxxx
 ```
 
@@ -89,15 +89,18 @@ sudo fubs-meet password
 
 ## ۴. ورود اول
 
-۱. در مرورگر آدرس `https://<IP-سرور>/` را باز کنید.
-   - مرورگر هشدار گواهی می‌دهد، چون هنوز گواهی خودامضاست. «Advanced ← Proceed» را بزنید.
-۲. با `admin` و رمز بالا وارد شوید.
-۳. از زبانه **حساب کاربری** رمز را عوض کنید.
-۴. فایل رمز اولیه را از روی سرور پاک کنید:
-   ```bash
-   sudo rm /opt/fubs-meet/data/initial-admin.txt
-   ```
-۵. بالای صفحه دکمه «فارسی» زبان را عوض می‌کند.
+1. در مرورگر آدرس `https://<SERVER-IP>/` را باز کنید.
+    - مرورگر هشدار گواهی می‌دهد، چون هنوز گواهی خودامضاست. «Advanced ← Proceed» را بزنید.
+
+2. با `admin` و رمز بالا وارد شوید.
+3. از زبانه **حساب کاربری** رمز را عوض کنید.
+4. بالای صفحه دکمه «فارسی» زبان را عوض می‌کند.
+5. فایل رمز اولیه را از روی سرور پاک کنید (دستور زیر).
+
+```bash
+sudo rm /opt/fubs-meet/data/initial-admin.txt
+```
+
 
 ---
 
@@ -109,8 +112,8 @@ sudo fubs-meet password
 
 | فیلد | مقدار | توضیح |
 |---|---|---|
-| نام دامنه | `<دامنه>` | آدرسی که کاربران باز می‌کنند |
-| آدرس IP عمومی | `<IP-عمومی>` | IP معتبر میکروتیک. اگر خالی بماند، خودکار تشخیص داده می‌شود. بهتر است دستی وارد شود. |
+| نام دامنه | `<DOMAIN>` | آدرسی که کاربران باز می‌کنند |
+| آدرس IP عمومی | `<PUBLIC-IP>` | IP معتبر میکروتیک. اگر خالی بماند، خودکار تشخیص داده می‌شود. بهتر است دستی وارد شود. |
 | گواهی HTTPS | «گواهی خودم» | بخش ۵-۳ را ببینید |
 | پورت HTTPS / HTTP | ۴۴۳ / ۸۰ | تغییر ندهید، مگر سرویس دیگری روی سرور باشد |
 
@@ -120,7 +123,7 @@ sudo fubs-meet password
 |---|---|---|
 | ریورس‌پراکسی / WAF | **روشن** | |
 | پورت HTTP ساده برای پراکسی | `8080` | WAF به این پورت وصل می‌شود |
-| آدرس IP پراکسی / WAF | `<IP-WAF>` | **مهم**: بخش زیر جدول را ببینید |
+| آدرس IP پراکسی / WAF | `<WAF-IP>` | **مهم**: بخش زیر جدول را ببینید |
 | بازدیدکننده‌ها همیشه با HTTPS به پراکسی می‌رسند | **روشن** | بخش زیر جدول را ببینید |
 
 **چرا IP دستگاه WAF مهم است:** سرور فقط از همین IP به هدر `X-Forwarded-For` اعتماد می‌کند.
@@ -141,10 +144,10 @@ sudo fubs-meet password
 
 **روش:** کارت **گواهی SSL** در صفحه **سیستم ← تنظیمات**.
 
-۱. **فایل گواهی:** فایل ‎.crt‎ یا ‎.pem‎ یا ‎.cer‎.
-۲. **فایل کلید خصوصی:** فایل ‎.key‎.
-۳. **فایل زنجیره (Intermediate):** اگر جدا دارید.
-۴. «نصب گواهی» را بزنید.
+1. **فایل گواهی:** فایل ‎.crt‎ یا ‎.pem‎ یا ‎.cer‎.
+2. **فایل کلید خصوصی:** فایل ‎.key‎.
+3. **فایل زنجیره (Intermediate):** اگر جدا دارید.
+4. «نصب گواهی» را بزنید.
 
 اگر گواهی شما ‎.pfx‎ یا ‎.p12‎ است، اول روی یک کامپیوتر با OpenSSL تبدیلش کنید:
 
@@ -175,13 +178,13 @@ openssl pkcs12 -in cert.pfx -cacerts -nokeys -out chain.crt
 
 ## ۶. تنظیمات WAF
 
-یک سایت (Virtual Server / Application) برای `<دامنه>` بسازید:
+یک سایت (Virtual Server / Application) برای `<DOMAIN>` بسازید:
 
 | تنظیم | مقدار | اگر رعایت نشود |
 |---|---|---|
-| گواهی SSL | گواهی معتبر `<دامنه>` | مرورگرها هشدار می‌دهند و دوربین کار نمی‌کند |
-| Backend / Upstream | `http://<IP-سرور>:8080` | سایت باز نمی‌شود |
-| هدر Host | **بدون تغییر عبور کند** (`<دامنه>`) | ورود و همه کارها با خطای «Invalid request» رد می‌شوند |
+| گواهی SSL | گواهی معتبر `<DOMAIN>` | مرورگرها هشدار می‌دهند و دوربین کار نمی‌کند |
+| Backend / Upstream | `http://<SERVER-IP>:8080` | سایت باز نمی‌شود |
+| هدر Host | **بدون تغییر عبور کند** (`<DOMAIN>`) | ورود و همه کارها با خطای «Invalid request» رد می‌شوند |
 | X-Forwarded-For | فرستاده شود (IP واقعی کاربر) | IP همه یکی دیده می‌شود و قفل ورود برای همه فعال می‌شود |
 | X-Forwarded-Proto | `https` (اختیاری، بخش ۵-۲) | — |
 | **WebSocket** | برای مسیر `/rtc` مجاز (هدرهای `Upgrade` و `Connection`) | **صفحه باز می‌شود ولی هیچ جلسه‌ای وصل نمی‌شود** |
@@ -220,19 +223,19 @@ openssl pkcs12 -in cert.pfx -cacerts -nokeys -out chain.crt
 
 ```
 /ip firewall nat
-add chain=dstnat dst-address=<IP-عمومی> protocol=udp dst-port=7882 action=dst-nat to-addresses=<IP-سرور> to-ports=7882 comment="Meet media udp"
-add chain=dstnat dst-address=<IP-عمومی> protocol=tcp dst-port=7881 action=dst-nat to-addresses=<IP-سرور> to-ports=7881 comment="Meet media tcp"
-add chain=dstnat dst-address=<IP-عمومی> protocol=udp dst-port=3478 action=dst-nat to-addresses=<IP-سرور> to-ports=3478 comment="Meet TURN"
-add chain=dstnat dst-address=<IP-عمومی> protocol=tcp dst-port=5349 action=dst-nat to-addresses=<IP-سرور> to-ports=5349 comment="Meet TURN TLS"
+add chain=dstnat dst-address=<PUBLIC-IP> protocol=udp dst-port=7882 action=dst-nat to-addresses=<SERVER-IP> to-ports=7882 comment="Meet media udp"
+add chain=dstnat dst-address=<PUBLIC-IP> protocol=tcp dst-port=7881 action=dst-nat to-addresses=<SERVER-IP> to-ports=7881 comment="Meet media tcp"
+add chain=dstnat dst-address=<PUBLIC-IP> protocol=udp dst-port=3478 action=dst-nat to-addresses=<SERVER-IP> to-ports=3478 comment="Meet TURN"
+add chain=dstnat dst-address=<PUBLIC-IP> protocol=tcp dst-port=5349 action=dst-nat to-addresses=<SERVER-IP> to-ports=5349 comment="Meet TURN TLS"
 ```
 
 ### ۷-۲. کاربران داخل سازمان (Hairpin NAT)
 
-کامپیوترهای داخل شبکه هم صدا و تصویر را به `<IP-عمومی>` می‌فرستند. برای اینکه از داخل هم کار کند:
+کامپیوترهای داخل شبکه هم صدا و تصویر را به `<PUBLIC-IP>` می‌فرستند. برای اینکه از داخل هم کار کند:
 
 ```
 /ip firewall nat
-add chain=srcnat src-address=192.168.10.0/24 dst-address=<IP-سرور> action=masquerade comment="Meet hairpin"
+add chain=srcnat src-address=192.168.10.0/24 dst-address=<SERVER-IP> action=masquerade comment="Meet hairpin"
 ```
 
 زیرشبکه را با LAN خودتان عوض کنید. اگر چند زیرشبکه دارید، برای هر کدام یک خط بزنید.
@@ -256,8 +259,8 @@ add chain=forward connection-nat-state=dstnat action=accept place-before=0 comme
 
 | کجا | رکورد | مقدار |
 |---|---|---|
-| DNS عمومی | `<دامنه>` A | IP عمومی‌ای که به **WAF** می‌رسد |
-| DNS داخلی (اختیاری) | `<دامنه>` A | IP داخلی **WAF** (نه سرور) |
+| DNS عمومی | `<DOMAIN>` A | IP عمومی‌ای که به **WAF** می‌رسد |
+| DNS داخلی (اختیاری) | `<DOMAIN>` A | IP داخلی **WAF** (نه سرور) |
 
 اگر در DNS داخلی نام را مستقیم به سرور بدهید:
 
@@ -273,18 +276,19 @@ add chain=forward connection-nat-state=dstnat action=accept place-before=0 comme
 
 **سیستم ← عیب‌یاب**:
 
-۱. **بررسی دوباره** را بزنید. این موارد بررسی می‌شوند:
-   - سرویس‌ها و پورت‌ها
-   - DNS و گواهی
-   - عبور WebSocket از WAF
-   - TURN
-   - CPU و دیسک
-   - قطعی‌های ۲۴ ساعت گذشته
+1. **بررسی دوباره** را بزنید. این موارد بررسی می‌شوند:
+    - سرویس‌ها و پورت‌ها
+    - DNS و گواهی
+    - عبور WebSocket از WAF
+    - TURN
+    - CPU و دیسک
+    - قطعی‌های ۲۴ ساعت گذشته
 
-   مشکل‌ها به ترتیب اهمیت می‌آیند، هر کدام با علت و راه حل.
-۲. روی یک **گوشی با اینترنت همراه** (وای‌فای خاموش) وارد پنل شوید و **آزمایش از همین دستگاه** را بزنید.
-   - مثل یک جلسه واقعی وصل می‌شود، یک بار مستقیم و یک بار از راه TURN.
-   - این آزمایش دقیق‌ترین تصویر از دید کاربر بیرونی است.
+    مشکل‌ها به ترتیب اهمیت می‌آیند، هر کدام با علت و راه حل.
+
+2. روی یک **گوشی با اینترنت همراه** (وای‌فای خاموش) وارد پنل شوید و **آزمایش از همین دستگاه** را بزنید.
+    - مثل یک جلسه واقعی وصل می‌شود، یک بار مستقیم و یک بار از راه TURN.
+    - این آزمایش دقیق‌ترین تصویر از دید کاربر بیرونی است.
 
 نتیجه خوب:
 
@@ -297,7 +301,7 @@ add chain=forward connection-nat-state=dstnat action=accept place-before=0 comme
 
 | علامت | علت | راه حل |
 |---|---|---|
-| سایت باز نمی‌شود | backend در WAF غلط است یا پورت ۸۰۸۰ بسته است | backend را `http://<IP-سرور>:8080` بگذارید و پراکسی را در پنل روشن کنید |
+| سایت باز نمی‌شود | backend در WAF غلط است یا پورت ۸۰۸۰ بسته است | backend را `http://<SERVER-IP>:8080` بگذارید و پراکسی را در پنل روشن کنید |
 | سایت باز می‌شود ولی ورود خطای «Invalid request» می‌دهد | WAF هدر Host را عوض می‌کند | Host را بدون تغییر عبور دهید |
 | «Too many attempts» برای همه | IP دستگاه WAF در پنل وارد نشده | بخش ۵-۲ |
 | جلسه وصل نمی‌شود (Connecting…) | WebSocket روی `/rtc` در WAF بسته است | بخش ۶ |
@@ -324,24 +328,29 @@ add chain=forward connection-nat-state=dstnat action=accept place-before=0 comme
 
 ## ۱۰. نصب بدون اینترنت روی سرور
 
-۱. روی یک کامپیوتر با اینترنت، از پوشه `release/` این مخزن این فایل‌ها را بگیرید:
-   - همه `fubs-meet-*.part*`
-   - `install.sh`
-۲. تکه‌ها را به هم بچسبانید.
+1. روی یک کامپیوتر با اینترنت، از پوشه `release/` این مخزن این فایل‌ها را بگیرید:
+    - همه `fubs-meet-*.part*`
+    - `install.sh`
 
-   در لینوکس یا مک:
-   ```bash
-   cat fubs-meet-3.0.0-amd64.tar.gz.part* > fubs-meet-3.0.0-amd64.tar.gz
-   ```
+2. تکه‌ها را به هم بچسبانید.
 
-   در ویندوز (CMD):
-   ```
-   copy /b fubs-meet-3.0.0-amd64.tar.gz.part00 + fubs-meet-3.0.0-amd64.tar.gz.part01 fubs-meet-3.0.0-amd64.tar.gz
-   ```
-۳. دو فایل را با WinSCP به سرور ببرید و اجرا کنید:
-   ```bash
-   sudo bash install.sh --image fubs-meet-3.0.0-amd64.tar.gz
-   ```
+در لینوکس یا مک:
+
+```bash
+cat fubs-meet-3.0.0-amd64.tar.gz.part* > fubs-meet-3.0.0-amd64.tar.gz
+```
+
+در ویندوز (CMD):
+
+```
+copy /b fubs-meet-3.0.0-amd64.tar.gz.part00 + fubs-meet-3.0.0-amd64.tar.gz.part01 fubs-meet-3.0.0-amd64.tar.gz
+```
+
+**مرحله ۳:** دو فایل را با WinSCP به سرور ببرید و اجرا کنید:
+
+```bash
+sudo bash install.sh --image fubs-meet-3.0.0-amd64.tar.gz
+```
 
 ---
 
@@ -349,7 +358,7 @@ add chain=forward connection-nat-state=dstnat action=accept place-before=0 comme
 
 | دستگاه | روش |
 |---|---|
-| اندروید | از `https://<دامنه>/download/FUBS-Meet.apk` دانلود و نصب کنید. لینک در پنل هم هست: **سیستم ← راهنما و برنامه‌ها**. بار اول آدرس سرور را می‌پرسد: `<دامنه>`. بعداً از زبانه حساب قابل تغییر است. |
+| اندروید | از `https://<DOMAIN>/download/FUBS-Meet.apk` دانلود و نصب کنید. لینک در پنل هم هست: **سیستم ← راهنما و برنامه‌ها**. بار اول آدرس سرور را می‌پرسد: `<DOMAIN>`. بعداً از زبانه حساب قابل تغییر است. |
 | آیفون / آیپد | در Safari آدرس را باز کنید ← Share ← Add to Home Screen. از آیکون باز کنید و اجازه اعلان بدهید تا تماس زنگ بخورد. |
 | کامپیوتر | Chrome، Edge، Firefox یا Safari. Chrome و Edge از نوار آدرس امکان «نصب برنامه» دارند. |
 
