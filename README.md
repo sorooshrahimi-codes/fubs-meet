@@ -1,133 +1,124 @@
-# FUBS Meet: server
+# Meet server — private meetings and calls for your organization
 
-Private calls and meetings for your organization on your own server: web, iPhone/iPad (Home Screen app), Android, audio and video calls, meetings with a waiting room, screen sharing, chat, and your company's name, logo and icon.
+Video meetings, voice and video calls, screen sharing, a waiting room and an admin panel. Everything runs on **your own server**. Audio and video never leave your network.
 
-[فارسی](#فارسی)
+## Install with one command
 
-## Install
-
-On a fresh **Ubuntu** (22.04 or later) or **Debian** server (x86_64) with internet access:
+On an Ubuntu 22.04 / 24.04 server (x86_64, 4 CPU cores, 4 GB RAM, 20 GB disk):
 
 ```bash
-curl -fsSL https://github.com/sorooshrahimi-codes/fubs-meet/releases/latest/download/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/install.sh | sudo bash
 ```
 
 The installer:
-- installs Docker if needed
-- downloads the image and checks its sha256
-- tunes UDP buffers and opens the ports in ufw if it is on
+
+- installs Docker
+- downloads the server and checks its checksum
+- opens the ports in ufw
 - starts the server
 
-When it finishes, it prints the address and the first sign-in (`admin` and a random password).
+When it finishes, it prints the address and the admin password. Then open `https://<server IP>/` and sign in as `admin`. Everything else is set in **System** inside the web panel:
 
-Open `https://<server IP>/`, sign in, and change the password (Account). Then go to **System**:
-- **Company branding**: your name, logo and app icon.
-- **Server**: domain, public IP, HTTPS (self-signed, Let's Encrypt or your own certificate), reverse proxy/WAF, ports, TURN and capacity.
-- **Network setup guide**: DNS, port forwarding (ready-to-paste MikroTik commands), WAF backend and firewall, built from your settings.
+- **Troubleshooter:** checks ports, DNS, the certificate and the WAF path, and lists the causes of disconnects.
+- **Logs:** searchable, by category.
+- **Settings:** domain, certificate, ports and company branding.
+- **Help & apps:** the Android app download, commands and WAF steps.
 
-## Server size
+## Ports
 
-| People at once | vCPU | RAM | Disk | Bandwidth |
-|---|---|---|---|---|
-| up to 10 | 2 | 4 GB | 20 GB | 50 Mbit/s |
-| 10–20 | 4 | 8 GB | 20 GB | 100 Mbit/s |
+| Port | Protocol | Purpose | Where |
+|---|---|---|---|
+| 443 | TCP | Web pages and meeting signalling (HTTPS, WebSocket `/rtc`) | Router → server, or through the WAF |
+| 80 | TCP | Redirect to HTTPS, Let's Encrypt | Router → server, or through the WAF |
+| 8080 | TCP | Plain HTTP from the WAF (only in WAF mode) | WAF → server (LAN only) |
+| **7882** | **UDP** | Audio and video (main path) | **Router → server directly, never through the WAF** |
+| **7881** | **TCP** | Audio and video when UDP is blocked | **Router → server directly** |
+| **3478** | **UDP** | TURN relay for strict networks | **Router → server directly** |
+| 5349 | TCP | TURN over TLS (optional, needs a certificate installed on the server) | Router → server directly |
 
-Video uses the server's upload most: about 1.5–2.5 Mbit/s for each person who receives each video.
+Never forward 3000, 7880 or 2019: they are internal and listen on 127.0.0.1 only.
 
-## Ports (defaults, changeable in the panel)
+## Behind a WAF that holds the SSL certificate
 
-| Port | Use | Through a WAF? |
-|---|---|---|
-| 443/tcp | web and meeting signalling (WebSocket) | yes |
-| 80/tcp | Let's Encrypt, redirect to HTTPS | yes |
-| 7882/udp | audio and video | no, forward directly |
-| 7881/tcp | audio and video when UDP is blocked | no, forward directly |
-| 3478/udp | TURN relay | no, forward directly |
-| 5349/tcp | TURN over TLS (needs a trusted certificate) | no, forward directly |
+1. In the panel go to **System → Settings** and turn on *Reverse proxy / WAF*. Plain HTTP port: `8080`. Add the WAF IP under *WAF / proxy IP addresses*.
+2. On the WAF:
+   - set the backend to `http://<server LAN IP>:8080`
+   - send `X-Forwarded-For` and `X-Forwarded-Proto`
+   - **allow WebSocket on `/rtc`**
+   - set the idle timeout to at least 120 s
+   - allow request bodies of at least 1 MB
+   - do not cache `/` or `/rtc`
+   - turn off bot or JavaScript challenges for `/rtc` and for `POST /`
+3. On the router (MikroTik), forward UDP 7882, TCP 7881 and UDP 3478 from the public IP **directly** to the server. The panel shows the exact MikroTik commands.
+4. Go to **System → Troubleshooter**, press *Check again*, then press *Test from this device* on a phone using mobile data.
+
+## Apps
+
+- **Android:** download it from the server itself at `https://<your address>/download/FUBS-Meet.apk`. The link is also under **Help & apps**, and the file is in [`release/`](release/). The app asks for the server address and lets you change it later.
+- **iPhone / iPad:** open the address in Safari, tap Share, then *Add to Home Screen*.
+- **Computers:** any modern browser.
 
 ## Commands
 
+```bash
+sudo fubs-meet status
 ```
-sudo fubs-meet status             version and health
-sudo fubs-meet info               address and first sign-in
-sudo fubs-meet logs               follow the log
-sudo fubs-meet password [user]    new random password (default: admin)
-sudo fubs-meet update             back up, then install the latest version
-sudo fubs-meet rollback <version> go back to an earlier version
-sudo fubs-meet backup | backups   make / list database backups (kept: 14, nightly at 03:30)
-sudo fubs-meet restore <file>     restore a backup
-sudo fubs-meet uninstall          remove the container (data stays)
-```
-
-Data, settings, certificates and backups are kept in `/opt/fubs-meet/data`.
-
-## Without access to GitHub
-
-1. Download `install.sh`, `SHA256SUMS` and `fubs-meet-<version>-amd64.tar.gz` from [Releases](https://github.com/sorooshrahimi-codes/fubs-meet/releases).
-2. Copy them into one folder on the server.
-3. Run:
 
 ```bash
-sudo bash install.sh --image fubs-meet-<version>-amd64.tar.gz
+sudo fubs-meet logs
 ```
 
-To update later:
-
 ```bash
-sudo fubs-meet update --image fubs-meet-<version>-amd64.tar.gz
+sudo fubs-meet password
 ```
 
-Or put the files on an internal web server and install with:
+```bash
+sudo fubs-meet backup
+```
 
 ```bash
-curl -fsSL http://<mirror>/install.sh | sudo FUBS_MIRROR=http://<mirror>/ bash
+sudo fubs-meet update
+```
+
+`status` checks that the server is running and `logs` shows its output. `password` creates a new admin password. `backup` saves the database. `update` backs up and installs the newest version; `sudo fubs-meet rollback` goes back. Data is kept in `/opt/fubs-meet/data`.
+
+**Server without internet:** download every `release/fubs-meet-*.part*` file. Join the parts in order with `cat fubs-meet-3.0.0-amd64.tar.gz.part* > fubs-meet-3.0.0-amd64.tar.gz`. Copy that file and `install.sh` to the server, then run:
+
+```bash
+sudo bash install.sh --image fubs-meet-3.0.0-amd64.tar.gz
 ```
 
 ---
 
-<div dir="rtl">
+## نصب با یک دستور (فارسی)
 
-## فارسی
-
-**FUBS Meet** سرویس تماس و جلسه خصوصی سازمان شما، روی سرور خودتان است. روی وب، آیفون/آیپد (برنامه صفحه اصلی) و اندروید کار می‌کند. نام، لوگو و آیکون سازمان خودتان را می‌گیرد.
-
-### نصب
-
-روی سرور Ubuntu (۲۲٫۰۴ یا بالاتر) یا Debian (x86_64) با اینترنت اجرا کنید:
-
-</div>
+روی سرور Ubuntu (۴ هسته، ۴ گیگ رم) این را بزنید:
 
 ```bash
-curl -fsSL https://github.com/sorooshrahimi-codes/fubs-meet/releases/latest/download/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/install.sh | sudo bash
 ```
 
-<div dir="rtl">
+در پایان، آدرس و رمز کاربر `admin` نمایش داده می‌شود. بقیه کارها در پنل وب، بخش **سیستم**، انجام می‌شود:
 
-نصب‌کننده Docker را (اگر نباشد) نصب می‌کند، ایمیج را دانلود و sha256 آن را بررسی می‌کند و سرویس را بالا می‌آورد. در پایان آدرس و نام کاربری و رمز اولیه مدیر (`admin`) را نشان می‌دهد.
+- **عیب‌یاب:** پورت‌ها، DNS، گواهی و مسیر WAF را بررسی می‌کند و علت قطعی‌ها را به ترتیب اهمیت نشان می‌دهد.
+- **لاگ‌ها:** دسته‌بندی‌شده، با جستجو و فیلتر.
+- **تنظیمات:** دامنه، گواهی SSL، پورت‌ها و برند سازمان.
+- **راهنما و برنامه‌ها:** دانلود اپ اندروید و دستورها.
 
-بعد از ورود، رمز را از بخش «حساب» عوض کنید. سپس به بخش «سیستم» بروید:
-- **برند سازمان:** نام، لوگو و آیکون.
-- **سرور:** دامنه، IP عمومی، HTTPS، پراکسی/WAF، پورت‌ها و ظرفیت.
-- **راهنمای تنظیم شبکه:** دقیقاً می‌گوید روی DNS، میکروتیک (دستورهای آماده)، WAF و فایروال چه تنظیم کنید.
+**پورت‌هایی که باید باز باشند:**
 
-### منابع سرور
+- وب:
+  - ۴۴۳ و ۸۰ از راه WAF.
+  - اگر WAF گواهی را نگه می‌دارد، WAF به پورت ۸۰۸۰ سرور وصل می‌شود.
+- صدا و تصویر: روی میکروتیک **مستقیم** به سرور فوروارد شوند، نه از راه WAF.
+  - UDP 7882
+  - TCP 7881
+  - UDP 3478
+  - TCP 5349 (اختیاری)
 
-- تا ۱۰ نفر هم‌زمان: ۲ هسته، ۴ گیگ رم، ۲۰ گیگ دیسک، ۵۰ مگابیت.
-- ۱۰ تا ۲۰ نفر: ۴ هسته، ۸ گیگ رم، ۱۰۰ مگابیت.
+**روی WAF این‌ها لازم است:**
 
-### به‌روزرسانی و پشتیبان
-
-- به‌روزرسانی: `sudo fubs-meet update`. پیش از به‌روزرسانی خودکار پشتیبان می‌گیرد.
-- پشتیبان: هر شب خودکار انجام می‌شود و ۱۴ نسخه آخر نگه داشته می‌شود.
-- بازگردانی: `sudo fubs-meet restore <file>`.
-- همه داده‌ها در `/opt/fubs-meet/data` هستند.
-
-### بدون دسترسی به GitHub
-
-فایل‌های Release (`install.sh`، `SHA256SUMS` و ایمیج) را روی سرور کپی کنید و اجرا کنید:
-
-</div>
-
-```bash
-sudo bash install.sh --image fubs-meet-<version>-amd64.tar.gz
-```
+- وب‌سوکت روی `/rtc` باز باشد.
+- idle timeout دست‌کم ۱۲۰ ثانیه باشد.
+- هدر `X-Forwarded-For` فرستاده شود.
+- `/rtc` کش نشود.

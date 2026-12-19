@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # FUBS Meet server installer for Ubuntu/Debian (amd64).
 #
-#   curl -fsSL https://github.com/sorooshrahimi-codes/fubs-meet/releases/latest/download/install.sh | sudo bash
+#   curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/install.sh | sudo bash
 #
 # Options (environment variables or flags):
 #   --image <file.tar.gz>   install from a downloaded image (no internet needed for the image)
@@ -73,10 +73,21 @@ die() { printf '\033[1;31mError:\033[0m %s\n' "$*" >&2; exit 1; }
 [ "$(id -u)" = 0 ] || die "run with sudo"
 
 current() { docker inspect -f '{{.Config.Image}}' $NAME 2>/dev/null | sed 's/^fubs-meet://' || true; }
-url() { # file [version]
+url() { # file [version]: the newest release lives in the release/ folder of the public repository
   if [ -n "$MIRROR" ]; then echo "${MIRROR%/}/$1"
-  elif [ -n "${2:-}" ]; then echo "https://github.com/$REPO/releases/download/v$2/$1"
-  else echo "https://github.com/$REPO/releases/latest/download/$1"; fi
+  elif [ -n "${2:-}" ]; then echo "https://raw.githubusercontent.com/$REPO/v$2/release/$1"
+  else echo "https://raw.githubusercontent.com/$REPO/main/release/$1"; fi
+}
+download() { # file version dest: whole file, or its parts listed in <file>.parts (GitHub keeps files under 100 MB)
+  local list
+  if ! list=$(curl -fsSL --retry 3 "$(url "$1.parts" "$2")" 2>/dev/null); then
+    curl -fL --retry 3 --progress-bar -o "$3" "$(url "$1" "$2")" >&2; return
+  fi
+  : > "$3"
+  for p in $list; do
+    printf '  %s\n' "$p" >&2
+    curl -fL --retry 5 --progress-bar "$(url "$p" "$2")" >> "$3" || return 1
+  done
 }
 run() { # version
   docker rm -f $NAME >/dev/null 2>&1 || true
@@ -108,7 +119,7 @@ fetch() { # [version] -> prints version; leaves the image loaded
   local ver=${file#fubs-meet-}; ver=${ver%-amd64.tar.gz}
   if [ "$ver" = "$(current)" ] && [ "${FORCE:-}" != 1 ]; then echo "$ver"; return; fi
   printf 'Downloading %s …\n' "$file" >&2
-  curl -fL --retry 3 --progress-bar -o "$tmp/$file" "$(url "$file" "$ver")" >&2 || die "download failed"
+  download "$file" "${1:-}" "$tmp/$file" || die "download failed (GitHub blocked? use FUBS_MIRROR or --image)"
   load_image "$tmp/$file" "$tmp/SHA256SUMS" >/dev/null
   echo "$ver"
 }
@@ -126,7 +137,7 @@ show_access() {
     echo "  Sign in:   $(sed -n 's/^username: //p' "$DIR/data/initial-admin.txt") / $(sed -n 's/^password: //p' "$DIR/data/initial-admin.txt")"
     echo "             change the password after signing in (Account), then: sudo rm $DIR/data/initial-admin.txt"
   fi
-  echo "  Settings:  System → Server (domain, public IP, HTTPS, ports, network guide)"
+  echo "  Then:      System → Troubleshooter, Logs, Settings (domain, HTTPS, ports), Help & apps"
   echo
 }
 
