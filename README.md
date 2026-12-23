@@ -46,7 +46,7 @@ Video meetings and calls for your organization, on your own server. [English bel
 
 ## ۳۰ روز رایگان، با همهٔ امکانات
 
-- بعد از نصب، دورهٔ ۳۰ روزه خودکار شروع می‌شود. ثبت‌نام و کلید لازم نیست.
+- بعد از نصب، مالک در اولین ورود ایمیل و نام سازمان را ثبت می‌کند و ۳۰ روز همان لحظه شروع می‌شود.
 - همهٔ امکانات باز است و روزهای باقی‌مانده بالای پنل نوشته می‌شود.
 - برای ادامه، یک فایل لایسنس در پنل وارد می‌کنید. اطلاعات شما سر جایش می‌ماند.
 
@@ -65,7 +65,7 @@ curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/
 ## حریم خصوصی
 
 - جلسه‌ها، حساب‌ها و گزارش‌ها روی سرور شما می‌مانند.
-- لایسنس روی خود سرور بررسی می‌شود و به اینترنت نیاز ندارد.
+- فقط شروع دورهٔ رایگان و وارد کردن کلید به اینترنت نیاز دارد. ایمیل، نام سازمان، شناسه و نسخهٔ سرور فرستاده می‌شود؛ از جلسه‌ها و حساب‌ها چیزی ارسال نمی‌شود.
 - سرور برای دیدن نسخهٔ جدید به GitHub سر می‌زند. زنگ تماس وقتی برنامه بسته است، از سرویس اعلان مرورگر یا گوشی می‌گذرد.
 - مشاهدهٔ جلسه توسط مالک از ابتدا خاموش است. اگر روشن شود، همه اطلاعیه می‌بینند. تماس مستقیم قابل مشاهده نیست.
 - رمزها و متن پیام‌ها در گزارش رویدادها نوشته نمی‌شوند.
@@ -86,7 +86,9 @@ FUBS Meet gives your organization its own meeting and calling service, under its
 
 ### Free for 30 days, with every feature
 
-The trial starts by itself after installation, and the panel shows the days left. To continue, import a license file under **System → License**. When a trial or license ends, new meetings and calls stop. The owner can still sign in to import a license, and all data stays.
+At the first sign-in the owner registers an email address and the organization's name, and the 30 days start right away. The server needs internet access for this. It sends those two, the server ID and the version, and nothing about meetings or accounts. A server without internet access is activated with a license file.
+
+The panel shows the days left. To continue, enter a license key or import a license file under **System → License**. When a trial or license ends, new meetings and calls stop. The owner can still sign in to import a license, and all data stays.
 
 ### Install
 

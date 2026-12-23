@@ -360,21 +360,21 @@ curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/i
 ```
 
 ```bash
-for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-3.3.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
+for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-3.4.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
 ```
 
 ```bash
-cat fubs-meet-3.3.0-amd64.tar.gz.part* > fubs-meet-3.3.0-amd64.tar.gz
+cat fubs-meet-3.4.0-amd64.tar.gz.part* > fubs-meet-3.4.0-amd64.tar.gz
 ```
 
 ```bash
-scp install.sh fubs-meet-3.3.0-amd64.tar.gz <USER>@<SERVER-IP>:~/
+scp install.sh fubs-meet-3.4.0-amd64.tar.gz <USER>@<SERVER-IP>:~/
 ```
 
 **روی سرور** (`<USER>` نام کاربری SSH سرور است):
 
 ```bash
-cd ~ && sudo bash install.sh --image fubs-meet-3.3.0-amd64.tar.gz
+cd ~ && sudo bash install.sh --image fubs-meet-3.4.0-amd64.tar.gz
 ```
 
 ---
@@ -442,8 +442,8 @@ curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/
 
 ## ۱۲-۳. لایسنس
 
-- بعد از نصب، ۳۰ روز با همه امکانات رایگان است و روزهای باقی‌مانده بالای پنل دیده می‌شود.
-- برای ادامه: **سیستم ← لایسنس**، کپی شناسه سرور، و وارد کردن فایل لایسنس.
+- در اولین ورود، مالک ایمیل و نام سازمان را ثبت می‌کند و ۳۰ روز رایگان با همه امکانات شروع می‌شود. سرور باید بتواند با HTTPS به اینترنت وصل شود؛ اگر نمی‌تواند، از فروشنده فایل لایسنس بگیرید.
+- برای ادامه: **سیستم ← لایسنس** و وارد کردن کلید؛ یا کپی شناسه سرور و وارد کردن فایل لایسنس.
 - ماشین مجازی را با همان UUID و همان MAC کارت شبکه نگه دارید؛ لایسنس به این دو وصل است.
 - شرح کامل: [لایسنس و دوره رایگان](LICENSE-GUIDE-FA.md)
 
