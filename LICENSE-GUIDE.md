@@ -55,3 +55,6 @@ A warning appears 14 days before the end. Enter the new key or file as before. T
 **"This license is for another server."** Copy the ID from this server's license page and send it to your vendor.
 
 **"The server's clock was set back."** Correct the server's date and time.
+
+---
+FUBS Meet 3.9.0

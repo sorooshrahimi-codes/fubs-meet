@@ -210,17 +210,17 @@ curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/i
 ```
 
 ```bash
-for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-3.8.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
+for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-3.9.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
 ```
 
 ```bash
-cat fubs-meet-3.8.0-amd64.tar.gz.part* > fubs-meet-3.8.0-amd64.tar.gz
+cat fubs-meet-3.9.0-amd64.tar.gz.part* > fubs-meet-3.9.0-amd64.tar.gz
 ```
 
 Copy `install.sh` and the `.tar.gz` file to the server. Docker must already be installed there. Then run in that folder:
 
 ```bash
-sudo bash install.sh --image fubs-meet-3.8.0-amd64.tar.gz
+sudo bash install.sh --image fubs-meet-3.9.0-amd64.tar.gz
 ```
 
 Ask your vendor for a license file: the online trial needs the internet ([License guide](LICENSE-GUIDE.md)).
@@ -255,3 +255,6 @@ Ask your vendor for a license file: the online trial needs the internet ([Licens
 - [ ] Troubleshooter shows nothing critical
 - [ ] Device test from a phone on mobile data succeeds
 - [ ] Test meeting held
+
+---
+FUBS Meet 3.9.0
