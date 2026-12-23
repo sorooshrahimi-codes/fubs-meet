@@ -36,7 +36,8 @@ Video meetings and calls for your organization, on your own server. [English bel
 **مدیریت سازمان**
 - سه نقش مالک، مدیر و کاربر
 - برند سازمان: نام، لوگو و آیکون خودتان
-- دیدن جلسه‌های زنده و کیفیت اتصال افراد
+- داشبورد زندهٔ مالک: همهٔ جلسه‌ها در یک صفحه، کیفیت اتصال هر نفر و کنترل از راه دور
+- مشاهدهٔ جلسهٔ گروهی توسط مالک، با اطلاعیه به کاربران و ثبت هر بار استفاده
 - عیب‌یاب خودکار که علت مشکل و راه حل را می‌گوید
 - گزارش رویدادها و اعلان ایمیلی با قانون‌های دلخواه
 - پشتیبان‌گیری هرشب، و به‌روزرسانی از داخل پنل با بازگشت خودکار
@@ -66,6 +67,7 @@ curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/
 - جلسه‌ها، حساب‌ها و گزارش‌ها روی سرور شما می‌مانند.
 - لایسنس روی خود سرور بررسی می‌شود و به اینترنت نیاز ندارد.
 - سرور برای دیدن نسخهٔ جدید به GitHub سر می‌زند. زنگ تماس وقتی برنامه بسته است، از سرویس اعلان مرورگر یا گوشی می‌گذرد.
+- مشاهدهٔ جلسه توسط مالک از ابتدا خاموش است. اگر روشن شود، همه اطلاعیه می‌بینند. تماس مستقیم قابل مشاهده نیست.
 - رمزها و متن پیام‌ها در گزارش رویدادها نوشته نمی‌شوند.
 
 </div>
@@ -79,7 +81,7 @@ FUBS Meet gives your organization its own meeting and calling service, under its
 - **Meetings:** scheduling, invitation links, guests without accounts, waiting room, screen sharing, chat, raised hands and reactions
 - **Calls:** direct voice and video calls that ring on phones even when the app is closed
 - **Host controls:** mute everyone and allow people to speak, turn cameras off, lock, remove, spotlight, hand over
-- **Administration:** owner, admin and user roles, your branding, live meetings, troubleshooter, event log, email alerts, nightly backups, updates from the panel
+- **Administration:** owner, admin and user roles, your branding, a live dashboard with remote control (the owner can observe group meetings only while everyone is shown a notice, and each use is recorded), troubleshooter, event log, email alerts, nightly backups, updates from the panel
 - **Devices:** desktop browsers, Android, iPhone and iPad, in English and Persian
 
 ### Free for 30 days, with every feature

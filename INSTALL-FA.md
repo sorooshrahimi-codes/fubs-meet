@@ -360,21 +360,21 @@ curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/i
 ```
 
 ```bash
-for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-3.2.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
+for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-3.3.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
 ```
 
 ```bash
-cat fubs-meet-3.2.0-amd64.tar.gz.part* > fubs-meet-3.2.0-amd64.tar.gz
+cat fubs-meet-3.3.0-amd64.tar.gz.part* > fubs-meet-3.3.0-amd64.tar.gz
 ```
 
 ```bash
-scp install.sh fubs-meet-3.2.0-amd64.tar.gz <USER>@<SERVER-IP>:~/
+scp install.sh fubs-meet-3.3.0-amd64.tar.gz <USER>@<SERVER-IP>:~/
 ```
 
 **روی سرور** (`<USER>` نام کاربری SSH سرور است):
 
 ```bash
-cd ~ && sudo bash install.sh --image fubs-meet-3.2.0-amd64.tar.gz
+cd ~ && sudo bash install.sh --image fubs-meet-3.3.0-amd64.tar.gz
 ```
 
 ---
