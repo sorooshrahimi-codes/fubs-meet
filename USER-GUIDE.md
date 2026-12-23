@@ -46,7 +46,7 @@ Guests need no account. With a waiting room, wait until the host lets you in.
 - **Screen sharing:** on computers and in the Android app. iPhone and iPad cannot share the screen.
 - **Layout:** grid or speaker view, people per page, hide your own picture.
 - **Chat:** messages to everyone in the meeting.
-- **Effects** (gear button before joining, **Layout** > **Effects** in the meeting): blur or replace the background, remove noise, better light, keep your face in the middle, raise your hand with an open palm. If the background effect fails, your camera turns off, so that your room is not shown.
+- **Effects** (gear button before joining, **Layout** > **Effects** in the meeting): blur or replace the background, remove noise, better light, keep your face in the middle, raise your hand with an open palm. If the background effect fails, your camera turns off, so that your room is not shown. On a slow connection the program may offer to blur the background: the picture then needs less data and stays smoother. The server can do this work for your device; your own small picture then shows what the others see.
 
 On iPhone and iPad keep the meeting on the screen. The call pauses while another app is open.
 
@@ -105,7 +105,7 @@ Check the law on informing employees before you turn observing on.
 | Logs | Events with search, filters and export |
 | Quick setup | Hardware found, what was set for it, what you can add; set everything up with a few questions |
 | Network | Address, certificate, proxy, ports. Usual values are folded under **Customize**; each setting shows a suggestion and its risk |
-| Meetings | Number of meetings and people, picture quality; effects and their strength; upload budget with a live graph; video formats; use and need of processor, memory and upload; overload guard |
+| Meetings | Number of meetings and people, picture quality; effects and their strength; what the server takes over; upload budget with a live graph; video formats; use and need of processor, memory and upload; overload guard |
 | Appearance | Name, logo and icon; colors; languages; the standard layout and its lock |
 | Notifications | Email rules, mail server, password reset by email |
 | Storage | What uses the disk, when it will be full, cleanup, backups, how long things are kept |
@@ -126,4 +126,4 @@ Check the law on informing employees before you turn observing on.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 3.9.0
+FUBS Meet 3.10.0

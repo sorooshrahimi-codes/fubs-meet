@@ -40,6 +40,7 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 | **Ready at first start** | Looks at the server's hardware and chooses matching settings; a few plain questions do the rest. Every setting shows a suggestion and the risk of another choice |
 | **Overload guard** | Shows what processor, memory and internet line carry, and protects running meetings before they are full |
 | **Effects** | Decide for each effect whether it is automatic, on, chosen by people or not available, and how strong |
+| **Server help** | The server takes over effects and picture work, first for phones and weak computers, so that calls run smoothly there. When it is full, strong computers do their own part again. Automatic, by hand or off, with a limit |
 | **Upload budget** | One limit for the internet line, shared fairly. When it is near, small pictures save first; sound is never limited. Works in running meetings too, with a live graph |
 | **Video formats** | Chooses the most economical format every device in the meeting can play; can be fixed by hand |
 | **Troubleshooter** | Finds out where your server stands (own address, hosting, router, WAF, office only), shows the most important problem first with its cause, and opens the setting to correct |
@@ -73,4 +74,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 3.9.0
+FUBS Meet 3.10.0
