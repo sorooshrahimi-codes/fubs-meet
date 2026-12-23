@@ -12,7 +12,7 @@
 
 | جاگذار | معنی | مثال |
 |---|---|---|
-| `<DOMAIN>` | آدرسی که کاربران باز می‌کنند | `meeting.aepdco.ir` |
+| `<DOMAIN>` | آدرسی که کاربران باز می‌کنند | `meet.example.com` |
 | `<SERVER-IP>` | IP داخلی (LAN) سرور اوبونتو | `192.168.10.50` |
 | `<PUBLIC-IP>` | IP معتبر روی میکروتیک | `203.0.113.10` |
 | `<WAF-IP>` | IP داخلی WAF که به سرور وصل می‌شود | `192.168.10.5` |
@@ -360,21 +360,21 @@ curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/i
 ```
 
 ```bash
-for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-3.0.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
+for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-3.2.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
 ```
 
 ```bash
-cat fubs-meet-3.0.0-amd64.tar.gz.part* > fubs-meet-3.0.0-amd64.tar.gz
+cat fubs-meet-3.2.0-amd64.tar.gz.part* > fubs-meet-3.2.0-amd64.tar.gz
 ```
 
 ```bash
-scp install.sh fubs-meet-3.0.0-amd64.tar.gz <USER>@<SERVER-IP>:~/
+scp install.sh fubs-meet-3.2.0-amd64.tar.gz <USER>@<SERVER-IP>:~/
 ```
 
 **روی سرور** (`<USER>` نام کاربری SSH سرور است):
 
 ```bash
-cd ~ && sudo bash install.sh --image fubs-meet-3.0.0-amd64.tar.gz
+cd ~ && sudo bash install.sh --image fubs-meet-3.2.0-amd64.tar.gz
 ```
 
 ---
@@ -437,6 +437,15 @@ curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/
   - پشتیبان‌ها
   - لاگ‌ها
 - **پشتیبان کامل:** از این پوشه یا از کل VM روی ESX پشتیبان بگیرید.
+
+---
+
+## ۱۲-۳. لایسنس
+
+- بعد از نصب، ۳۰ روز با همه امکانات رایگان است و روزهای باقی‌مانده بالای پنل دیده می‌شود.
+- برای ادامه: **سیستم ← لایسنس**، کپی شناسه سرور، و وارد کردن فایل لایسنس.
+- ماشین مجازی را با همان UUID و همان MAC کارت شبکه نگه دارید؛ لایسنس به این دو وصل است.
+- شرح کامل: [لایسنس و دوره رایگان](LICENSE-GUIDE-FA.md)
 
 ---
 

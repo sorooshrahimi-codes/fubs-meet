@@ -1,126 +1,101 @@
-# Meet server — private meetings and calls for your organization
+# FUBS Meet
 
-**راهنمای کامل فارسی نصب، WAF، HTTPS و میکروتیک: [INSTALL-FA.md](INSTALL-FA.md)**
+**جلسهٔ تصویری و تماس سازمانی، روی سرور خودتان.**
+Video meetings and calls for your organization, on your own server. [English below](#english)
 
-Video meetings, voice and video calls, screen sharing, a waiting room and an admin panel. Everything runs on **your own server**. Audio and video never leave your network.
+<div dir="rtl">
 
-## Install with one command
+سازمان شما یک سامانهٔ کامل جلسه و تماس با نام و لوگوی خودش دارد. صدا، تصویر و اطلاعات جلسه‌ها از سرور خودتان می‌گذرد، نه از سرویس یک شرکت دیگر.
 
-On an Ubuntu 22.04 / 24.04 server (x86_64, 4 CPU cores, 4 GB RAM, 20 GB disk):
+| سند | برای چه کسی |
+|---|---|
+| [راهنمای کاربر](USER-GUIDE-FA.md) | همهٔ کارکنان، میزبان‌ها و مدیران |
+| [لایسنس و دورهٔ رایگان](LICENSE-GUIDE-FA.md) | مالک سامانه و واحد خرید |
+| [راهنمای کامل نصب](INSTALL-FA.md) | مسئول شبکه و سرور |
+
+## امکانات
+
+**جلسه**
+- جلسهٔ زمان‌بندی‌شده با پیوند دعوت و رمز اختیاری
+- ورود مهمان با پیوند، بدون ساخت حساب
+- اتاق انتظار: مهمان تا اجازهٔ میزبان وارد نمی‌شود
+- اشتراک صفحه، گفتگوی متنی، بالا بردن دست و واکنش‌ها
+- چیدمان شبکه‌ای یا سخنران، با ۹، ۱۶ یا ۲۰ نفر در هر صفحه
+
+**تماس**
+- تماس صوتی و تصویری مستقیم با همکاران
+- زنگ خوردن روی گوشی، حتی وقتی برنامه بسته است
+- فهرست مخاطبان با وضعیت حضور، و تماس‌های اخیر
+
+**اختیارات میزبان**
+- بستن میکروفون همه و دادن اجازهٔ صحبت به هر نفر
+- خاموش کردن دوربین، قفل کردن جلسه، بیرون کردن و جلوگیری از بازگشت
+- تعیین اینکه چه کسی صفحه یا پیام بفرستد
+- نمایش یک نفر برای همه، و واگذاری میزبانی
+
+**مدیریت سازمان**
+- سه نقش مالک، مدیر و کاربر
+- برند سازمان: نام، لوگو و آیکون خودتان
+- دیدن جلسه‌های زنده و کیفیت اتصال افراد
+- عیب‌یاب خودکار که علت مشکل و راه حل را می‌گوید
+- گزارش رویدادها و اعلان ایمیلی با قانون‌های دلخواه
+- پشتیبان‌گیری هرشب، و به‌روزرسانی از داخل پنل با بازگشت خودکار
+
+**دستگاه‌ها:** مرورگر رایانه، اندروید، آیفون و آیپد. رابط کاربری فارسی و انگلیسی است.
+
+## ۳۰ روز رایگان، با همهٔ امکانات
+
+- بعد از نصب، دورهٔ ۳۰ روزه خودکار شروع می‌شود. ثبت‌نام و کلید لازم نیست.
+- همهٔ امکانات باز است و روزهای باقی‌مانده بالای پنل نوشته می‌شود.
+- برای ادامه، یک فایل لایسنس در پنل وارد می‌کنید. اطلاعات شما سر جایش می‌ماند.
+
+جزئیات: [لایسنس و دورهٔ رایگان](LICENSE-GUIDE-FA.md)
+
+## شروع
+
+روی یک سرور Ubuntu 22.04 یا 24.04 (پیشنهاد: ۴ هسته، ۴ گیگابایت حافظه، ۲۰ گیگابایت دیسک):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/install.sh | sudo bash
 ```
 
-The installer:
+در پایان، آدرس سامانه و رمز کاربر `admin` نمایش داده می‌شود. دامنه، گواهی و تنظیم شبکه در [راهنمای نصب](INSTALL-FA.md) آمده است. نصب بدون اینترنت روی سرور هم ممکن است.
 
-- installs Docker
-- downloads the server and checks its checksum
-- opens the ports in ufw
-- starts the server
+## حریم خصوصی
 
-When it finishes, it prints the address and the admin password. Then open `https://<server IP>/` and sign in as `admin`. Everything else is set in **System** inside the web panel:
+- جلسه‌ها، حساب‌ها و گزارش‌ها روی سرور شما می‌مانند.
+- لایسنس روی خود سرور بررسی می‌شود و به اینترنت نیاز ندارد.
+- سرور برای دیدن نسخهٔ جدید به GitHub سر می‌زند. زنگ تماس وقتی برنامه بسته است، از سرویس اعلان مرورگر یا گوشی می‌گذرد.
+- رمزها و متن پیام‌ها در گزارش رویدادها نوشته نمی‌شوند.
 
-- **Troubleshooter:** checks ports, DNS, the certificate and the WAF path, and lists the causes of disconnects.
-- **Logs:** searchable, by category.
-- **Settings:** domain, certificate, ports and company branding.
-- **Help & apps:** the Android app download, commands and WAF steps.
-
-## Ports
-
-| Port | Protocol | Purpose | Where |
-|---|---|---|---|
-| 443 | TCP | Web pages and meeting signalling (HTTPS, WebSocket `/rtc`) | Router → server, or through the WAF |
-| 80 | TCP | Redirect to HTTPS, Let's Encrypt | Router → server, or through the WAF |
-| 8080 | TCP | Plain HTTP from the WAF (only in WAF mode) | WAF → server (LAN only) |
-| **7882** | **UDP** | Audio and video (main path) | **Router → server directly, never through the WAF** |
-| **7881** | **TCP** | Audio and video when UDP is blocked | **Router → server directly** |
-| **3478** | **UDP** | TURN relay for strict networks | **Router → server directly** |
-| 5349 | TCP | TURN over TLS (optional, needs a certificate installed on the server) | Router → server directly |
-
-Never forward 3000, 7880 or 2019: they are internal and listen on 127.0.0.1 only.
-
-## Behind a WAF that holds the SSL certificate
-
-1. In the panel go to **System → Settings** and turn on *Reverse proxy / WAF*. Plain HTTP port: `8080`. Add the WAF IP under *WAF / proxy IP addresses*.
-2. On the WAF:
-   - set the backend to `http://<server LAN IP>:8080`
-   - send `X-Forwarded-For` and `X-Forwarded-Proto`
-   - **allow WebSocket on `/rtc`**
-   - set the idle timeout to at least 120 s
-   - allow request bodies of at least 1 MB
-   - do not cache `/` or `/rtc`
-   - turn off bot or JavaScript challenges for `/rtc` and for `POST /`
-3. On the router (MikroTik), forward UDP 7882, TCP 7881 and UDP 3478 from the public IP **directly** to the server. The panel shows the exact MikroTik commands.
-4. Go to **System → Troubleshooter**, press *Check again*, then press *Test from this device* on a phone using mobile data.
-
-## Apps
-
-- **Android:** download it from the server itself at `https://<your address>/download/FUBS-Meet.apk`. The link is also under **Help & apps**, and the file is in [`release/`](release/). The app asks for the server address and lets you change it later.
-- **iPhone / iPad:** open the address in Safari, tap Share, then *Add to Home Screen*.
-- **Computers:** any modern browser.
-
-## Commands
-
-```bash
-sudo fubs-meet status
-```
-
-```bash
-sudo fubs-meet logs
-```
-
-```bash
-sudo fubs-meet password
-```
-
-```bash
-sudo fubs-meet backup
-```
-
-```bash
-sudo fubs-meet update
-```
-
-`status` checks that the server is running and `logs` shows its output. `password` creates a new admin password. `backup` saves the database. `update` backs up and installs the newest version; `sudo fubs-meet rollback` goes back. Data is kept in `/opt/fubs-meet/data`.
-
-**Server without internet:** download every `release/fubs-meet-*.part*` file. Join the parts in order with `cat fubs-meet-3.0.0-amd64.tar.gz.part* > fubs-meet-3.0.0-amd64.tar.gz`. Copy that file and `install.sh` to the server, then run:
-
-```bash
-sudo bash install.sh --image fubs-meet-3.0.0-amd64.tar.gz
-```
+</div>
 
 ---
 
-## نصب با یک دستور (فارسی)
+## English
 
-روی سرور Ubuntu (۴ هسته، ۴ گیگ رم) این را بزنید:
+FUBS Meet gives your organization its own meeting and calling service, under its own name and logo. Audio, video and meeting data pass through your server, not another company's service.
+
+- **Meetings:** scheduling, invitation links, guests without accounts, waiting room, screen sharing, chat, raised hands and reactions
+- **Calls:** direct voice and video calls that ring on phones even when the app is closed
+- **Host controls:** mute everyone and allow people to speak, turn cameras off, lock, remove, spotlight, hand over
+- **Administration:** owner, admin and user roles, your branding, live meetings, troubleshooter, event log, email alerts, nightly backups, updates from the panel
+- **Devices:** desktop browsers, Android, iPhone and iPad, in English and Persian
+
+### Free for 30 days, with every feature
+
+The trial starts by itself after installation, and the panel shows the days left. To continue, import a license file under **System → License**. When a trial or license ends, new meetings and calls stop. The owner can still sign in to import a license, and all data stays.
+
+### Install
+
+On Ubuntu 22.04 or 24.04 (x86_64; 4 cores, 4 GB RAM and 20 GB disk suggested):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/install.sh | sudo bash
 ```
 
-در پایان، آدرس و رمز کاربر `admin` نمایش داده می‌شود. بقیه کارها در پنل وب، بخش **سیستم**، انجام می‌شود:
+The installer prints the address and the `admin` password. Then set the domain and certificate under **System → Settings**. **System → Help & apps** shows the ports to open, and **System → Troubleshooter** checks them.
 
-- **عیب‌یاب:** پورت‌ها، DNS، گواهی و مسیر WAF را بررسی می‌کند و علت قطعی‌ها را به ترتیب اهمیت نشان می‌دهد.
-- **لاگ‌ها:** دسته‌بندی‌شده، با جستجو و فیلتر.
-- **تنظیمات:** دامنه، گواهی SSL، پورت‌ها و برند سازمان.
-- **راهنما و برنامه‌ها:** دانلود اپ اندروید و دستورها.
+### Terms
 
-**پورت‌هایی که باید باز باشند:**
-
-- وب:
-  - ۴۴۳ و ۸۰ از راه WAF.
-  - اگر WAF گواهی را نگه می‌دارد، WAF به پورت ۸۰۸۰ سرور وصل می‌شود.
-- صدا و تصویر: روی میکروتیک **مستقیم** به سرور فوروارد شوند، نه از راه WAF.
-  - UDP 7882
-  - TCP 7881
-  - UDP 3478
-  - TCP 5349 (اختیاری)
-
-**روی WAF این‌ها لازم است:**
-
-- وب‌سوکت روی `/rtc` باز باشد.
-- idle timeout دست‌کم ۱۲۰ ثانیه باشد.
-- هدر `X-Forwarded-For` فرستاده شود.
-- `/rtc` کش نشود.
+FUBS Meet is commercial software. Use after the trial needs a license. The notices of the open-source components are included in the product.

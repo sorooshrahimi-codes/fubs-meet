@@ -10,7 +10,7 @@
 #   FUBS_DIR=/opt/fubs-meet where data, backups and settings are kept
 set -euo pipefail
 
-FUBS_VERSION_DEFAULT=3.1.0
+FUBS_VERSION_DEFAULT=3.2.0
 REPO=sorooshrahimi-codes/fubs-meet
 DIR=${FUBS_DIR:-/opt/fubs-meet}
 IMAGE_FILE=""
@@ -102,11 +102,22 @@ download() { # file version dest: whole file, or its parts listed in <file>.part
     curl -fL --retry 5 --progress-bar "$(url "$p" "$2")" >> "$3" || return 1
   done
 }
+# Written once, as root, the first time this software ever runs on this machine — outside $DIR, so
+# deleting $DIR, "fubs-meet uninstall", or running the installer again does not move the trial's start
+# date. Mounted into the container read-only; the app can read it but never write or delete it.
+ANCHOR_DIR=/var/lib/fubs-meet-trial
+ensure_trial_anchor() {
+  mkdir -p "$ANCHOR_DIR"; chmod 700 "$ANCHOR_DIR"
+  [ -f "$ANCHOR_DIR/trial.json" ] && return 0
+  printf '{"first_seen":%s}\n' "$(date +%s%3N)" > "$ANCHOR_DIR/trial.json.tmp"
+  chmod 400 "$ANCHOR_DIR/trial.json.tmp"; mv "$ANCHOR_DIR/trial.json.tmp" "$ANCHOR_DIR/trial.json"
+}
 run() { # version
+  ensure_trial_anchor
   docker rm -f $NAME >/dev/null 2>&1 || true
   docker run -d --name $NAME --network host --restart unless-stopped --init \
     ${FUBS_ULIMIT---ulimit nofile=65536:65536} --log-opt max-size=10m --log-opt max-file=5 \
-    -v "$DIR/data:/data" "fubs-meet:$1" >/dev/null
+    -v "$DIR/data:/data" -v "$ANCHOR_DIR:/hostanchor:ro" "fubs-meet:$1" >/dev/null
 }
 up() { # true once the new container answers and keeps answering
   local ok=0
