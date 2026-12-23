@@ -11,11 +11,16 @@ A running meeting is not cut off when a license ends. Only a license with a limi
 
 ## Free trial
 
-- After installation the owner signs in and enters an email address and the organization's name. The 30 days start at once. The server needs the internet for this.
+- The installer asks for your email address and the organization's name, and the server sends its ID by itself. The license key comes to your email. The 30 days start when you enter the key, on the server's page or with `sudo fubs-meet license <key>`. You can also register later, after signing in as the owner. The server needs the internet for this.
+- The key works for 7 days and only on this server. Not there after a few minutes: look in the spam folder, or send it again from the same page.
 - **Sent:** the email address, the organization's name, the server's ID and version. The license service also sees the server's internet address. Nothing about meetings, accounts or passwords is sent.
 - Meetings and calls start only after registration.
 - The panel shows the days left.
 - One trial per server. Installing again does not restart the days.
+
+## Buy a license
+
+Under **System → License** fill in **Ask for a license** with your email and the length. The vendor receives the request and sends the license to your email: a key, and a file for a server without internet.
 
 ## Activate
 
@@ -48,7 +53,7 @@ A warning appears 14 days before the end. Enter the new key or file as before. T
 
 ## Questions
 
-**Our server has no internet.** The online trial cannot start. Send the server's ID to your vendor and import the license file. After that no internet is needed.
+**Our server has no internet.** Send the server's ID to your vendor and import the license file you receive. This works for the 30 free days and for a bought license. After that no internet is needed.
 
 **Is data deleted when the license ends?** No. Everything continues with a new license.
 
@@ -57,4 +62,4 @@ A warning appears 14 days before the end. Enter the new key or file as before. T
 **"The server's clock was set back."** Correct the server's date and time.
 
 ---
-FUBS Meet 3.10.0
+FUBS Meet 3.11.0

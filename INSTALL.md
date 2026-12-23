@@ -36,12 +36,12 @@ A physical or virtual machine works. Give it a fixed address. It needs the inter
 curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/install.sh | sudo bash
 ```
 
-The installer sets everything up, opens the ports in the server's own firewall and starts the service. It starts again by itself after a reboot. At the end it prints the address and the password of `admin`.
+The installer sets everything up, opens the ports in the server's own firewall and starts the service. It asks for your email address and organization; the license key comes to that address. The service starts again after a reboot. At the end it prints the address and the password of `admin`.
 
 ## First sign-in
 
 1. Open `https://<SERVER-IP>/`. The browser warns because the certificate is still self-signed; continue.
-2. Sign in as `admin` and register your email address and organization to start the 30 free days.
+2. Sign in as `admin` and, if you did not give it during installation, register your email address and enter the license key you receive, to start the 30 free days.
 3. **System → Quick setup** opens by itself. It shows the hardware it found, what was set for it, what you can also turn on and what is worth adding. For daily use answer **Few questions**: address, who joins, how many people. Everything else is chosen for you. You find this page in the menu at any time.
 4. Change the password under **Account**.
 5. Delete the file with the first password:
@@ -142,7 +142,7 @@ A CDN works the same way. Its addresses must not be entered as the public IP.
 3. Install a certificate your computers trust. Let's Encrypt does not work without access from the internet.
 4. Let the [ports](#ports) pass between the office networks and the server. Forward nothing from the internet.
 
-People outside connect through your VPN, which must carry UDP. Phones ring in the background only when the server and the phone can reach the internet.
+People outside connect through your VPN, which must carry UDP. The Android app rings inside your network, without internet. iPhones and browsers ring in the background only when the server and the device can reach the internet.
 
 ## DNS
 
@@ -210,20 +210,20 @@ curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/i
 ```
 
 ```bash
-for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-3.10.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
+for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-3.11.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
 ```
 
 ```bash
-cat fubs-meet-3.10.0-amd64.tar.gz.part* > fubs-meet-3.10.0-amd64.tar.gz
+cat fubs-meet-3.11.0-amd64.tar.gz.part* > fubs-meet-3.11.0-amd64.tar.gz
 ```
 
 Copy `install.sh` and the `.tar.gz` file to the server. Docker must already be installed there. Then run in that folder:
 
 ```bash
-sudo bash install.sh --image fubs-meet-3.10.0-amd64.tar.gz
+sudo bash install.sh --image fubs-meet-3.11.0-amd64.tar.gz
 ```
 
-Ask your vendor for a license file: the online trial needs the internet ([License guide](LICENSE-GUIDE.md)).
+Send the server's ID to your vendor and import the license file you receive, also for the 30 free days ([License guide](LICENSE-GUIDE.md)).
 
 ## Commands
 
@@ -234,13 +234,28 @@ Ask your vendor for a license file: the online trial needs the internet ([Licens
 | `sudo fubs-meet logs` | Live output |
 | `sudo fubs-meet password` | New password for `admin` |
 | `sudo fubs-meet users` | List of accounts |
+| `sudo fubs-meet recordings /mnt/disk2` | Write new recordings to another disk; `default` goes back. The server restarts |
+| `sudo fubs-meet disks`, `prepare-disk <name>` | Show the disks; format an empty one for recordings ([details](#a-second-disk-for-recordings)) |
 | `sudo fubs-meet backup`, `backups`, `restore` | Back up the database, list backups, restore one |
 | `sudo fubs-meet snapshot`, `restore-all` | Full copy with settings and certificates, restore it |
 | `sudo fubs-meet update`, `rollback` | Install the newest version, go back to the previous one |
 
+### A second disk for recordings
+
+1. Add an empty disk to the server or the virtual machine. At least 10 GB; 200 GB hold roughly 100 hours of small meetings.
+2. Open **System → Storage → Second disk**. The largest empty disk is recommended.
+3. Press **Prepare**, type the name and size shown, then your password. The disk is formatted, connected and used at once. The server restarts, and running meetings pause for about 20 seconds.
+
+- **Only empty disks are offered.** The disk of the system, and disks with partitions, files or other data, are shown with the reason but cannot be chosen. A disk that was used before counts as not empty.
+- **Older recordings** on the server's own disk stay there and open as before. Recordings on a second disk can be opened only while that disk is in use.
+- **If the disk is missing** after a restart, the server runs without it and starts no recording until it is back.
+- **Without the panel** (for example without systemd): `sudo fubs-meet disks`, then `sudo fubs-meet prepare-disk <name>`.
+- **A disk that already has files:** `sudo fubs-meet recordings <folder>`. Nothing is formatted.
+
 ## Updates and backups
 
 - **Update:** **System → Updates**. A full copy is made first, meetings pause for 10 to 30 seconds, and the previous version comes back by itself if the new one does not start. Choose a quiet hour.
+- **Size of an update:** only the parts that changed are downloaded, usually a small share of the whole version. **System → Updates** shows the size. If the connection breaks, start the update again: it continues with what it has.
 - **From version 3.0:** run the install command once more. Accounts, passwords and settings stay.
 - **Backups:** the database is saved every night. **System → Storage → Retention** sets how many are kept.
 - **Your own backup:** all data is in `/opt/fubs-meet/data`. Copy this folder, or the whole virtual machine, to another place.
@@ -257,4 +272,4 @@ Ask your vendor for a license file: the online trial needs the internet ([Licens
 - [ ] Test meeting held
 
 ---
-FUBS Meet 3.10.0
+FUBS Meet 3.11.0

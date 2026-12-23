@@ -6,19 +6,23 @@
 # Run it again at any time: data, settings and accounts in /opt/fubs-meet/data are kept.
 # Options (environment variables or flags):
 #   --image <file.tar.gz>   install from a downloaded image (no internet needed for the image)
-#   FUBS_MIRROR=<url>       a folder that holds SHA256SUMS and the image, instead of GitHub
+#   FUBS_MIRROR=<url>       a copy of the release/ folder (web address), instead of GitHub
 #   FUBS_DIR=/opt/fubs-meet where data, backups and settings are kept
 set -euo pipefail
 
-FUBS_VERSION_DEFAULT=3.10.0
+FUBS_VERSION_DEFAULT=3.11.0
 REPO=sorooshrahimi-codes/fubs-meet
 DIR=${FUBS_DIR:-/opt/fubs-meet}
 IMAGE_FILE=""
 HOST_ONLY=""
+LIC_EMAIL=${FUBS_EMAIL:-}
+LIC_ORG=${FUBS_ORG:-}
 while [ $# -gt 0 ]; do
   case "$1" in
     --image) IMAGE_FILE=$(readlink -f "$2"); shift 2 ;;
     --mirror) FUBS_MIRROR=$2; shift 2 ;;
+    --email) LIC_EMAIL=$2; shift 2 ;; # registers the server for its license without a question
+    --org) LIC_ORG=$2; shift 2 ;;
     --host-only) HOST_ONLY=1; shift ;; # refresh the command line tool and the updater only (used by updates)
     *) echo "Unknown option: $1" >&2; exit 2 ;;
   esac
@@ -76,12 +80,17 @@ REPO=sorooshrahimi-codes/fubs-meet; MIRROR=""
 [ -f "$DIR/fubs-meet.conf" ] && . "$DIR/fubs-meet.conf"
 say() { printf '\033[1;32m==>\033[0m %s\n' "$*"; st running "$*"; }
 die() { printf '\033[1;31mError:\033[0m %s\n' "$*" >&2; st failed "$*"; exit 1; }
+# Writes its input to a file the app can read. The app owns that folder: the text is written outside it and moved in,
+# so a link the app may have put there is replaced, never followed.
+for_app() { # name
+  local u="$DIR/data/update" t; mkdir -p "$u" && [ ! -L "$DIR/data" ] && [ ! -L "$u" ] || { cat > /dev/null; return 1; }
+  t=$(mktemp "$DIR/.app.XXXXXX") && cat > "$t" && chmod 644 "$t" && mv -fT "$t" "$u/$1" || { rm -f "$t"; return 1; }
+}
 # Progress for the web panel (System → Updates) while an update runs from there.
 st() {
   [ -n "${FUBS_STATUS:-}" ] || return 0
-  local u="$DIR/data/update" m; m=$(printf '%s' "$2" | tr -d '"\\' | tr '\n' ' ' | cut -c1-300)
-  mkdir -p "$u"
-  printf '{"state":"%s","step":"%s","from":"%s","to":"%s","at":%s}\n' "$1" "$m" "${from:-}" "${ver:-}" "$(date +%s%3N)" > "$u/status.json.tmp" && mv "$u/status.json.tmp" "$u/status.json"
+  local m; m=$(printf '%s' "$2" | tr -d '"\\' | tr '\n' ' ' | cut -c1-300)
+  printf '{"state":"%s","step":"%s","from":"%s","to":"%s","at":%s}\n' "$1" "$m" "${from:-}" "${ver:-}" "$(date +%s%3N)" | for_app status.json || true
 }
 [ "$(id -u)" = 0 ] || die "run with sudo"
 
@@ -106,6 +115,8 @@ download() { # file version dest: whole file, or its parts listed in <file>.part
 # deleting $DIR, "fubs-meet uninstall", or running the installer again does not move the trial's start
 # date. Mounted into the container read-only; the app can read it but never write or delete it.
 ANCHOR_DIR=/var/lib/fubs-meet-trial
+# What this tool tells the panel about the disks. Outside $DIR/data, so the app can read it but not change it.
+HOST=${FUBS_HOST_DIR:-/var/lib/fubs-meet-host}
 ensure_trial_anchor() {
   mkdir -p "$ANCHOR_DIR"; chmod 700 "$ANCHOR_DIR"
   [ -f "$ANCHOR_DIR/trial.json" ] && return 0
@@ -113,11 +124,15 @@ ensure_trial_anchor() {
   chmod 400 "$ANCHOR_DIR/trial.json.tmp"; mv "$ANCHOR_DIR/trial.json.tmp" "$ANCHOR_DIR/trial.json"
 }
 run() { # version
-  ensure_trial_anchor
+  ensure_trial_anchor; mkdir -p "$HOST"
   docker rm -f $NAME >/dev/null 2>&1 || true
+  # A second disk for recordings (sudo fubs-meet recordings <folder>). The mark tells the server that the disk is there.
+  local rec=(); [ -s "$DIR/recordings.path" ] && rec=(-v "$(cat "$DIR/recordings.path"):/recordings")
   docker run -d --name $NAME --network host --restart unless-stopped --init \
     ${FUBS_ULIMIT---ulimit nofile=65536:65536} --log-opt max-size=10m --log-opt max-file=5 \
-    -v "$DIR/data:/data" -v "$ANCHOR_DIR:/hostanchor:ro" "fubs-meet:$1" >/dev/null
+    -v "$DIR/data:/data" -v "$ANCHOR_DIR:/hostanchor:ro" -v "$HOST:/hostinfo:ro" "${rec[@]}" "fubs-meet:$1" >/dev/null
+  # The panel works out from this list how much an update will download.
+  layers_of "fubs-meet:$1" | for_app layers || true
 }
 up() { # true once the new container answers and keeps answering
   local ok=0
@@ -152,7 +167,7 @@ update() { # [version]: back up, load the new image, switch, check; go back auto
     say "updated to $ver (to go back: sudo fubs-meet rollback $from)"; st done "Updated $from → $ver"
     return 0
   fi
-  mkdir -p "$DIR/data/update"; docker logs --tail 80 $NAME > "$DIR/data/update/failed-$ver.log" 2>&1 || true
+  docker logs --tail 80 $NAME 2>&1 | for_app "failed-$ver.log" || true
   [ -n "$from" ] || die "version $ver did not start (log: $DIR/data/update/failed-$ver.log)"
   printf 'Version %s did not start; going back to %s\n' "$ver" "$from" >&2
   run "$from"; up || true
@@ -166,27 +181,122 @@ load_image() { # file.tar.gz [SHA256SUMS] -> prints version
   fi
   docker load -i "$f" | sed -n 's/^Loaded image: fubs-meet:\([0-9][^ ]*\)$/\1/p' | grep -v latest | head -1
 }
+# ---- downloading a release: only the image layers this server does not have ----
+# <release>.layers names every part of the image file in order: sha256, bytes, number, layer id ("-": always needed),
+# bytes unpacked. The parts joined are the whole image file. For a layer that is already on this server its parts are
+# left out, and the copy that "docker save" gives takes their place. Every part and every copy is checked by SHA-256.
+DL="$DIR/download"
+layers_of() { docker image inspect -f '{{range .RootFS.Layers}}{{println .}}{{end}}' "$@" 2>/dev/null | sed -n 's/^sha256:\([0-9a-f]\{64\}\)$/\1/p' | sort -u; }
+sum_of() { sha256sum "$1" 2>/dev/null | cut -d' ' -f1; }
+free_bytes() { df -PB1 "$DL" | awk 'NR == 2 { print $4 }'; }
+mb() { echo "$((($1 + 999999) / 1000000)) MB"; }
+get_part() { # url sha256 bytes: into $DL/<sha256>; an interrupted download continues where it stopped, also after a new start
+  local f="$DL/$2" n rc bad="" show=-sS; [ "$3" -lt 1000000 ] || show=--progress-bar
+  [ "$(sum_of "$f")" = "$2" ] && return 0
+  for n in 1 2 3; do
+    rc=0; curl -fL --retry 5 -C - $show -o "$f.part" "$1" >&2 || rc=$?
+    [ "$(sum_of "$f.part")" = "$2" ] && { mv "$f.part" "$f"; return 0; }
+    # Keep only the beginning of a file whose connection broke.
+    if [ $rc = 0 ] || [ $rc = 22 ] || [ $rc = 33 ] || [ "$(stat -c %s "$f.part" 2>/dev/null || echo 0)" -ge "$3" ]; then rm -f "$f.part"; fi
+    [ $rc = 0 ] && bad=1
+  done
+  [ -z "$bad" ] || die "checksum mismatch for $(basename "$1"): the file was refused, nothing was changed"
+  die "download failed: $(basename "$1") (GitHub blocked? use FUBS_MIRROR or --image). Start it again to continue."
+}
+own_layers() { # list: fills $DL/own with the layers of the list that images on this server have, one file per layer id
+  local img id f found imgs=()
+  sort -u "$1" > "$DL/wanted"
+  for img in $(docker images --format '{{.Tag}}' fubs-meet | grep -E '^[0-9A-Za-z._-]+$' | sort -rVu); do
+    found=$(layers_of "fubs-meet:$img" | comm -12 - "$DL/wanted")
+    [ -n "$found" ] || continue
+    imgs+=("fubs-meet:$img"); comm -23 "$DL/wanted" <(printf '%s\n' "$found") > "$DL/wanted.tmp"; mv "$DL/wanted.tmp" "$DL/wanted"
+  done
+  [ ${#imgs[@]} -gt 0 ] || return 0
+  printf 'Reading the parts that are already on this server …\n' >&2
+  mkdir -p "$DL/saved" "$DL/own"
+  docker save "${imgs[@]}" 2>/dev/null | tar -xf - -C "$DL/saved" --no-same-owner 2>/dev/null || true # whatever is missing is downloaded
+  while IFS= read -r -d '' f; do # packed or not, depending on how this Docker stores images
+    id=$(gzip -dcf "$f" 2>/dev/null | sha256sum | cut -d' ' -f1)
+    grep -qxF "$id" "$1" && mv "$f" "$DL/own/$id"
+  done < <(find "$DL/saved" -type f -size +8k -print0)
+  rm -rf "$DL/saved"
+}
+join_image() { # list: the whole image file, unpacked
+  local sha bytes no id raw last="" run=()
+  while read -r sha bytes no id raw; do
+    if [ -f "$DL/own/$id" ]; then
+      [ ${#run[@]} = 0 ] || cat "${run[@]}" | gzip -dc || return 1
+      run=(); [ "$id" = "$last" ] || gzip -dcf "$DL/own/$id" || return 1
+      last=$id
+    else run+=("$DL/$sha"); fi
+  done < "$1"
+  [ ${#run[@]} = 0 ] || cat "${run[@]}" | gzip -dc
+}
+fetch_layers() { # version, SHA256SUMS, release asked for: leaves the image loaded. False: this release has no usable list
+  local name="fubs-meet-$1-amd64" list="$DL/list" own sha bytes no id raw all left got n
+  grep -q "^[0-9a-f]\{64\}  $name\.layers\$" "$2" || return 1
+  curl -fsSL --retry 3 --max-filesize 1000000 -o "$DL/$name.layers" "$(url "$name.layers" "$3")" || return 1
+  (cd "$DL" && grep "^[0-9a-f]\{64\}  $name\.layers\$" "$2" | sha256sum -c --quiet - >&2) || return 1
+  # Nothing of the list is used before every line has exactly the expected form.
+  [ "$(head -1 "$DL/$name.layers")" = "fubs-meet-layers 1 $1" ] || return 1
+  tail -n +2 "$DL/$name.layers" > "$list"; [ -s "$list" ] || return 1
+  if grep -qvE '^[0-9a-f]{64} [1-9][0-9]{0,8} [0-9]{3} ([0-9a-f]{64} [1-9][0-9]{0,11}|- 0)$' "$list"; then return 1; fi
+  awk '$3 != sprintf("%03d", NR - 1) { exit 1 }' "$list" || return 1
+  # Leave what an interrupted download of the same files has brought already.
+  find "$DL" -mindepth 1 -maxdepth 1 ! -name list ! -name SHA256SUMS -printf '%f\n' | while IFS= read -r n; do grep -q "^${n%.part} " "$list" || rm -rf "${DL:?}/$n"; done
+  all=$(awk '{ s += $2 } END { printf "%.0f", s }' "$list")
+  own=1; [ "$(free_bytes)" -gt $((2 * $(awk '!($4 in x) { x[$4]; s += $5 } END { printf "%.0f", s }' "$list"))) ] || own="" # room for the copies
+  for own in $own ""; do
+    rm -rf "$DL/own"; [ -z "$own" ] || { awk '$4 != "-" { print $4 }' "$list" | sort -u > "$DL/ids"; own_layers "$DL/ids"; }
+    left=0
+    while read -r sha bytes no id raw; do
+      [ -f "$DL/own/$id" ] && continue
+      [ -f "$DL/$sha" ] || left=$((left + bytes))
+    done < "$list"
+    [ "$(free_bytes)" -gt "$left" ] || die "not enough free space in $DIR: $(mb "$left") needed"
+    printf 'Version %s: %s to download (the whole version: %s)\n' "$1" "$(mb "$left")" "$(mb "$all")" >&2
+    got=0
+    while read -r sha bytes no id raw; do
+      if [ -f "$DL/own/$id" ] || [ -f "$DL/$sha" ]; then continue; fi
+      st running "Downloading: $(mb $got) of $(mb "$left")"
+      get_part "$(url "$name.tar.gz.part$no" "$3")" "$sha" "$bytes"
+      got=$((got + bytes))
+    done < "$list"
+    st running "Installing the files"
+    # Files of an earlier, interrupted download are checked too.
+    while read -r sha bytes no id raw; do
+      [ -f "$DL/own/$id" ] || [ "$(sum_of "$DL/$sha")" = "$sha" ] || { rm -f "$DL/$sha"; die "checksum mismatch for part $no: start it again"; }
+    done < "$list"
+    if join_image "$list" | docker load >/dev/null && docker image inspect "fubs-meet:$1" >/dev/null 2>&1; then return 0; fi
+    [ -d "$DL/own" ] || die "Docker could not load the image"
+    printf 'Could not use the parts on this server; downloading everything\n' >&2
+  done
+}
 fetch() { # [version] -> prints version; leaves the image loaded
-  local tmp; tmp=$(mktemp -d)
-  trap 'rm -rf "$tmp"' RETURN
-  curl -fsSL --retry 3 -o "$tmp/SHA256SUMS" "$(url SHA256SUMS "${1:-}")" || die "cannot download the release list (GitHub blocked? use FUBS_MIRROR or --image)"
-  local file; file=$(awk '{print $2}' "$tmp/SHA256SUMS" | grep '^fubs-meet-.*-amd64\.tar\.gz$' | head -1)
+  mkdir -p "$DL"; chmod 700 "$DL" # not in /tmp, which can be small or in memory
+  exec 8>"$DIR/.download.lock"; flock -n 8 || die "another download is running"
+  curl -fsSL --retry 3 -o "$DL/SHA256SUMS" "$(url SHA256SUMS "${1:-}")" || die "cannot download the release list (GitHub blocked? use FUBS_MIRROR or --image)"
+  local file; file=$(awk '{print $2}' "$DL/SHA256SUMS" | grep '^fubs-meet-.*-amd64\.tar\.gz$' | head -1)
   [ -n "$file" ] || die "no image in the release"
   local ver=${file#fubs-meet-}; ver=${ver%-amd64.tar.gz}
-  if [ "$ver" = "$(current)" ] && [ "${FORCE:-}" != 1 ]; then echo "$ver"; return; fi
-  printf 'Downloading %s …\n' "$file" >&2
-  download "$file" "${1:-}" "$tmp/$file" || die "download failed (GitHub blocked? use FUBS_MIRROR or --image)"
-  load_image "$tmp/$file" "$tmp/SHA256SUMS" >/dev/null
+  [[ $ver =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "the release list is damaged"
+  if [ "$ver" = "$(current)" ] && [ "${FORCE:-}" != 1 ]; then rm -rf "$DL"; echo "$ver"; return; fi
+  if ! fetch_layers "$ver" "$DL/SHA256SUMS" "${1:-}"; then # releases before 3.11, or a list that cannot be used
+    printf 'Downloading %s …\n' "$file" >&2; st running "Downloading the whole version"
+    download "$file" "${1:-}" "$DL/$file" || die "download failed (GitHub blocked? use FUBS_MIRROR or --image)"
+    load_image "$DL/$file" "$DL/SHA256SUMS" >/dev/null || { rm -f "$DL/$file"; die "the image was refused"; }
+  fi
+  rm -rf "$DL"
   echo "$ver"
 }
-snapshot() { # full copy of everything the server keeps: database (accounts, password hashes, meetings),
+snapshot() { # full copy of what the server keeps, without recordings: database (accounts, password hashes, meetings),
   # settings (domain, public IP, ports, WAF), certificates, keys, branding, notification setup. Keeps 10.
   mkdir -p "$DIR/snapshots"; chmod 700 "$DIR/snapshots"
   [ -d "$DIR/data" ] || return 0
   docker exec $NAME node /opt/fubs/runtime/ctl.mjs backup >/dev/null 2>&1 || true # consistent copy of a live database
   local f="$DIR/snapshots/fubs-meet-$(date +%Y-%m-%dT%H-%M-%S)-${1:-manual}.tar.gz"
-  tar -C "$DIR" --exclude=data/logs --exclude=data/backups --exclude=data/run --exclude=data/update \
-    -czf "$f" data fubs-meet.conf 2>/dev/null || tar -C "$DIR" -czf "$f" data 2>/dev/null || return 1
+  tar -C "$DIR" --exclude=data/logs --exclude=data/backups --exclude=data/run --exclude=data/update --exclude=data/recordings \
+    -czf "$f" data fubs-meet.conf 2>/dev/null || tar -C "$DIR" --exclude=data/recordings -czf "$f" data 2>/dev/null || return 1
   chmod 600 "$f"
   ls -1t "$DIR"/snapshots/fubs-meet-*.tar.gz 2>/dev/null | tail -n +11 | xargs -r rm -f
   echo "$f"
@@ -196,6 +306,206 @@ backup() {
   # Server stopped: copy the database file.
   mkdir -p "$DIR/data/backups"; local f="$DIR/data/backups/meet-$(date +%Y-%m-%dT%H-%M-%S)-offline.db"
   [ -f "$DIR/data/meet.db" ] && cp "$DIR/data/meet.db" "$f" && chmod 600 "$f" && echo "$f"
+}
+# ---- a second disk for recordings (docs/ARCHITECTURE.md, Second disk from the panel) ----
+# Three operations and no others: list the disks, prepare one empty disk, write recordings to the default folder again.
+# A disk is offered, and formatted, only when every check of disk_state passes. Whatever cannot be found out counts as "no".
+# The variables FUBS_* here are for tests. They come from root's environment only, never from a request.
+FSTAB=${FUBS_FSTAB:-/etc/fstab}
+MNT=${FUBS_MNT:-/mnt/fubs-recordings}
+DISK_MIN=${FUBS_DISK_MIN:-10000000000}
+WHY="" WHY_TEXT="" JOB_ID="" JOB_OP="" JOB_DISK=""
+now_ms() { date +%s%3N; }
+clean() { LC_ALL=C tr -cd 'A-Za-z0-9 ._:/@()+-' | sed 's/^ *//; s/  */ /g; s/ *$//' | cut -c1-"${1:-80}"; } # safe inside JSON
+sys() { cat "/sys/block/$1/$2" 2>/dev/null | clean || true; }
+why_text() {
+  case "$1" in
+    system) echo "the system, Docker or this program runs from this disk" ;; parts) echo "it has partitions" ;;
+    sign) echo "it has a file system, or is part of a RAID, LVM or encrypted volume" ;; data) echo "it is not empty: there is data on it" ;;
+    mounted) echo "it is mounted" ;; swap) echo "it is used as swap" ;; used) echo "another program or volume uses it" ;;
+    fstab) echo "$FSTAB names it" ;; small) echo "it is too small" ;; removable) echo "it is removable or connected by USB" ;;
+    readonly) echo "it is read-only" ;; twin) echo "two disks report the same identity" ;; noid) echo "it has no identity that can be checked" ;;
+    unread) echo "it could not be read" ;; request) echo "the request was not valid" ;; expired) echo "the request is too old" ;;
+    changed) echo "this is no longer the disk that was chosen" ;; busy) echo "an update or another disk operation is running" ;;
+    table) echo "$FSTAB could not be changed; nothing was formatted" ;; tools) echo "a program for this is missing (mkfs.ext4, wipefs, blkid, cmp)" ;;
+    format) echo "formatting failed" ;; mount) echo "the disk was formatted but could not be mounted; $FSTAB is as before" ;;
+    start) echo "the server did not start with the new folder, so the previous one is used again" ;; *) echo "not everything about it could be checked" ;;
+  esac
+}
+no() { WHY=$1; WHY_TEXT=$(why_text "$1"); return 1; }
+disk_names() { # whole disks only; never loop, RAID, LVM or compressed memory devices
+  local d n
+  if [ -n "${FUBS_TEST_DISKS:-}" ]; then printf '%s\n' $FUBS_TEST_DISKS; return; fi
+  for d in /sys/block/*; do n=${d##*/}; [[ $n =~ ^(sd[a-z]+|vd[a-z]+|xvd[a-z]+|nvme[0-9]+n[0-9]+)$ ]] && [ "$(sys "$n" size)" != 0 ] && echo "$n"; done; true
+}
+disk_bytes() { local s; s=$(sys "$1" size); [[ $s =~ ^[0-9]+$ ]] && echo $((s * 512)) || echo 0; }
+disk_serial() { local f v; for f in wwid device/wwid serial device/serial; do v=$(sys "$1" $f); [ -z "$v" ] || { echo "$v"; return; }; done; lsblk -dnro SERIAL "/dev/$1" 2>/dev/null | clean || true; }
+disk_id() { # the same only for the same disk on the same connection since it was attached; the name alone is never enough
+  local ser seq path; ser=$(disk_serial "$1"); seq=$(sys "$1" diskseq); path=$(readlink -f "/sys/block/$1") || return 1
+  [ -n "$ser$seq" ] || return 1
+  printf '%s\n' "$ser" "$seq" "$(disk_bytes "$1")" "$path" "$(cat /proc/sys/kernel/random/boot_id)" | sha256sum | cut -d' ' -f1
+}
+base_disks() { # kernel name of a volume: the whole disks under it
+  local n=$1 s found=""
+  [ -e "/sys/class/block/$n" ] || return 1
+  [ ! -e "/sys/class/block/$n/partition" ] || n=$(basename "$(readlink -f "/sys/class/block/$n/..")")
+  for s in "/sys/class/block/$n/slaves"/*; do [ -e "$s" ] || continue; found=1; base_disks "${s##*/}" || return 1; done
+  [ -n "$found" ] || echo "$n"
+}
+system_disks() { # fails when the disk of one of these folders cannot be found out
+  local p mm src dev
+  for p in / /boot /boot/efi /usr /var "$(docker info -f '{{.DockerRootDir}}' 2>/dev/null || true)" /var/lib/docker "$DIR" ${FUBS_TEST_SYSTEM:-}; do
+    [ -n "$p" ] && [ -d "$p" ] || continue
+    read -r mm src < <(findmnt -nvro MAJ:MIN,SOURCE -T "$p" | tail -1) || return 1
+    if [ -e "/sys/dev/block/$mm" ]; then dev=$(basename "$(readlink -f "/sys/dev/block/$mm")")
+    elif [ -b "$src" ]; then dev=$(basename "$(readlink -f "$src")")
+    else return 1; fi
+    base_disks "$dev" || return 1
+  done
+}
+zeros() { cmp -s -n "$3" -i "$2:0" "$1" /dev/zero; } # device, start, bytes; an unreadable place is not zero
+blank() { # device, bytes: both ends (16 MB) and 512 places of 1 MB in between; a small disk completely
+  local m=1048576 i
+  [ "$2" -gt $((1024 * m)) ] || { zeros "$1" 0 "$2"; return; }
+  zeros "$1" 0 $((16 * m)) && zeros "$1" $(($2 - 16 * m)) $((16 * m)) || return 1
+  for ((i = 1; i < 513; i++)); do zeros "$1" $(($2 / 513 * i / 4096 * 4096)) $m || return 1; done
+}
+opened() { local x; x=$(find /proc/[0-9]*/fd -lname "/dev/$1" 2>/dev/null || true); [ -n "$x" ]; }
+disk_state() { # name [quick]: prints "ok", or why this disk is not touched. quick: without reading the places in between
+  local n=$1 dev=/dev/$1 b sd ser mm x rc
+  [ -b "$dev" ] && [ -d "/sys/block/$n" ] || { echo unread; return; }
+  sd=$(system_disks) || { echo unsure; return; }
+  ! grep -qxF "$n" <<<"$sd" || { echo system; return; }
+  mm=$(sys "$n" dev); b=$(disk_bytes "$n")
+  [ -n "$mm" ] && [ "$b" -gt 0 ] && [ "$(blockdev --getsize64 "$dev" 2>/dev/null)" = "$b" ] || { echo unread; return; }
+  for x in "/sys/block/$n/$n"*; do [ ! -e "$x/partition" ] || { echo parts; return; }; done
+  # The answers are collected first: in a pipe the end of another process would look like "not found".
+  x=$(cat /proc/[0-9]*/mountinfo 2>/dev/null | awk -v m="$mm" '$3 == m' || true); [ -z "$x" ] || { echo mounted; return; }
+  x=$(awk -v d="$dev" '$1 == d' /proc/swaps) || { echo unsure; return; }; [ -z "$x" ] || { echo swap; return; }
+  for x in "/sys/block/$n/holders"/* "/sys/block/$n/slaves"/*; do [ ! -e "$x" ] || { echo used; return; }; done
+  [ "$(sys "$n" ro)" = 0 ] || { echo readonly; return; }
+  [ "$(sys "$n" removable)" = 0 ] && [[ $(readlink -f "/sys/block/$n") != */usb[0-9]* ]] || { echo removable; return; }
+  while read -r x _ || [ -n "$x" ]; do [[ $x != /dev/* ]] || [ "$(readlink -f "$x")" != "$dev" ] || { echo fstab; return; }; done < "$FSTAB"
+  [ "$b" -ge "$DISK_MIN" ] || { echo small; return; }
+  disk_id "$n" >/dev/null || { echo noid; return; }
+  ser=$(disk_serial "$n")
+  if [ -n "$ser" ]; then for x in /sys/block/*; do x=${x##*/}; [ "$x" = "$n" ] || [ "$(disk_bytes "$x")" != "$b" ] || [ "$(disk_serial "$x")" != "$ser" ] || { echo twin; return; }; done; fi
+  # The system itself opens a new disk for a moment; a program that keeps it open uses it.
+  if opened "$n"; then sleep 1; if opened "$n"; then sleep 2; ! opened "$n" || { echo used; return; }; fi; fi
+  x=$(wipefs "$dev" 2>/dev/null) || { echo unread; return; }
+  [ -z "$x" ] || { echo sign; return; }
+  rc=0; blkid -p "$dev" >/dev/null 2>&1 || rc=$?; [ $rc = 2 ] || { echo sign; return; } # 2: nothing known was found
+  if [ "${2:-}" = quick ]; then zeros "$dev" 0 1048576 && zeros "$dev" $((b - 1048576)) 1048576 || { echo data; return; }
+  else blank "$dev" "$b" || { echo data; return; }; fi
+  echo ok
+}
+put() { local t; t=$(mktemp "$HOST/.tmp.XXXXXX"); cat > "$t"; chmod 644 "$t"; mv "$t" "$HOST/$1"; }
+job() { # state [reason or step]: what the panel shows; the log here stays out of the app's reach
+  mkdir -p "$HOST"; [ "$1" != refused ] || [ -z "$JOB_ID" ] || sleep "${FUBS_DISK_PAUSE:-1}"
+  printf '{"id":"%s","op":"%s","disk":"%s","state":"%s","why":"%s","at":%s}\n' "$JOB_ID" "$JOB_OP" "$JOB_DISK" "$1" "${2:-}" "$(now_ms)" | put job.json
+  [ -z "$JOB_OP" ] || [ "$JOB_OP" = list ] || printf '%s %s %s %s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${JOB_OP:--}" "${JOB_DISK:--}" "$1" "${2:-}" >> "$HOST/disk.log"
+}
+disks_list() { # for the panel
+  local n st sep="" t fs size free mm seen=" " home
+  home=$(findmnt -nro MAJ:MIN -T / | tail -1)
+  { printf '{"id":"%s","at":%s,"recordings":"%s","disks":[' "$JOB_ID" "$(now_ms)" "$(cat "$DIR/recordings.path" 2>/dev/null | clean 200 || true)"
+    for n in $(disk_names); do
+      st=$(disk_state "$n") || st=unsure; [ -n "$st" ] || st=unsure
+      printf '%s{"name":"%s","size":%s,"model":"%s","serial":"%s","ssd":%s,"id":"%s","why":"%s"}' "$sep" "$n" "$(disk_bytes "$n")" "$(sys "$n" device/model)" "$(disk_serial "$n")" \
+        "$([ "$(sys "$n" queue/rotational)" = 0 ] && echo true || echo false)" "$(disk_id "$n" || true)" "$([ "$st" = ok ] || echo "$st")"
+      sep=,
+    done
+    printf '],"mounts":['; sep=""
+    while read -r t fs size free mm; do # file systems in use elsewhere, only as information
+      [[ $size =~ ^[0-9]+$ && $free =~ ^[0-9]+$ ]] && [ "$mm" != "$home" ] && [[ $seen != *" $mm "* ]] && [[ $t != /boot* ]] && [ "$t" = "$(printf %s "$t" | clean 200)" ] || continue
+      seen+="$mm "; printf '%s{"path":"%s","fs":"%s","size":%s,"free":%s}' "$sep" "$t" "$fs" "$size" "$free"; sep=,
+    done < <(timeout 10 findmnt -rnb -t ext3,ext4,xfs,btrfs,zfs,nfs,nfs4,cifs -o TARGET,FSTYPE,SIZE,AVAIL,MAJ:MIN 2>/dev/null)
+    printf ']}\n'; } | put disks.json
+}
+record_to() { # folder or "default": where new recordings go; the previous place comes back if the server does not start
+  local v d old=""; v=$(docker inspect -f '{{.Config.Image}}' $NAME 2>/dev/null | sed 's/.*://'); [ -n "$v" ] || { WHY=start; WHY_TEXT="the server is not installed"; return 1; }
+  [ ! -s "$DIR/recordings.path" ] || old=$(cat "$DIR/recordings.path")
+  if [ "$1" = default ]; then rm -f "$DIR/recordings.path"
+  else d="${1%/}/fubs-meet-recordings"; mkdir -p "$d" && chmod 700 "$d" && touch "$d/.fubs-recordings" && echo "$d" > "$DIR/recordings.path" || { no start; return 1; }; fi
+  if (run "$v") && up; then return 0; fi
+  if [ -n "$old" ]; then echo "$old" > "$DIR/recordings.path"; else rm -f "$DIR/recordings.path"; fi
+  (run "$v") && up || true
+  no start
+}
+prepare() { # name id bytes. Fails with WHY. Everything about the disk is found out here, again, right before it is formatted.
+  local n=$1 dev=/dev/$1 st m uuid i new
+  for i in mkfs.ext4 wipefs blkid cmp lsblk findmnt; do command -v $i >/dev/null || { no tools; return 1; }; done
+  disk_names | grep -xF -- "$n" >/dev/null || { no changed; return 1; }
+  [ "$(disk_bytes "$n")" = "$3" ] && [ "$(disk_id "$n" || true)" = "$2" ] || { no changed; return 1; }
+  st=$(disk_state "$n") || st=unsure; [ "$st" = ok ] || { no "${st:-unsure}"; return 1; }
+  # The place, before anything is written: a folder that is empty, not mounted and not in the table yet.
+  [ -f "$FSTAB" ] && [ ! -L "$FSTAB" ] || { no table; return 1; }
+  m=""; for i in "" -2 -3 -4 -5 -6 -7 -8 -9; do
+    [ ! -L "$MNT$i" ] && ! mountpoint -q "$MNT$i" && ! awk -v m="$MNT$i" '$2 == m { f = 1 } END { exit !f }' "$FSTAB" && [ -z "$(ls -A "$MNT$i" 2>/dev/null)" ] && { m=$MNT$i; break; }
+  done
+  [ -n "$m" ] && mkdir -p "$m" || { no table; return 1; }
+  uuid=$(cat /proc/sys/kernel/random/uuid); new="$FSTAB.fubs-new"; rm -f "$new"
+  # nofail: the server also starts without this disk. before=docker: the disk is there when the container starts.
+  { cp -p "$FSTAB" "$new" && { [ -z "$(tail -c1 "$new")" ] || echo >> "$new"; } &&
+    echo "UUID=$uuid $m ext4 defaults,nofail,nodev,nosuid,noexec,x-systemd.device-timeout=30s,x-systemd.before=docker.service 0 2" >> "$new"; } || { rm -f "$new"; no table; return 1; }
+  job running format
+  [ "$(disk_id "$n" || true)" = "$2" ] || { rm -f "$new"; no changed; return 1; }
+  st=$(disk_state "$n" quick) || st=unsure; [ "$st" = ok ] || { rm -f "$new"; no "${st:-unsure}"; return 1; }
+  # One -F: whole disk without a question. mkfs still refuses a disk that is in use.
+  mkfs.ext4 -q -F -m 0 -L fubs-rec -U "$uuid" "$dev" </dev/null >/dev/null 2>&1 || { rm -f "$new"; no format; return 1; }
+  cp -p "$FSTAB" "$FSTAB.fubs-old" && mv "$new" "$FSTAB" || { rm -f "$new"; no mount; return 1; }
+  if [ -d /run/systemd/system ]; then systemctl daemon-reload >/dev/null 2>&1 || true; fi
+  if ! mountpoint -q "$m" && ! mount -T "$FSTAB" "$m" >/dev/null 2>&1 || [ "$(findmnt -nro MAJ:MIN -M "$m" | tail -1)" != "$(sys "$n" dev)" ]; then
+    cp -p "$FSTAB.fubs-old" "$new" && mv "$new" "$FSTAB"; no mount; return 1
+  fi
+  PLACE=$m
+}
+disk_lock() { exec 9>"${FUBS_RUN:-/run}/fubs-meet-update.lock"; flock -n 9; } # shared with updates: both replace the container
+disk_panel() {
+  local req t arg last
+  export LC_ALL=C; mkdir -p "$HOST"; touch "$HOST/seen"; chmod 600 "$HOST/seen"
+  # The app can write this file, so it may be anything: never follow a link, never wait, read little, accept one exact form.
+  req=$(timeout 5 dd if="$DIR/data/update/disk" iflag=nofollow,nonblock bs=400 count=1 status=none 2>/dev/null | tr '\0' '?') || return 0
+  if ! [[ $req =~ ^fubs-disk\ 1\ ([0-9a-f]{32})\ ([0-9]{13})\ (list|default|prepare)(\ ([0-9a-f]{64})\ ([1-9][0-9]{0,15})\ ([a-z0-9]{3,16}))?$ ]]; then job refused request; return 0; fi
+  JOB_ID=${BASH_REMATCH[1]} t=${BASH_REMATCH[2]} JOB_OP=${BASH_REMATCH[3]} arg=${BASH_REMATCH[4]}
+  local id=${BASH_REMATCH[5]} bytes=${BASH_REMATCH[6]} n=${BASH_REMATCH[7]}
+  if grep -qxF "$JOB_ID" "$HOST/seen"; then return 0; fi # one request, one run
+  { tail -n 199 "$HOST/seen"; echo "$JOB_ID"; } > "$HOST/seen.tmp" && mv "$HOST/seen.tmp" "$HOST/seen"
+  if { [ "$JOB_OP" = prepare ] && [ -z "$arg" ]; } || { [ "$JOB_OP" != prepare ] && [ -n "$arg" ]; }; then job refused request; return 0; fi
+  if [ $(($(now_ms) - 10#$t)) -gt 120000 ] || [ $((10#$t - $(now_ms))) -gt 5000 ]; then job refused expired; return 0; fi
+  if [ "$JOB_OP" = list ]; then
+    last=$(stat -c %Y "$HOST/disks.json" 2>/dev/null || echo 0); [ $(($(date +%s) - last)) -ge 5 ] || sleep "${FUBS_DISK_PAUSE:-3}" # many requests must not keep the disks busy
+    disks_list; job done; return 0
+  fi
+  JOB_DISK=$n
+  disk_lock || { job refused busy; return 0; }
+  if [ "$JOB_OP" = default ]; then
+    [ -s "$DIR/recordings.path" ] || { disks_list; job done; return 0; }
+    job running restart; if record_to default; then disks_list; job done; else job failed "$WHY"; fi; return 0
+  fi
+  job running check
+  if ! prepare "$n" "$id" "$bytes"; then job "$(case $WHY in format | mount) echo failed ;; *) echo refused ;; esac)" "$WHY"; disks_list; return 0; fi
+  job running restart
+  if record_to "$PLACE"; then disks_list; job done; else disks_list; job failed "$WHY"; fi
+}
+disks_show() {
+  local n st
+  for n in $(disk_names); do
+    st=$(disk_state "$n") || st=unsure
+    printf '%-10s %6s GB  %-28s %s\n' "$n" $((($(disk_bytes "$n") + 500000000) / 1000000000)) "$(sys "$n" device/model)" "$([ "$st" = ok ] && echo "empty: can be prepared" || echo "not offered: $(why_text "$st")")"
+  done
+}
+prepare_by_hand() {
+  local n=$1 id b want got
+  disk_names | grep -xF -- "$n" >/dev/null || die "no such disk: see sudo fubs-meet disks"
+  id=$(disk_id "$n") || die "$(why_text noid)"; b=$(disk_bytes "$n"); want="$n $(((b + 500000000) / 1000000000)) GB"
+  echo "The disk is formatted for recordings, and the server restarts (running meetings reconnect)."
+  read -r -p "Type \"$want\" to go on: " got; [ "$got" = "$want" ] || die "not the same; nothing was changed"
+  disk_lock || die "$(why_text busy)"
+  JOB_ID=""; JOB_OP=prepare; JOB_DISK=$n
+  prepare "$n" "$id" "$b" || { job refused "$WHY"; die "$n was not prepared: $WHY_TEXT"; }
+  record_to "$PLACE" || { job failed "$WHY"; die "$WHY_TEXT"; }
+  job done; say "new recordings are written to $PLACE"
 }
 show_access() {
   local ip; ip=$(hostname -I | awk '{print $1}')
@@ -220,6 +530,7 @@ case "${1:-help}" in
   password) docker exec $NAME node /opt/fubs/runtime/ctl.mjs password "${2:-admin}"
     echo "All sessions of this account were signed out." ;;
   users) docker exec $NAME node /opt/fubs/runtime/ctl.mjs users ;;
+  license) docker exec $NAME node /opt/fubs/runtime/ctl.mjs license "${@:2}" ;;
   backup) f=$(backup) && say "backup: $f" ;;
   backups) ls -lh "$DIR/data/backups"; echo; ls -lh "$DIR/snapshots" 2>/dev/null || true ;;
   snapshot) f=$(snapshot manual) && say "full copy: $f" ;;
@@ -253,6 +564,18 @@ case "${1:-help}" in
     [ -n "${2:-}" ] || die "usage: sudo fubs-meet rollback <version>"
     docker image inspect "fubs-meet:$2" >/dev/null 2>&1 || FORCE=1 fetch "$2" >/dev/null
     run "$2"; wait_up; say "running $2" ;;
+  recordings) # where new recordings are written
+    case "${2:-}" in
+      "") if [ -s "$DIR/recordings.path" ]; then echo "$(cat "$DIR/recordings.path")"; else echo "$DIR/data/recordings"; fi; exit 0 ;;
+      default) ;;
+      /*) [ -d "$2" ] || die "no such folder: $2" ;;
+      *) die "usage: sudo fubs-meet recordings <folder on the other disk, starting with /> | default" ;;
+    esac
+    record_to "$2" || die "$WHY_TEXT"
+    say "new recordings are written to $(cat "$DIR/recordings.path" 2>/dev/null || echo "$DIR/data/recordings"). Older ones stay where they are." ;;
+  disks) disks_show ;;
+  prepare-disk) [ -n "${2:-}" ] || die "usage: sudo fubs-meet prepare-disk <name from: sudo fubs-meet disks>"; prepare_by_hand "$2" ;;
+  _disk) disk_panel ;; # started by systemd when the web panel asks for the list of disks or for one to be prepared
   info) show_access ;;
   uninstall)
     read -r -p "Remove the server container and image? Data in $DIR stays. [y/N] " a; [ "$a" = y ] || exit 0
@@ -269,6 +592,11 @@ FUBS Meet server
   sudo fubs-meet restart | stop | start
   sudo fubs-meet password [user]    set a new random password (default: admin)
   sudo fubs-meet users              list accounts
+  sudo fubs-meet license [email [organization]]   show the license, or register: the key is sent to this address
+  sudo fubs-meet license <key>      enter a license key
+  sudo fubs-meet recordings [folder|default]   write recordings to a folder on another disk
+  sudo fubs-meet disks              the disks of this server, and which one can be prepared for recordings
+  sudo fubs-meet prepare-disk <name>  format an empty disk and write recordings to it (System → Storage → Second disk)
   sudo fubs-meet update [version]   back up, install the latest (or given) version, go back if it fails
                                     (same as System → Updates in the web panel)
   sudo fubs-meet update --image f   update from a downloaded image file
@@ -285,6 +613,7 @@ CLI
 chmod 755 /usr/local/bin/fubs-meet
 
 # ---- 3b. The updater: the web panel (System → Updates) asks it to update ------------------
+HOST=/var/lib/fubs-meet-host; mkdir -p "$HOST"; chmod 755 "$HOST"; echo 0 > "$HOST/agent" # 0: disks can only be prepared by a command here
 mkdir -p "$DIR/data/update"
 if [ -n "${FUBS_MIRROR:-}" ]; then echo "${FUBS_MIRROR%/}/VERSION"; else echo "https://raw.githubusercontent.com/$REPO/main/release/VERSION"; fi > "$DIR/data/update/source"
 if command -v systemctl >/dev/null && [ -d /run/systemd/system ]; then
@@ -305,7 +634,27 @@ Type=oneshot
 ExecStart=/usr/local/bin/fubs-meet _panel
 TimeoutStartSec=3600
 UNIT
+  # System → Storage → Second disk. The request file belongs to the app; "fubs-meet _disk" trusts nothing in it.
+  cat > /etc/systemd/system/fubs-meet-disk.path <<UNIT
+[Unit]
+Description=FUBS Meet: watch for a disk request from the web panel
+[Path]
+PathChanged=$DIR/data/update/disk
+[Install]
+WantedBy=multi-user.target
+UNIT
+  cat > /etc/systemd/system/fubs-meet-disk.service <<'UNIT'
+[Unit]
+Description=FUBS Meet: list the disks or prepare an empty one for recordings
+After=docker.service
+StartLimitIntervalSec=0
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/fubs-meet _disk
+TimeoutStartSec=3600
+UNIT
   systemctl daemon-reload
+  if systemctl enable --now fubs-meet-disk.path >/dev/null 2>&1; then echo 1 > "$HOST/agent"; else warn "could not start the disk helper (systemctl status fubs-meet-disk.path)"; fi
   if systemctl enable --now fubs-meet-update.path >/dev/null 2>&1; then echo 2 > "$DIR/data/update/agent"; else warn "could not start the updater (systemctl status fubs-meet-update.path)"; fi
 else
   warn "no systemd: updates from the web panel are off; use: sudo fubs-meet update"
@@ -353,5 +702,23 @@ say "Starting FUBS Meet $VER"
 fubs-meet _run "$VER"
 for _ in $(seq 1 30); do [ -f "$DIR/data/initial-admin.txt" ] || [ -f "$DIR/data/meet.db" ] && break; sleep 1; done
 say "FUBS Meet $VER is running"
+# The license: the server sends its ID and this address to the vendor's license service; the key comes by email.
+lic=""; for _ in $(seq 1 15); do lic=$(fubs-meet license 2>/dev/null) && break; sleep 1; done
+if [[ $lic == *"not registered yet"* ]]; then
+  if [ -z "$LIC_EMAIL" ] && [ -t 1 ] && { : < /dev/tty; } 2>/dev/null; then
+    echo "  License: this server's ID, version, your email address and organization are sent to the license service."
+    read -r -p "  Email address (Enter: later in the panel): " LIC_EMAIL < /dev/tty || true
+    [ -z "$LIC_EMAIL" ] || [ -n "$LIC_ORG" ] || read -r -p "  Organization: " LIC_ORG < /dev/tty || true
+  fi
+  if [ -n "$LIC_EMAIL" ]; then
+    say "Asking for the license"
+    lic=$(fubs-meet license "$LIC_EMAIL" "$LIC_ORG") && echo "$lic" | sed 's/^/  /' || warn "no license yet. Without internet the server tries again every hour; otherwise: sudo fubs-meet license <email>"
+    while [[ $lic == *"waiting for the key"* ]] && [ -t 1 ] && { : < /dev/tty; } 2>/dev/null; do
+      key=""; read -r -p "  Key from the email (Enter: later in the panel): " key < /dev/tty || true
+      [ -n "$key" ] || break
+      lic=$(fubs-meet license "$key") || true; echo "$lic" | sed 's/^/  /'
+    done
+  fi
+fi
 fubs-meet info
 echo "  Manage:    sudo fubs-meet help"

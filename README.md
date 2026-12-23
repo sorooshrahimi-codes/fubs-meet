@@ -46,4 +46,4 @@ The installer prints the address and the `admin` password. Then follow the [guid
 FUBS Meet is commercial software. Use after the trial needs a license. The notices of the open-source components are included in the product.
 
 ---
-FUBS Meet 3.10.0
+FUBS Meet 3.11.0

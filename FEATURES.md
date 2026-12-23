@@ -16,8 +16,9 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 
 - Scheduled meetings with an invitation link, optional password and waiting room
 - Guests join from the link, without an account
-- Screen sharing, chat, raised hands and reactions
-- Noise removal, blurred or own background, better light, face kept in the middle, hand raised by gesture
+- Screen sharing with zoom, pointer, pen and highlighter; chat, raised hands and reactions
+- Noise removal, blurred or own background (made for one person at the camera, stops by itself for groups), automatic light, contrast and colors, softer face, face kept in the middle, hand raised by gesture
+- Live captions in Persian, made by your own server: text over the picture and a script beside it that everyone can search. No sound or text leaves the server
 - Grid or speaker view with 9, 16 or 20 people per page
 - Picture quality adapts to each person's connection; the sound comes first
 
@@ -36,16 +37,18 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 | **People** | Owner, admin and user roles; disable an account without deleting it; password reset by email |
 | **Live view** | All running meetings on one page, each person's connection quality, remote control |
 | **Observation** | Group meetings only, always with a notice to everyone, and every use recorded. Off until the owner turns it on |
+| **Recording and archive** | Each person's sound in a file of its own, cameras, shared screens, timeline and chat; play or download. Always with a notice to everyone, open only to the owner and people the owner names, every view recorded, deleted after the days you set. Off until the owner turns it on |
 | **History** | Charts of load, people, network and quality for up to two years; what most likely lowered the quality; export and email reports |
 | **Ready at first start** | Looks at the server's hardware and chooses matching settings; a few plain questions do the rest. Every setting shows a suggestion and the risk of another choice |
 | **Overload guard** | Shows what processor, memory and internet line carry, and protects running meetings before they are full |
 | **Effects** | Decide for each effect whether it is automatic, on, chosen by people or not available, and how strong |
 | **Server help** | The server takes over effects and picture work, first for phones and weak computers, so that calls run smoothly there. When it is full, strong computers do their own part again. Automatic, by hand or off, with a limit |
+| **Captions** | Off, by choice or in every meeting; your own list of names and terms makes them more exact. They give way first when the server is busy |
 | **Upload budget** | One limit for the internet line, shared fairly. When it is near, small pictures save first; sound is never limited. Works in running meetings too, with a live graph |
 | **Video formats** | Chooses the most economical format every device in the meeting can play; can be fixed by hand |
 | **Troubleshooter** | Finds out where your server stands (own address, hosting, router, WAF, office only), shows the most important problem first with its cause, and opens the setting to correct |
 | **Self-repair** | Restarts a service that hangs, follows a changed internet address, retries a late certificate; warns before the disk, certificate or processor becomes a problem. Every part can be switched off |
-| **Storage** | What uses the disk, when it will be full, cleanup and retention |
+| **Storage** | What uses the disk, when it will be full, cleanup and retention; an empty second disk is prepared for recordings from the panel |
 | **Notifications** | Email for the events you choose, at once or as a summary |
 | **Logs** | Searchable events with export. Passwords and messages are never written |
 | **Backups and updates** | Every night, and before each update |
@@ -74,4 +77,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 3.10.0
+FUBS Meet 3.11.0
