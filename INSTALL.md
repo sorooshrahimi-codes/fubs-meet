@@ -1,0 +1,256 @@
+# Installation guide
+
+Install with one command, then follow the guide for your situation. The panel has the same guides with your server's own values: **System → Setup guides**.
+
+| Your situation | Guide |
+|---|---|
+| The server has its own public IP (rented or cloud server) | [A. One server](#a-one-server-with-a-public-ip) |
+| The server is in the office behind a router or firewall | [B. Router or firewall](#b-behind-a-router-or-firewall) |
+| A WAF, load balancer or reverse proxy receives web traffic | [C. WAF or reverse proxy](#c-behind-a-waf-or-reverse-proxy) |
+| Several firewalls, or more than one internet line | [D. Several firewalls or lines](#d-several-firewalls-or-internet-lines) |
+| Only the office and the VPN use it | [E. Office only](#e-office-only) |
+
+Replace these names in the examples:
+
+| Name | Meaning | Example |
+|---|---|---|
+| `<DOMAIN>` | Address people open | `meet.example.com` |
+| `<SERVER-IP>` | The server's address in your network | `192.168.10.50` |
+| `<PUBLIC-IP>` | Address the internet sees | `203.0.113.10` |
+
+## Requirements
+
+| | Minimum | Suggested for 15 people with video |
+|---|---|---|
+| System | Ubuntu 22.04 or 24.04, 64-bit (x86_64) | Ubuntu 24.04 |
+| Processor | 2 cores | 4 cores |
+| Memory | 2 GB | 4 GB |
+| Disk | 10 GB | 20 GB |
+| Internet line | 20 Mbit/s | 100 Mbit/s in both directions |
+
+A physical or virtual machine works. Give it a fixed address. It needs the internet during installation; if it has none, see [Install without internet](#install-without-internet).
+
+## Install
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/install.sh | sudo bash
+```
+
+The installer sets everything up, opens the ports in the server's own firewall and starts the service. It starts again by itself after a reboot. At the end it prints the address and the password of `admin`.
+
+## First sign-in
+
+1. Open `https://<SERVER-IP>/`. The browser warns because the certificate is still self-signed; continue.
+2. Sign in as `admin` and register your email address and organization to start the 30 free days.
+3. Change the password under **Account**.
+4. Delete the file with the first password:
+
+```bash
+sudo rm /opt/fubs-meet/data/initial-admin.txt
+```
+
+If the password is lost, make a new one:
+
+```bash
+sudo fubs-meet password
+```
+
+## Ports
+
+| Port | Protocol | Purpose | Needed |
+|---|---|---|---|
+| 443 | TCP | Web pages and meeting connection | Yes |
+| 80 | TCP | Redirect to HTTPS, automatic certificate | For Let's Encrypt |
+| 7882 | UDP | Audio and video, the fast path | Yes |
+| 7881 | TCP | Audio and video where UDP is blocked | Yes |
+| 3478 | UDP | Relay for strict networks | Yes |
+| 5349 | TCP | Relay for networks that allow only HTTPS | Optional; needs a trusted certificate on this server |
+
+Ports can be changed under **System → Network**. Never open 3000, 7880 or 2019: they are internal.
+
+## Guides
+
+### A. One server with a public IP
+
+1. **DNS:** create an A record: `<DOMAIN>` → `<PUBLIC-IP>`.
+2. **Panel:** under **System → Network → Address and HTTPS** enter the domain and the public IP, choose **Let's Encrypt** and save.
+3. **Provider's firewall:** if there is one (security group), open the [ports](#ports).
+4. [Check](#check).
+
+Cloud servers often show a private address inside. Enter the public one.
+
+### B. Behind a router or firewall
+
+1. Give the server a fixed address in your network.
+2. Forward the [ports](#ports) from `<PUBLIC-IP>` to `<SERVER-IP>`. **System → Setup guides → Ports** has ready commands for MikroTik, FortiGate and Linux, and a table for every other device.
+3. If the firewall blocks forwarded traffic by default, allow these ports to the server.
+4. Turn on **hairpin NAT** (NAT loopback) for the office networks. Without it the service works outside but not inside.
+5. Create the DNS record with the router's public IP, then enter domain, public IP and certificate in the panel as in guide A.
+6. [Check](#check).
+
+| Also | Do this |
+|---|---|
+| The address of the line changes | Leave the public IP empty in the panel and use a dynamic DNS name |
+| The router has no public IP of its own | Ask the internet provider for one; without it only the office can use the server |
+| SIP ALG or similar helpers | Turn them off for these ports |
+
+### C. Behind a WAF or reverse proxy
+
+Web traffic goes through the WAF. Audio and video go **directly** to the server; they are encrypted already and cannot pass a WAF.
+
+1. In the panel: **System → Network → Reverse proxy / WAF**. Turn it on, keep port 8080, and enter the address the WAF connects from.
+2. On the WAF, create a site for `<DOMAIN>`:
+
+| Setting | Value | If it is missing |
+|---|---|---|
+| Certificate | Trusted, for `<DOMAIN>` | Browsers warn and block the camera |
+| Backend | `http://<SERVER-IP>:8080` | The page does not open |
+| Host header | Passed unchanged | Sign-in fails with "Invalid request" |
+| X-Forwarded-For | The visitor's address | Everyone looks like one visitor and is locked out together |
+| WebSocket | Allowed for `/rtc` | Pages open, meetings do not connect |
+| Idle timeout | At least 120 seconds | Meetings reconnect every few minutes |
+| Request size | At least 1 MB | Uploading a logo or certificate fails |
+| Cache | Off for `/` and `/rtc` | Old pages are shown |
+| Bot or JavaScript challenge | Off for `/rtc` and `POST /` | The app and meetings do not connect |
+
+3. On the router, send public 443 and 80 to the WAF, and forward 7882/UDP, 7881/TCP and 3478/UDP directly to the server.
+4. In DNS, `<DOMAIN>` points to the public address of the WAF. The public IP in the panel stays the address of the audio and video ports.
+5. [Check](#check).
+
+A CDN works the same way. Its addresses must not be entered as the public IP.
+
+### D. Several firewalls or internet lines
+
+**Firewalls in a row**
+
+1. Draw the path from the internet to the server, device by device.
+2. The device with the public IP forwards the ports. A device behind it that also translates addresses forwards them again; one that only routes needs a rule that allows them.
+3. On each device allow UDP without deep inspection and set the UDP session timeout to at least 60 seconds.
+4. Test after each device. The first one where the test fails is the one to fix.
+
+**Several lines**
+
+- Choose one line for audio and video and enter its address in the panel.
+- Replies must leave through the same line. Use policy routing or connection marks for this server, and do not balance its traffic packet by packet.
+- As a reserve, prepare the same forwarding on the second line. When the first fails, change the DNS record and the public IP in the panel.
+
+### E. Office only
+
+1. Enter `<SERVER-IP>` as the public IP under **System → Network**.
+2. Create the name in your local DNS.
+3. Install a certificate your computers trust. Let's Encrypt does not work without access from the internet.
+4. Let the [ports](#ports) pass between the office networks and the server. Forward nothing from the internet.
+
+People outside connect through your VPN, which must carry UDP. Phones ring in the background only when the server and the phone can reach the internet.
+
+## DNS
+
+| Situation | The name points to |
+|---|---|
+| Server with a public IP | The server |
+| Behind a router | The router's public IP |
+| Behind a WAF or CDN | The WAF or CDN |
+| You also run a local DNS server | Optional: the same name with the local address of the server or WAF, which then needs a certificate for the name |
+| No domain | Open the server by its IP. Browsers warn and some phones block the camera, so use it for a first look only |
+
+## Certificate
+
+| Kind | When |
+|---|---|
+| Let's Encrypt | Free, renews itself. Port 80 must be reachable from the internet |
+| Your own | Install the certificate, private key and chain file under **System → Network → SSL certificate** |
+| Only on the WAF | Enough for the web. Install it here too for the relay on port 5349 |
+
+Convert a `.pfx` file first:
+
+```bash
+openssl pkcs12 -in cert.pfx -clcerts -nokeys -out cert.crt
+```
+
+```bash
+openssl pkcs12 -in cert.pfx -nocerts -nodes -out cert.key
+```
+
+```bash
+openssl pkcs12 -in cert.pfx -cacerts -nokeys -out chain.crt
+```
+
+## Security software
+
+On the server and on people's computers, allow the ports above. On the server, leave `/opt/fubs-meet` and `/var/lib/docker` out of live scanning.
+
+## Check
+
+1. **System → Troubleshooter → Check again.** Problems are listed by importance, with cause and solution.
+2. On a phone **with Wi-Fi off**, sign in and press **Test from this device**. It connects like a real meeting, directly and through the relay.
+3. Hold a test meeting with two people, then with five to ten.
+
+| Symptom | Cause | Solution |
+|---|---|---|
+| The page does not open | Port 443, DNS or the WAF's backend is wrong | Check the guide for your situation |
+| "Too many attempts" for everyone | The WAF's address is not entered in the panel | Guide C, step 1 |
+| The meeting stays at "Connecting" | WebSocket is blocked | Guide C, table |
+| Connected, but no picture and sound | Audio and video ports are not forwarded | [Ports](#ports) |
+| Works outside, not inside | Hairpin NAT is missing | Guide B, step 4 |
+| Works on computers, not on phones | The chain file of the certificate is missing | [Certificate](#certificate) |
+| Low quality for everyone | Line or processor is full | **System → History → Causes** |
+| Low quality for one person | That person's own connection | **System → Troubleshooter** |
+
+## Install without internet
+
+On another Linux computer with internet:
+
+```bash
+mkdir -p ~/meet-offline && cd ~/meet-offline
+```
+
+```bash
+curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/install.sh
+```
+
+```bash
+for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-3.6.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
+```
+
+```bash
+cat fubs-meet-3.6.0-amd64.tar.gz.part* > fubs-meet-3.6.0-amd64.tar.gz
+```
+
+Copy `install.sh` and the `.tar.gz` file to the server. Docker must already be installed there. Then run in that folder:
+
+```bash
+sudo bash install.sh --image fubs-meet-3.6.0-amd64.tar.gz
+```
+
+Ask your vendor for a license file: the online trial needs the internet ([License guide](LICENSE-GUIDE.md)).
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `sudo fubs-meet status` | Is everything running |
+| `sudo fubs-meet info` | Addresses and ports |
+| `sudo fubs-meet logs` | Live output |
+| `sudo fubs-meet password` | New password for `admin` |
+| `sudo fubs-meet users` | List of accounts |
+| `sudo fubs-meet backup`, `backups`, `restore` | Back up the database, list backups, restore one |
+| `sudo fubs-meet snapshot`, `restore-all` | Full copy with settings and certificates, restore it |
+| `sudo fubs-meet update`, `rollback` | Install the newest version, go back to the previous one |
+
+## Updates and backups
+
+- **Update:** **System → Updates**. A full copy is made first, meetings pause for 10 to 30 seconds, and the previous version comes back by itself if the new one does not start. Choose a quiet hour.
+- **From version 3.0:** run the install command once more. Accounts, passwords and settings stay.
+- **Backups:** the database is saved every night. **System → Storage → Retention** sets how many are kept.
+- **Your own backup:** all data is in `/opt/fubs-meet/data`. Copy this folder, or the whole virtual machine, to another place.
+- **Virtual machines:** keep the machine's UUID and network card address when you move it. The license is tied to them.
+
+## Checklist
+
+- [ ] `admin` password changed, first password file deleted
+- [ ] Domain, public IP and certificate set in the panel
+- [ ] Ports open or forwarded; hairpin NAT for the office
+- [ ] With a WAF: its address in the panel, WebSocket, timeout, no cache
+- [ ] Troubleshooter shows nothing critical
+- [ ] Device test from a phone on mobile data succeeds
+- [ ] Test meeting held

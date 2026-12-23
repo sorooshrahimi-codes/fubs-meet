@@ -10,7 +10,7 @@
 #   FUBS_DIR=/opt/fubs-meet where data, backups and settings are kept
 set -euo pipefail
 
-FUBS_VERSION_DEFAULT=3.5.0
+FUBS_VERSION_DEFAULT=3.6.0
 REPO=sorooshrahimi-codes/fubs-meet
 DIR=${FUBS_DIR:-/opt/fubs-meet}
 IMAGE_FILE=""
@@ -205,7 +205,7 @@ show_access() {
     echo "  Sign in:   $(sed -n 's/^username: //p' "$DIR/data/initial-admin.txt") / $(sed -n 's/^password: //p' "$DIR/data/initial-admin.txt")"
     echo "             change the password after signing in (Account), then: sudo rm $DIR/data/initial-admin.txt"
   fi
-  echo "  Then:      System → Troubleshooter, Logs, Settings (domain, HTTPS, ports), Help & apps"
+  echo "  Then:      System → Troubleshooter, Logs, Network (domain, HTTPS, ports), Help & apps"
   echo
 }
 
