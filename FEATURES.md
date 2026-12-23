@@ -36,7 +36,10 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 | **Live view** | All running meetings on one page, each person's connection quality, remote control |
 | **Observation** | Group meetings only, always with a notice to everyone, and every use recorded. Off until the owner turns it on |
 | **History** | Charts of load, people, network and quality for up to two years; what most likely lowered the quality; export and email reports |
-| **Troubleshooter** | Names the cause of a problem and the solution; tests the connection from any phone or computer |
+| **Ready at first start** | Looks at the server's hardware and chooses matching settings; a few plain questions do the rest. Every setting shows a suggestion and the risk of another choice |
+| **Overload guard** | Shows what processor, memory and internet line carry, and protects running meetings before they are full |
+| **Troubleshooter** | Finds out where your server stands (own address, hosting, router, WAF, office only), shows the most important problem first with its cause, and opens the setting to correct |
+| **Self-repair** | Restarts a service that hangs, follows a changed internet address, retries a late certificate; warns before the disk, certificate or processor becomes a problem. Every part can be switched off |
 | **Storage** | What uses the disk, when it will be full, cleanup and retention |
 | **Notifications** | Email for the events you choose, at once or as a summary |
 | **Logs** | Searchable events with export. Passwords and messages are never written |

@@ -100,10 +100,11 @@ Check the law on informing employees before you turn observing on.
 |---|---|
 | Overview | State of the server at a glance |
 | History | Charts of load, people, network and quality; what most likely lowered quality; values with export; recording and email reports |
-| Troubleshooter | Problems by importance, with cause and solution; test from a device |
+| Troubleshooter | Problems by importance, with cause and solution; test from a device; where the server is; what was repaired; switches for self-repair and warnings |
 | Logs | Events with search, filters and export |
-| Network | Address, certificate, proxy, ports |
-| Meetings | Number of meetings and people, picture quality |
+| Quick setup | Hardware found, what was set for it, what you can add; set everything up with a few questions |
+| Network | Address, certificate, proxy, ports. Usual values are folded under **Customize**; each setting shows a suggestion and its risk |
+| Meetings | Number of meetings and people, picture quality; use and need of processor, memory and upload; overload guard |
 | Appearance | Name, logo and icon; colors; languages; the standard layout and its lock |
 | Notifications | Email rules, mail server, password reset by email |
 | Storage | What uses the disk, when it will be full, cleanup, backups, how long things are kept |
