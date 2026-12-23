@@ -104,7 +104,7 @@ Check the law on informing employees before you turn observing on.
 | Logs | Events with search, filters and export |
 | Quick setup | Hardware found, what was set for it, what you can add; set everything up with a few questions |
 | Network | Address, certificate, proxy, ports. Usual values are folded under **Customize**; each setting shows a suggestion and its risk |
-| Meetings | Number of meetings and people, picture quality; use and need of processor, memory and upload; overload guard |
+| Meetings | Number of meetings and people, picture quality; upload budget with a live graph; video formats; use and need of processor, memory and upload; overload guard |
 | Appearance | Name, logo and icon; colors; languages; the standard layout and its lock |
 | Notifications | Email rules, mail server, password reset by email |
 | Storage | What uses the disk, when it will be full, cleanup, backups, how long things are kept |
