@@ -17,7 +17,7 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 - Scheduled meetings with an invitation link, optional password and waiting room
 - Guests join from the link, without an account
 - Screen sharing with zoom, pointer, pen and highlighter; chat, raised hands and reactions
-- Noise removal, blurred or own background (made for one person at the camera, stops by itself for groups), automatic light, contrast and colors, softer face, face kept in the middle, hand raised by gesture
+- Noise removal, other voices around the speaker turned down, blurred or own background (made for one person at the camera, stops by itself for groups), automatic light, contrast and colors, softer face, face kept in the middle, hand raised by gesture
 - Live captions in Persian, made by your own server: text over the picture and a script beside it that everyone can search. No sound or text leaves the server
 - Grid or speaker view with 9, 16 or 20 people per page
 - Picture quality adapts to each person's connection; the sound comes first; small pictures become clearer on devices that have power to spare
@@ -37,8 +37,8 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 | **People** | Owner, admin and user roles; disable an account without deleting it; password reset by email |
 | **Live view** | All running meetings on one page, each person's connection quality, remote control |
 | **Observation** | Group meetings only, always with a notice to everyone, and every use recorded. Off until the owner turns it on |
-| **Recording and archive** | Each person's sound in a file of its own, cameras, shared screens, timeline and chat; play or download. Always with a notice to everyone, open only to the owner and people the owner names, every view recorded, deleted after the days you set. Off until the owner turns it on |
-| **Text and summary of recordings** | After the meeting, Persian speech becomes text with names and times, beside the player: search it, click to hear the place, save or print it. Decisions, tasks and open questions are picked out, each with a link to what was said. Made on your server at low priority; only people whose notice said so are written down. |
+| **Recording and archive** | Each person's sound in a file of its own, cameras, shared screens, timeline and chat; play or download. Started by administrators, with a blinking sign for everyone; open to the administrator who started it, the owner and people the owner names, every view recorded, deleted after the days you set. Off until the owner turns it on |
+| **Text and summary of recordings** | After the meeting, Persian speech becomes text with names and times, beside the player: search it, click to hear the place, save or print it. A reading version puts it into tidy paragraphs; the exact text stays one choice away. Decisions, tasks and open questions are picked out, each with a link to what was said. Made on your server at low priority; only people whose notice said so are written down. |
 | **History** | Charts of load, people, network and quality for up to two years; what most likely lowered the quality; export and email reports |
 | **Ready at first start** | Looks at the server's hardware and chooses matching settings; a few plain questions do the rest. Every setting shows a suggestion and the risk of another choice |
 | **Overload guard** | Shows what processor, memory and internet line carry, and protects running meetings before they are full |
@@ -78,4 +78,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 3.12.0
+FUBS Meet 4.0.0

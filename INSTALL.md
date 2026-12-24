@@ -85,7 +85,7 @@ Cloud servers often show a private address inside. Enter the public one.
 1. Give the server a fixed address in your network.
 2. Forward the [ports](#ports) from `<PUBLIC-IP>` to `<SERVER-IP>`. **System → Setup guides → Ports** has ready commands for MikroTik, FortiGate and Linux, and a table for every other device.
 3. If the firewall blocks forwarded traffic by default, allow these ports to the server.
-4. Turn on **hairpin NAT** (NAT loopback) for the office networks. Without it the service works outside but not inside.
+4. Turn on **hairpin NAT** (NAT loopback) for the office networks, or let the office DNS answer `<DOMAIN>` with the local address. Without one of them the page opens outside but not inside. Audio, video and the relay do not need it.
 5. Create the DNS record with the router's public IP, then enter domain, public IP and certificate in the panel as in guide A.
 6. [Check](#check).
 
@@ -118,7 +118,9 @@ Web traffic goes through the WAF. Audio and video go **directly** to the server;
 4. In DNS, `<DOMAIN>` points to the public address of the WAF. The public IP in the panel stays the address of the audio and video ports.
 5. [Check](#check).
 
-A CDN works the same way. Its addresses must not be entered as the public IP.
+Separate the traffic by port on the router or edge firewall, not on the WAF. If the whole public address is translated to the WAF (one-to-one NAT), change that to forwarding single ports, or use a second public address for audio and video. Audio and video come from the visitors themselves, so allow these ports from every address.
+
+A CDN works the same way, also in front of a WAF: it carries only the web pages. Its addresses must not be entered as the public IP. Turn WebSocket on there, and let the WAF keep the `X-Forwarded-For` it receives from the CDN.
 
 ### D. Several firewalls or internet lines
 
@@ -210,17 +212,17 @@ curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/i
 ```
 
 ```bash
-for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-3.12.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
+for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-4.0.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
 ```
 
 ```bash
-cat fubs-meet-3.12.0-amd64.tar.gz.part* > fubs-meet-3.12.0-amd64.tar.gz
+cat fubs-meet-4.0.0-amd64.tar.gz.part* > fubs-meet-4.0.0-amd64.tar.gz
 ```
 
 Copy `install.sh` and the `.tar.gz` file to the server. Docker must already be installed there. Then run in that folder:
 
 ```bash
-sudo bash install.sh --image fubs-meet-3.12.0-amd64.tar.gz
+sudo bash install.sh --image fubs-meet-4.0.0-amd64.tar.gz
 ```
 
 Send the server's ID to your vendor and import the license file you receive, also for the 30 free days ([License guide](LICENSE-GUIDE.md)).
@@ -272,4 +274,4 @@ Send the server's ID to your vendor and import the license file you receive, als
 - [ ] Test meeting held
 
 ---
-FUBS Meet 3.12.0
+FUBS Meet 4.0.0
