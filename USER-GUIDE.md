@@ -57,7 +57,7 @@ Guests need no account. With a waiting room, wait until the host lets you in.
 - **Layout:** grid or speaker view, people per page, hide your own picture.
 - **Chat:** messages to everyone in the meeting.
 - **Captions** (Persian): what is said appears as text over the picture. The panel beside it keeps everything since you joined. Search it, press a name to give that person a name only you see, or save the text. Everyone sees a notice while captions are on. A computer writes the text, so words can be wrong.
-- **Recording:** while a meeting is recorded, a red bar says so at the top the whole time. If you join later you are asked first. You are recorded only while your page shows this bar.
+- **Recording:** while a meeting is recorded, a red bar says so at the top the whole time. It also says when the words are written down as text. If you join later you are asked first. You are recorded only while your page shows this bar.
 - **Your own small picture** in a meeting of two: drag it wherever it is not in the way. The place is remembered.
 - **Effects** (gear button before joining, **Layout** > **Effects** in the meeting): blur or replace the background, remove noise, better light, colors and contrast, softer face, keep your face in the middle, raise your hand with an open palm. A background is meant for one person at the camera: when more people sit there, the program shows the room again, or asks first if you chose the background yourself. If the background effect fails, your camera turns off, so that your room is not shown. On a slow connection the program may offer to blur the background: the picture then needs less data and stays smoother. The server can do this work for your device; your own small picture then shows what the others see.
 
@@ -116,6 +116,10 @@ Recording is off at first. Turn it on under **System** > **Meetings** > **Record
 - **Archive:** each recording has one sound file per person, the cameras and shared screens, a timeline and the chat. Play it in the panel or download everything as one file.
 - **Who may open it:** only owners, until you give a person access with **Give access**. Each start, stop, view, download and deletion is written to the audit log with the name.
 - **How long:** recordings are deleted after 30 days. Change the days in the settings, or press **Keep** for a single recording.
+- **Text and summary** (Persian): after the meeting the server writes down what was said, with name and time, and picks out decisions, tasks and open questions. A click plays the place. Search inside one recording or over all of them; save the text as a file, as subtitles, or print it.
+- **Who is written down:** the notice in the meeting says that text is made. People who did not see it are left out of the text.
+- **Check it:** a computer writes both, and words can be wrong. Listen to the place before you act on a decision.
+- **Settings:** **System** > **Meetings** > **Text of recordings**. Turn it off, or let only owners read it. All of it runs on your server, after the meetings.
 - **Space:** a recording stops by itself before the disk is full; the meeting goes on. Recordings are not part of the backups: download what you want to keep.
 
 Check the law on recording people before you turn it on.
@@ -152,4 +156,4 @@ Check the law on recording people before you turn it on.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 3.11.0
+FUBS Meet 3.12.0

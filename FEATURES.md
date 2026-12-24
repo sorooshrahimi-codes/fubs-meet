@@ -20,7 +20,7 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 - Noise removal, blurred or own background (made for one person at the camera, stops by itself for groups), automatic light, contrast and colors, softer face, face kept in the middle, hand raised by gesture
 - Live captions in Persian, made by your own server: text over the picture and a script beside it that everyone can search. No sound or text leaves the server
 - Grid or speaker view with 9, 16 or 20 people per page
-- Picture quality adapts to each person's connection; the sound comes first
+- Picture quality adapts to each person's connection; the sound comes first; small pictures become clearer on devices that have power to spare
 
 **For the host:** close all microphones and let people speak one by one, turn cameras off, lock, remove and block, decide who may share or write, show one person to everyone, hand the meeting over.
 
@@ -38,12 +38,13 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 | **Live view** | All running meetings on one page, each person's connection quality, remote control |
 | **Observation** | Group meetings only, always with a notice to everyone, and every use recorded. Off until the owner turns it on |
 | **Recording and archive** | Each person's sound in a file of its own, cameras, shared screens, timeline and chat; play or download. Always with a notice to everyone, open only to the owner and people the owner names, every view recorded, deleted after the days you set. Off until the owner turns it on |
+| **Text and summary of recordings** | After the meeting, Persian speech becomes text with names and times, beside the player: search it, click to hear the place, save or print it. Decisions, tasks and open questions are picked out, each with a link to what was said. Made on your server at low priority; only people whose notice said so are written down. |
 | **History** | Charts of load, people, network and quality for up to two years; what most likely lowered the quality; export and email reports |
 | **Ready at first start** | Looks at the server's hardware and chooses matching settings; a few plain questions do the rest. Every setting shows a suggestion and the risk of another choice |
 | **Overload guard** | Shows what processor, memory and internet line carry, and protects running meetings before they are full |
 | **Effects** | Decide for each effect whether it is automatic, on, chosen by people or not available, and how strong |
 | **Server help** | The server takes over effects and picture work, first for phones and weak computers, so that calls run smoothly there. When it is full, strong computers do their own part again. Automatic, by hand or off, with a limit |
-| **Captions** | Off, by choice or in every meeting; your own list of names and terms makes them more exact. They give way first when the server is busy |
+| **Captions** | Off, by choice or in every meeting; your own list of names and terms makes them more exact. Servers with 8 cores or more read each finished sentence with two speech models. They give way first when the server is busy |
 | **Upload budget** | One limit for the internet line, shared fairly. When it is near, small pictures save first; sound is never limited. Works in running meetings too, with a live graph |
 | **Video formats** | Chooses the most economical format every device in the meeting can play; can be fixed by hand |
 | **Troubleshooter** | Finds out where your server stands (own address, hosting, router, WAF, office only), shows the most important problem first with its cause, and opens the setting to correct |
@@ -77,4 +78,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 3.11.0
+FUBS Meet 3.12.0

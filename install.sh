@@ -10,7 +10,7 @@
 #   FUBS_DIR=/opt/fubs-meet where data, backups and settings are kept
 set -euo pipefail
 
-FUBS_VERSION_DEFAULT=3.11.0
+FUBS_VERSION_DEFAULT=3.12.0
 REPO=sorooshrahimi-codes/fubs-meet
 DIR=${FUBS_DIR:-/opt/fubs-meet}
 IMAGE_FILE=""
@@ -295,8 +295,8 @@ snapshot() { # full copy of what the server keeps, without recordings: database 
   [ -d "$DIR/data" ] || return 0
   docker exec $NAME node /opt/fubs/runtime/ctl.mjs backup >/dev/null 2>&1 || true # consistent copy of a live database
   local f="$DIR/snapshots/fubs-meet-$(date +%Y-%m-%dT%H-%M-%S)-${1:-manual}.tar.gz"
-  tar -C "$DIR" --exclude=data/logs --exclude=data/backups --exclude=data/run --exclude=data/update --exclude=data/recordings \
-    -czf "$f" data fubs-meet.conf 2>/dev/null || tar -C "$DIR" --exclude=data/recordings -czf "$f" data 2>/dev/null || return 1
+  tar -C "$DIR" --exclude=data/logs --exclude=data/backups --exclude=data/run --exclude=data/update --exclude=data/recordings --exclude=data/models \
+    -czf "$f" data fubs-meet.conf 2>/dev/null || tar -C "$DIR" --exclude=data/recordings --exclude=data/models -czf "$f" data 2>/dev/null || return 1
   chmod 600 "$f"
   ls -1t "$DIR"/snapshots/fubs-meet-*.tar.gz 2>/dev/null | tail -n +11 | xargs -r rm -f
   echo "$f"
