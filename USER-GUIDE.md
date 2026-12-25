@@ -46,7 +46,7 @@ A video call can be answered with voice only. Missed calls stay under **Recent**
 - During a meeting the picture goes on in a small window while you use another app. Microphone and hang-up are in the notification.
 - The sound button switches between speaker, earpiece, cable and Bluetooth.
 - Some makers stop apps to save battery. If calls are missed, allow the app to run in the background; **This phone** opens the right page.
-- **New versions:** when the server has a newer app, a bar in the app says so. Press **Update now**: the app fetches the file from your own server, checks it and opens the installation. Android asks once whether the app may do that. Your account stays signed in.
+- **New versions:** when the server was updated, an older app cannot be used until it is updated too; a call that rings or runs is finished first. Press **Update now**: the app fetches the file from your own server, checks it and opens the installation. Android asks once whether the app may do that. Your account stays signed in. If the installation does not start, press **Download in the browser**. The program installed on a computer comes from the server and loads its new version by itself.
 
 ## Chats
 
@@ -196,6 +196,7 @@ Each setting shows a suggestion and the risk of another choice.
 
 | Problem | Solution |
 |---|---|
+| "Your browser is too old" | Update Chrome, Edge, Firefox or Safari as the page says. Needed: Windows 10 or later, a Mac or iPhone with Safari 15 or later, Android 10 or later for the app |
 | Others cannot see or hear you | Allow the camera and microphone in the browser, and close other programs that use them |
 | The phone does not ring | Turn on the app's notifications in the phone's settings. On iPhone open the app from the Home Screen |
 | The Android app says the certificate is not trusted | The app then shows whose certificate it is and asks once. Ask your administrator before you accept. With a certificate of a known authority the question does not appear |
@@ -210,4 +211,4 @@ Each setting shows a suggestion and the risk of another choice.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 4.1.1
+FUBS Meet 4.1.2
