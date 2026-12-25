@@ -10,7 +10,7 @@
 #   FUBS_DIR=/opt/fubs-meet where data, backups and settings are kept
 set -euo pipefail
 
-FUBS_VERSION_DEFAULT=4.1.3
+FUBS_VERSION_DEFAULT=4.2.0
 REPO=sorooshrahimi-codes/fubs-meet
 DIR=${FUBS_DIR:-/opt/fubs-meet}
 IMAGE_FILE=""
@@ -571,6 +571,65 @@ prepare() { # name id bytes. Fails with WHY. Everything about the disk is found 
   PLACE=$m
 }
 disk_lock() { exec 9>"${FUBS_RUN:-/run}/fubs-meet-update.lock"; flock -n 9; } # shared with updates: both replace the container
+# ---- The command line in the panel (System → Command line) ----
+# Off until "fubs-meet terminal on" is given here. Then systemd listens on a socket in the folder of the host, which only root
+# (and so the app in its container) can open, and starts "fubs-meet _shell" for every connection. It opens nothing but Linux's
+# own sign-in: the user, the password, and whatever PAM asks for on this server decide.
+shell_can() { for c in script login pkill stty mkfifo; do command -v $c >/dev/null || { echo "$c"; return 1; }; done; [ -d /run/systemd/system ] || { echo systemd; return 1; }; }
+shell_on() {
+  local miss; miss=$(shell_can) || die "this needs $miss on the server"
+  mkdir -p "$HOST/shell"; chmod 700 "$HOST/shell"
+  cat > /etc/systemd/system/fubs-meet-shell.socket <<UNIT
+[Unit]
+Description=FUBS Meet: command line in the web panel
+[Socket]
+ListenStream=$HOST/shell/sock
+SocketMode=0600
+DirectoryMode=0700
+Accept=yes
+MaxConnections=4
+RemoveOnStop=yes
+[Install]
+WantedBy=sockets.target
+UNIT
+  cat > /etc/systemd/system/fubs-meet-shell@.service <<'UNIT'
+[Unit]
+Description=FUBS Meet: sign-in of Linux for the web panel
+CollectMode=inactive-or-failed
+[Service]
+ExecStart=/usr/local/bin/fubs-meet _shell
+StandardInput=socket
+StandardOutput=socket
+StandardError=null
+UNIT
+  systemctl daemon-reload; systemctl enable --now fubs-meet-shell.socket >/dev/null 2>&1 || die "could not start it (systemctl status fubs-meet-shell.socket)"
+}
+shell_off() {
+  systemctl disable --now fubs-meet-shell.socket >/dev/null 2>&1 || true
+  local f t; for f in /run/fubs-meet-shell/*; do [ -f "$f" ] && t=$(cat "$f") && shell_end "$t"; done
+  rm -rf "$HOST/shell" /run/fubs-meet-shell /etc/systemd/system/fubs-meet-shell.socket /etc/systemd/system/fubs-meet-shell@.service; systemctl daemon-reload >/dev/null 2>&1 || true
+}
+shell_end() { # everything that still runs on this terminal; the session of Linux is not part of our service
+  [[ $1 =~ ^/dev/pts/[0-9]{1,6}$ ]] || return 0
+  pkill -HUP -t "${1#/dev/}" 2>/dev/null || true; sleep 0.5; pkill -KILL -t "${1#/dev/}" 2>/dev/null || true
+}
+shell_serve() {
+  local op id c r more dir=${FUBS_SHELL_RUN:-/run/fubs-meet-shell} f w; export LC_ALL=C
+  IFS=' ' read -r -t 5 -n 100 op id c r more || return 0
+  [[ $op =~ ^(open|size)$ && $id =~ ^[0-9a-f]{32}$ && $c =~ ^[1-9][0-9]{1,2}$ && $r =~ ^[1-9][0-9]{0,2}$ && -z $more ]] || return 0
+  mkdir -p "$dir"; chmod 700 "$dir"; f=$dir/$id
+  if [ "$op" = size ]; then [ -f "$f" ] && stty -F "$(cat "$f")" cols "$c" rows "$r" 2>/dev/null; return 0; fi
+  [ ! -e "$f" ] || return 0
+  w=$(mktemp -d "$dir/in.XXXXXX"); mkfifo -m 600 "$w/keys"; exec 3<&0
+  # The keys go through a pipe, so that the end of the connection is noticed and ends what still runs on the terminal.
+  # Opened for reading and writing: opening must not wait for the other side.
+  exec 4<>"$w/keys"
+  ( cat <&3 >&4; [ -f "$f" ] && shell_end "$(cat "$f")" ) & local keys=$!
+  env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin TERM=xterm-256color LANG=C.UTF-8 SHELL=/bin/sh F="$f" C="$c" R="$r" \
+    script -qfc 'tty > "$F"; stty sane echo cols "$C" rows "$R"; exec login' /dev/null <&4 2>/dev/null 3<&- 4<&- || true
+  [ -f "$f" ] && shell_end "$(cat "$f")"; kill "$keys" 2>/dev/null || true; pkill -P "$keys" 2>/dev/null || true; rm -rf "$f" "$w"
+}
+
 disk_panel() {
   local req t arg last
   export LC_ALL=C; mkdir -p "$HOST"; touch "$HOST/seen"; chmod 600 "$HOST/seen"
@@ -701,11 +760,23 @@ case "${1:-help}" in
     say "new recordings are written to $(cat "$DIR/recordings.path" 2>/dev/null || echo "$DIR/data/recordings"). Older ones stay where they are." ;;
   disks) disks_show ;;
   prepare-disk) [ -n "${2:-}" ] || die "usage: sudo fubs-meet prepare-disk <name from: sudo fubs-meet disks>"; prepare_by_hand "$2" ;;
+  terminal)
+    case "${2:-}" in
+      on)
+        echo "The owner can then open the command line of this server in the web panel. Whoever has the owner's password and a user of"
+        echo "Linux with its password has the whole server. Allow owners only from known addresses, and use two-step sign-in."
+        [ "${3:-}" = --yes ] || { read -r -p "Switch it on? [y/N] " a; [ "$a" = y ] || exit 0; }
+        shell_on; say "on: System → Command line in the panel. Off again: sudo fubs-meet terminal off" ;;
+      off) shell_off; say "off. Open windows were closed." ;;
+      *) if systemctl is-active -q fubs-meet-shell.socket 2>/dev/null; then echo "on"; else echo "off"; fi; echo "usage: sudo fubs-meet terminal on | off" ;;
+    esac ;;
+  _shell) shell_serve ;; # started by systemd for the command line in the panel
   _disk) disk_panel ;; # started by systemd when the web panel asks for the list of disks or for one to be prepared
   info) show_access ;;
   uninstall)
     read -r -p "Remove the server container and image? Data in $DIR stays. [y/N] " a; [ "$a" = y ] || exit 0
     docker rm -f $NAME >/dev/null 2>&1 || true; docker images -q fubs-meet | xargs -r docker rmi -f >/dev/null
+    shell_off
     rm -f /usr/local/bin/fubs-meet; say "removed. Data kept in $DIR (delete it yourself if you want)" ;;
   _run) run "$2"; wait_up ;;
   _load) load_image "$2" "${3:-}" ;;
@@ -720,6 +791,7 @@ FUBS Meet server
   sudo fubs-meet address-rules-off  owners and administrators may sign in from every address again
   sudo fubs-meet two-step-off [user]  phone lost: the password alone signs in again
   sudo fubs-meet users              list accounts
+  sudo fubs-meet terminal on | off  the command line of this server in the web panel (off by default)
   sudo fubs-meet license [email [organization]]   show the license, or register: the key is sent to this address
   sudo fubs-meet license <key>      enter a license key
   sudo fubs-meet recordings [folder|default]   write recordings to a folder on another disk

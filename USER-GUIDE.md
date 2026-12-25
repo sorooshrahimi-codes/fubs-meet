@@ -17,7 +17,8 @@ Your administrator gives you the address, a user name and a password.
 |---|---|
 | Computer | Open the address in Chrome, Edge, Firefox or Safari |
 | Android | Open the address on the phone and press **Get the app** > **Android**. The app knows the address by itself |
-| Computer, as a program of its own | Press **Get the app** > **Computer**: an own window and icon on Windows, Mac and Linux |
+| Windows, as a program of its own | Press **Get the app** > **Computer**, open the downloaded file and follow it. It rings while its window is closed and tells you about new versions |
+| Mac and Linux, as a program of its own | Press **Get the app** > **Computer**: an own window and icon |
 | iPhone and iPad | Open the address in Safari, tap Share, then Add to Home Screen. From then on open it from that icon |
 
 - Allow the camera, microphone and notifications the first time. Without notifications a phone does not ring.
@@ -88,6 +89,7 @@ Guests need no account. With a waiting room, wait until the host lets you in.
 - **Effects** (gear button before joining, **Layout** > **Effects** in the meeting): blur or replace the background, remove noise, turn down other voices around you (switch this off when several people share one microphone), better light, colors and contrast, more light on a face in front of a window and less where the sun burns it, clearer fine detail, a calmer background on weak lines, softer face, keep your face in the middle, raise your hand with an open palm. A background is meant for one person at the camera: when more people sit there, the program shows the room again, or asks first if you chose the background yourself. If the background effect fails, your camera turns off, so that your room is not shown. If the owner allows it, the program offers to blur the background on a slow connection: the picture then needs less data. The server can do this work for your device; your own small picture then shows what the others see.
 - **Effects line:** the row at the top of the meeting shows which effects are on; one touch switches them. **Mirror** turns your own view, and **Layout** > **Effects** also turns the picture other people see. The line can be hidden there.
 - **A calm start:** a phone begins with the plain picture. The server helps first, and effects come by themselves once the device has shown that it carries them.
+- **On a site, in the open:** the program notices open air by itself and corrects the light on faces in front of the sky. With a crowd, or when you turn the camera around to show the place, nothing is treated as background and the voices of everybody nearby are heard. You can choose it yourself under **Layout** > **Effects** > **Where I am**.
 
 On iPhone and iPad keep the meeting on the screen. The call pauses while another app is open.
 
@@ -107,6 +109,8 @@ Admins and owners create meetings under **Meetings**:
 | Turn cameras off | For one person or everyone |
 | Lock | Nobody new can join |
 | Sharing and chat | For everyone, or hosts only |
+| Surroundings | For meetings on site: a room, open air, or a crowd. Automatic: each device finds out by itself |
+| Logo of the guests | Under **Layout**: title and logo of the guests at the top right, if the owner allows it |
 | Show to everyone | One person's picture is large for all |
 | Remove | You can also stop the person from coming back |
 | Make host | Useful when you have to leave early. When the last host leaves, the program asks who takes over; without an answer it chooses: owners and admins first, then colleagues, then whoever came first |
@@ -186,6 +190,7 @@ Check the law on recording people before you turn it on.
 | Appearance | Name, logo and icon; size and height of the logo at the top left of meetings, and whether administrators may change it; colors; languages; the standard layout and its lock |
 | Notifications | Email rules, mail server, password reset by email |
 | Storage | What uses the disk, when it will be full, a second disk, backups, how long things are kept; **Save and bring in**: settings, people, groups, words, planned meetings and logs in one locked file |
+| Command line | The Linux command line of the server, for owners. Off until it is switched on once on the server; asks for the panel password and then for a Linux account ([Installation guide](INSTALL.md#commands)) |
 | Updates | Install a new version with one button |
 | License | Days left, key or file ([License guide](LICENSE-GUIDE.md)) |
 | Setup guides | Network setup for each situation, with your server's values |
@@ -211,4 +216,4 @@ Each setting shows a suggestion and the risk of another choice.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 4.1.3
+FUBS Meet 4.2.0

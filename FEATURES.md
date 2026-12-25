@@ -22,6 +22,10 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 - Layouts that follow the number of people, the shared screen and the shape of the display, upright or wide; grid, speaker, two large, over the picture or only one person; full screen
 - Join without a camera or microphone; a device that is unplugged is replaced by the next one
 - Meeting clock with a notice before the end and extension by the host
+- **The line is measured first:** while a meeting is being prepared, the program measures what the internet line really carries and begins with the picture that fits. On fast mobile lines the picture is sharp from the first seconds, and it follows when the line changes
+- **Every device understands every other:** each one sends in the best format it has; the server translates for a device that cannot play it
+- **Indoors, outdoors, in a crowd:** the program notices the surroundings and treats picture and voices accordingly; hosts can set it by hand
+- **Your guests' logo** beside yours at the top, if the owner allows it, and one look for all pictures, so that nobody is much darker than the rest
 - **Made for weak internet:** the picture becomes smaller before the sound suffers, the sound is sent in several copies against gaps, and at the worst photos and sound go on. Slow pictures are made to move smoothly on the viewer's device
 - **Nobody falls out:** when somebody's internet breaks, their place stays with the reason, and they come back by themselves within seconds
 - **Live means live:** the mouse, windows and pages of a shared screen arrive at once even on thin lines, then turn sharp; print held in front of a camera becomes readable
@@ -62,7 +66,8 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 | **Ready at first start** | Looks at the server's hardware and chooses matching settings; a few plain questions do the rest. Every setting shows a suggestion and the risk of another choice |
 | **Overload guard** | Shows what processor, memory and internet line carry, and protects running meetings before they are full |
 | **Effects** | Decide for each effect whether it is automatic, on, chosen by people or not available, and how strong |
-| **Server help** | The server takes over effects and picture work, first for phones and weak computers, so that calls run smoothly there. When it is full, strong computers do their own part again. Automatic, by hand or off, with a limit |
+| **Command line** | The command line of the server in the panel, with the sign-in of Linux a second time. Off until it is switched on at the server itself |
+| **Server help** | The server takes over effects and picture work for devices that cannot do it themselves, so that calls run smoothly there. Healthy devices keep their own, sharper picture. Automatic, by hand or off, with a limit |
 | **Captions** | Off, by choice or in every meeting; your own list of names and terms makes them more exact. Servers with 8 cores or more read each finished sentence with two speech models. They give way first when the server is busy |
 | **Upload budget** | One limit for the internet line, shared fairly. When it is near, small pictures save first; sound is never limited. Works in running meetings too, with a live graph |
 | **The best the line carries** | On a weak line sound first and a small picture; on a good line with a good camera up to 1440p and fuller sound, by itself and in both directions |
@@ -99,4 +104,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 4.1.3
+FUBS Meet 4.2.0
