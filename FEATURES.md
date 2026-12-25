@@ -19,8 +19,14 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 - Screen sharing with zoom, pointer, pen and highlighter; chat, raised hands and reactions
 - Noise removal, other voices around the speaker turned down, blurred or own background (made for one person at the camera, stops by itself for groups), automatic light, contrast and colors, softer face, face kept in the middle, hand raised by gesture
 - Live captions in Persian, made by your own server: text over the picture and a script beside it that everyone can search. No sound or text leaves the server
-- Grid or speaker view with 9, 16 or 20 people per page
-- Picture quality adapts to each person's connection; the sound comes first; small pictures become clearer on devices that have power to spare
+- Layouts that follow the number of people, the shared screen and the shape of the display, upright or wide; grid, speaker, two large, over the picture or only one person; full screen
+- Join without a camera or microphone; a device that is unplugged is replaced by the next one
+- Meeting clock with a notice before the end and extension by the host
+- **Made for weak internet:** the picture becomes smaller before the sound suffers, the sound is sent in several copies against gaps, and at the worst photos and sound go on. Slow pictures are made to move smoothly on the viewer's device
+- **Nobody falls out:** when somebody's internet breaks, their place stays with the reason, and they come back by themselves within seconds
+- **Live means live:** the mouse, windows and pages of a shared screen arrive at once even on thin lines, then turn sharp; print held in front of a camera becomes readable
+- **Faces in good light:** in front of a window, in the sun or in a dim room, for one person or several, without touching the rest of the picture
+- Picture quality adapts to each person's connection; small pictures become clearer on devices that have power to spare
 
 **For the host:** close all microphones and let people speak one by one, turn cameras off, lock, remove and block, decide who may share or write, show one person to everyone, hand the meeting over.
 
@@ -30,14 +36,27 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 - Phones ring even when the app is closed
 - Contacts with presence, recent and missed calls
 
+## Chats
+
+- One-to-one and group chats with files, pictures, voice messages, emoji, reactions, answers and link previews
+- Calls straight from the chat; notices on every device
+- Everything stays on your server; the owner sets limits and how long messages are kept
+
 ## For the owner and administrators
 
 | Area | What you get |
 |---|---|
 | **People** | Owner, admin and user roles; disable an account without deleting it; password reset by email |
+| **Speaking in turns** | One microphone for the meeting: people stand in a line and the turn goes on by itself, or a host gives it; set for all meetings, for one, or during a meeting |
+| **Groups and rights** | Decide for everybody or for a group who may call, write, send files, share, make meetings and see all accounts; meetings only for chosen groups |
+| **Two-step sign-in** | Password and a code from the phone, without SMS or internet; backup codes; required for nobody, administrators or everybody |
+| **Allowed addresses** | The owner's and administrators' rights only from chosen addresses, networks and ranges; off at first |
 | **Live view** | All running meetings on one page, each person's connection quality, remote control |
 | **Observation** | Group meetings only, always with a notice to everyone, and every use recorded. Off until the owner turns it on |
-| **Recording and archive** | Each person's sound in a file of its own, cameras, shared screens, timeline and chat; play or download. Started by administrators, with a blinking sign for everyone; open to the administrator who started it, the owner and people the owner names, every view recorded, deleted after the days you set. Off until the owner turns it on |
+| **Recording and archive** | Each person's sound in a file of its own, cameras, shared screens, timeline and chat; play or download. Started by administrators, with a blinking sign for everyone; open to the administrator who started it, the owner and people the owner names, every view recorded, recent ones at hand, older ones in the archive, the oldest deleted, on your schedule. Off until the owner turns it on |
+| **One small film** | After the meeting the server makes one film of about 60 to 140 MB per hour: whoever speaks is large, the others small beside, with captions that can be switched on and off. A page shows the progress, the time left and the speed |
+| **Minutes** | A finished sheet with people, subjects, decisions, tasks and open questions, to correct, save as a Word file or print |
+| **Knowledge base** | Names, terms and usual sayings of your organization, learned by itself from corrections and recordings: the program keeps what helps and drops the rest; a page shows the effect, and everything can be saved with its history |
 | **Text and summary of recordings** | After the meeting, Persian speech becomes text with names and times, beside the player: search it, click to hear the place, save or print it. A reading version puts it into tidy paragraphs; the exact text stays one choice away. Decisions, tasks and open questions are picked out, each with a link to what was said. Made on your server at low priority; only people whose notice said so are written down. |
 | **History** | Charts of load, people, network and quality for up to two years; what most likely lowered the quality; export and email reports |
 | **Ready at first start** | Looks at the server's hardware and chooses matching settings; a few plain questions do the rest. Every setting shows a suggestion and the risk of another choice |
@@ -46,12 +65,14 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 | **Server help** | The server takes over effects and picture work, first for phones and weak computers, so that calls run smoothly there. When it is full, strong computers do their own part again. Automatic, by hand or off, with a limit |
 | **Captions** | Off, by choice or in every meeting; your own list of names and terms makes them more exact. Servers with 8 cores or more read each finished sentence with two speech models. They give way first when the server is busy |
 | **Upload budget** | One limit for the internet line, shared fairly. When it is near, small pictures save first; sound is never limited. Works in running meetings too, with a live graph |
+| **The best the line carries** | On a weak line sound first and a small picture; on a good line with a good camera up to 1440p and fuller sound, by itself and in both directions |
 | **Video formats** | Chooses the most economical format every device in the meeting can play; can be fixed by hand |
-| **Troubleshooter** | Finds out where your server stands (own address, hosting, router, WAF, office only), shows the most important problem first with its cause, and opens the setting to correct |
+| **Troubleshooter** | Finds out where your server stands (own address, hosting, router, WAF, office only), shows the most important problem first with its cause, and opens the setting to correct. Looks at one person's trouble step by step, and follows recordings, captions and films too |
 | **Self-repair** | Restarts a service that hangs, follows a changed internet address, retries a late certificate; warns before the disk, certificate or processor becomes a problem. Every part can be switched off |
 | **Storage** | What uses the disk, when it will be full, cleanup and retention; an empty second disk is prepared for recordings from the panel |
 | **Notifications** | Email for the events you choose, at once or as a summary |
-| **Logs** | Searchable events with export. Passwords and messages are never written |
+| **Logs** | Searchable events with export; recent days at hand, older ones in an archive, the oldest deleted on your schedule. Passwords and messages are never written |
+| **Everything in one file** | Settings, accounts, groups, name and logo, words, planned meetings and logs in one locked file, to keep or to bring to another server |
 | **Backups and updates** | Every night, and before each update |
 
 ## Made for daily use
@@ -78,4 +99,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 4.0.0
+FUBS Meet 4.1.0

@@ -2,10 +2,13 @@
 
 **Video meetings and calls for your organization, on your own server.**
 
+[![A meeting in FUBS Meet](pictures/en/meeting.webp)](CATALOGUE.md)
+
 Your organization gets a complete meeting and calling service under its own name and logo. Audio, video and meeting data pass through your server, not another company's service.
 
 | Document | For |
 |---|---|
+| [Catalogue with pictures](CATALOGUE.md), also as [PDF](FUBS-Meet-Catalogue.pdf) | A first look at everything it can do |
 | [Features](FEATURES.md) | Everyone who is choosing a meeting service |
 | [Installation guide](INSTALL.md) | Network and server administrators |
 | [User guide](USER-GUIDE.md) | Staff, hosts, admins and owners |
@@ -14,14 +17,16 @@ Your organization gets a complete meeting and calling service under its own name
 ## In short
 
 - **Meetings:** invitation links, guests without accounts, waiting room, screen sharing, chat, full host controls
+- **Chats:** one-to-one and groups, files, voice messages
 - **Calls:** voice and video, ringing on phones even when the app is closed
-- **Control:** live view of all meetings, history charts, troubleshooter, storage and email alerts, all in one panel
+- **After the meeting:** one small film with captions, text, summary and minutes, made on your server
+- **Control:** groups and rights, two-step sign-in, live view of all meetings, history charts, troubleshooter, storage and email alerts, all in one panel
 - **Yours:** your brand, your languages, your layout
 - **Devices:** computers, Android, iPhone and iPad
 
 ## Free for 30 days, with every feature
 
-At the first sign-in the owner registers an email address and the organization's name, and the 30 days start. To continue, enter a license; all data stays. [Details](LICENSE-GUIDE.md)
+The first page asks for an email address and the organization's name; the key for 30 days comes by email. To continue, enter a license; all data stays. [Details](LICENSE-GUIDE.md)
 
 ## Install
 
@@ -46,4 +51,4 @@ The installer prints the address and the `admin` password. Then follow the [guid
 FUBS Meet is commercial software. Use after the trial needs a license. The notices of the open-source components are included in the product.
 
 ---
-FUBS Meet 4.0.0
+FUBS Meet 4.1.0

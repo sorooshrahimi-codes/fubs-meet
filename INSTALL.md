@@ -1,6 +1,6 @@
 # Installation guide
 
-Install with one command, then follow the guide for your situation. The panel has the same guides with your server's own values: **System → Setup guides**.
+Install with one command, then follow the guide for your situation. The panel has the same guides with your server's own values: **Settings → Setup guides**.
 
 | Your situation | Guide |
 |---|---|
@@ -36,19 +36,15 @@ A physical or virtual machine works. Give it a fixed address. It needs the inter
 curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/install.sh | sudo bash
 ```
 
-The installer sets everything up, opens the ports in the server's own firewall and starts the service. It asks for your email address and organization; the license key comes to that address. The service starts again after a reboot. At the end it prints the address and the password of `admin`.
+The installer sets everything up, opens the ports in the server's own firewall and starts the service. The service starts again after a reboot. At the end it prints the address and the first password of `admin`. That password is made for your server alone and is shown only until you choose your own. If you install again beside existing data, all accounts and passwords stay as they were and no password is shown.
 
 ## First sign-in
 
 1. Open `https://<SERVER-IP>/`. The browser warns because the certificate is still self-signed; continue.
-2. Sign in as `admin` and, if you did not give it during installation, register your email address and enter the license key you receive, to start the 30 free days.
-3. **System → Quick setup** opens by itself. It shows the hardware it found, what was set for it, what you can also turn on and what is worth adding. For daily use answer **Few questions**: address, who joins, how many people. Everything else is chosen for you. You find this page in the menu at any time.
-4. Change the password under **Account**.
-5. Delete the file with the first password:
-
-```bash
-sudo rm /opt/fubs-meet/data/initial-admin.txt
-```
+2. The first page asks for your email address and organization. The license key for the 30 free days comes to that address; enter it on the same page. A server without internet shows a code to scan with a phone instead.
+3. Sign in as `admin` with the password the installer printed.
+4. **Settings → Quick setup** opens by itself. It shows the hardware it found, what was set for it, what you can also turn on and what is worth adding. For daily use answer **Few questions**: address, who joins, how many people. Everything else is chosen for you. You find this page in the menu at any time.
+5. Choose your own password under **Account**. The first one is then forgotten by the server too.
 
 If the password is lost, make a new one:
 
@@ -67,14 +63,14 @@ sudo fubs-meet password
 | 3478 | UDP | Relay for strict networks | Yes |
 | 5349 | TCP | Relay for networks that allow only HTTPS | Optional; needs a trusted certificate on this server |
 
-Ports can be changed under **System → Network**. Never open 3000, 7880 or 2019: they are internal.
+Ports can be changed under **Settings → Network**. Never open 3000, 7880 or 2019: they are internal.
 
 ## Guides
 
 ### A. One server with a public IP
 
 1. **DNS:** create an A record: `<DOMAIN>` → `<PUBLIC-IP>`.
-2. **Panel:** under **System → Network → Address and HTTPS** enter the domain and the public IP, choose **Let's Encrypt** and save.
+2. **Panel:** under **Settings → Network → Address and HTTPS** enter the domain and the public IP, choose **Let's Encrypt** and save.
 3. **Provider's firewall:** if there is one (security group), open the [ports](#ports).
 4. [Check](#check).
 
@@ -83,7 +79,7 @@ Cloud servers often show a private address inside. Enter the public one.
 ### B. Behind a router or firewall
 
 1. Give the server a fixed address in your network.
-2. Forward the [ports](#ports) from `<PUBLIC-IP>` to `<SERVER-IP>`. **System → Setup guides → Ports** has ready commands for MikroTik, FortiGate and Linux, and a table for every other device.
+2. Forward the [ports](#ports) from `<PUBLIC-IP>` to `<SERVER-IP>`. **Settings → Setup guides → Ports** has ready commands for MikroTik, FortiGate and Linux, and a table for every other device.
 3. If the firewall blocks forwarded traffic by default, allow these ports to the server.
 4. Turn on **hairpin NAT** (NAT loopback) for the office networks, or let the office DNS answer `<DOMAIN>` with the local address. Without one of them the page opens outside but not inside. Audio, video and the relay do not need it.
 5. Create the DNS record with the router's public IP, then enter domain, public IP and certificate in the panel as in guide A.
@@ -99,7 +95,7 @@ Cloud servers often show a private address inside. Enter the public one.
 
 Web traffic goes through the WAF. Audio and video go **directly** to the server; they are encrypted already and cannot pass a WAF.
 
-1. In the panel: **System → Network → Reverse proxy / WAF**. Turn it on, keep port 8080, and enter the address the WAF connects from.
+1. In the panel: **Settings → Network → Reverse proxy / WAF**. Turn it on, keep port 8080, and enter the address the WAF connects from.
 2. On the WAF, create a site for `<DOMAIN>`:
 
 | Setting | Value | If it is missing |
@@ -139,7 +135,7 @@ A CDN works the same way, also in front of a WAF: it carries only the web pages.
 
 ### E. Office only
 
-1. Enter `<SERVER-IP>` as the public IP under **System → Network**.
+1. Enter `<SERVER-IP>` as the public IP under **Settings → Network**.
 2. Create the name in your local DNS.
 3. Install a certificate your computers trust. Let's Encrypt does not work without access from the internet.
 4. Let the [ports](#ports) pass between the office networks and the server. Forward nothing from the internet.
@@ -161,8 +157,12 @@ People outside connect through your VPN, which must carry UDP. The Android app r
 | Kind | When |
 |---|---|
 | Let's Encrypt | Free, renews itself. Port 80 must be reachable from the internet |
-| Your own | Install the certificate, private key and chain file under **System → Network → SSL certificate** |
+| Your own | Install the certificate, private key and chain file under **Settings → Network → SSL certificate** |
 | Only on the WAF | Enough for the web. Install it here too for the relay on port 5349 |
+
+**The certificate in between.** Most certificates are signed by a second one, which has to be sent along. Browsers often fetch it by themselves; phone apps do not and refuse the server. When you install a certificate here, the server adds the missing one by itself. If a WAF in front answers for the domain, that device must send the full chain: the troubleshooter finds the gap and offers **Download the complete chain**. Install that file on the WAF in place of the old certificate file.
+
+**No public certificate.** The server then makes one of its own. Browsers warn. The Android app shows the fingerprint and asks once; compare it with the one under **Settings → Network → SSL certificate**.
 
 Convert a `.pfx` file first:
 
@@ -184,7 +184,7 @@ On the server and on people's computers, allow the ports above. On the server, l
 
 ## Check
 
-1. **System → Troubleshooter → Check again.** Problems are listed by importance, with cause and solution.
+1. **Monitoring → Troubleshooter → Check again.** Problems are listed by importance, with cause and solution.
 2. On a phone **with Wi-Fi off**, sign in and press **Test from this device**. It connects like a real meeting, directly and through the relay.
 3. Hold a test meeting with two people, then with five to ten.
 
@@ -196,8 +196,8 @@ On the server and on people's computers, allow the ports above. On the server, l
 | Connected, but no picture and sound | Audio and video ports are not forwarded | [Ports](#ports) |
 | Works outside, not inside | Hairpin NAT is missing | Guide B, step 4 |
 | Works on computers, not on phones | The chain file of the certificate is missing | [Certificate](#certificate) |
-| Low quality for everyone | Line or processor is full | **System → History → Causes** |
-| Low quality for one person | That person's own connection | **System → Troubleshooter** |
+| Low quality for everyone | Line or processor is full | **Monitoring → History → Causes** |
+| Low quality for one person | That person's own connection | **Monitoring → Troubleshooter** |
 
 ## Install without internet
 
@@ -212,17 +212,17 @@ curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/i
 ```
 
 ```bash
-for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-4.0.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
+for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-4.1.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
 ```
 
 ```bash
-cat fubs-meet-4.0.0-amd64.tar.gz.part* > fubs-meet-4.0.0-amd64.tar.gz
+cat fubs-meet-4.1.0-amd64.tar.gz.part* > fubs-meet-4.1.0-amd64.tar.gz
 ```
 
 Copy `install.sh` and the `.tar.gz` file to the server. Docker must already be installed there. Then run in that folder:
 
 ```bash
-sudo bash install.sh --image fubs-meet-4.0.0-amd64.tar.gz
+sudo bash install.sh --image fubs-meet-4.1.0-amd64.tar.gz
 ```
 
 Send the server's ID to your vendor and import the license file you receive, also for the 30 free days ([License guide](LICENSE-GUIDE.md)).
@@ -235,6 +235,8 @@ Send the server's ID to your vendor and import the license file you receive, als
 | `sudo fubs-meet info` | Addresses and ports |
 | `sudo fubs-meet logs` | Live output |
 | `sudo fubs-meet password` | New password for `admin` |
+| `sudo fubs-meet two-step-off <user>` | Turn two-step sign-in off when the phone and the backup codes are lost; without a name: `admin` |
+| `sudo fubs-meet address-rules-off` | Owners and administrators may sign in from every address again, when nobody can reach the panel any more |
 | `sudo fubs-meet users` | List of accounts |
 | `sudo fubs-meet recordings /mnt/disk2` | Write new recordings to another disk; `default` goes back. The server restarts |
 | `sudo fubs-meet disks`, `prepare-disk <name>` | Show the disks; format an empty one for recordings ([details](#a-second-disk-for-recordings)) |
@@ -245,7 +247,7 @@ Send the server's ID to your vendor and import the license file you receive, als
 ### A second disk for recordings
 
 1. Add an empty disk to the server or the virtual machine. At least 10 GB; 200 GB hold roughly 100 hours of small meetings.
-2. Open **System → Storage → Second disk**. The largest empty disk is recommended.
+2. Open **Settings → Storage → Second disk**. The largest empty disk is recommended.
 3. Press **Prepare**, type the name and size shown, then your password. The disk is formatted, connected and used at once. The server restarts, and running meetings pause for about 20 seconds.
 
 - **Only empty disks are offered.** The disk of the system, and disks with partitions, files or other data, are shown with the reason but cannot be chosen. A disk that was used before counts as not empty.
@@ -256,16 +258,18 @@ Send the server's ID to your vendor and import the license file you receive, als
 
 ## Updates and backups
 
-- **Update:** **System → Updates**. A full copy is made first, meetings pause for 10 to 30 seconds, and the previous version comes back by itself if the new one does not start. Choose a quiet hour.
-- **Size of an update:** only the parts that changed are downloaded, usually a small share of the whole version. **System → Updates** shows the size. If the connection breaks, start the update again: it continues with what it has.
+- **Update:** **Settings → Updates**. A full copy is made first, meetings pause for 10 to 30 seconds, and the previous version comes back by itself if the new one does not start. Choose a quiet hour.
+- **Size of an update:** only the parts that changed are downloaded, usually a small share of the whole version. **Settings → Updates** shows the size. If the connection breaks, start the update again: it continues with what it has.
 - **From version 3.0:** run the install command once more. Accounts, passwords and settings stay.
-- **Backups:** the database is saved every night. **System → Storage → Retention** sets how many are kept.
+- **Backups:** the database is saved every night. **Settings → Storage → Retention** sets how many are kept.
 - **Your own backup:** all data is in `/opt/fubs-meet/data`. Copy this folder, or the whole virtual machine, to another place.
+- **Settings as one file:** **Settings → Save and bring in** saves settings, users, groups and the knowledge base in one file with a password, and brings chosen parts into this or another server.
+- **Phone and computer apps:** they are told about a new version by themselves; one press installs it over the old one, and addresses and sign-ins stay.
 - **Virtual machines:** keep the machine's UUID and network card address when you move it. The license is tied to them.
 
 ## Checklist
 
-- [ ] `admin` password changed, first password file deleted
+- [ ] `admin` password changed; two-step sign-in on for administrators (**Users** > **Signing in**)
 - [ ] Domain, public IP and certificate set in the panel
 - [ ] Ports open or forwarded; hairpin NAT for the office
 - [ ] With a WAF: its address in the panel, WebSocket, timeout, no cache
@@ -274,4 +278,4 @@ Send the server's ID to your vendor and import the license file you receive, als
 - [ ] Test meeting held
 
 ---
-FUBS Meet 4.0.0
+FUBS Meet 4.1.0

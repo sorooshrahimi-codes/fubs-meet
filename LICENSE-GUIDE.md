@@ -11,24 +11,25 @@ A running meeting is not cut off when a license ends. Only a license with a limi
 
 ## Free trial
 
-- The installer asks for your email address and the organization's name, and the server sends its ID by itself. The license key comes to your email. The 30 days start when you enter the key, on the server's page or with `sudo fubs-meet license <key>`. You can also register later, after signing in as the owner. The server needs the internet for this.
+- The first page of a new server asks for your email address and the organization's name, before anybody can sign in. The server sends its ID by itself, and the license key comes to your email. The 30 days start when you enter the key on the same page, or with `sudo fubs-meet license <key>`.
+- **A server without internet:** the page shows a code. Scan it with a phone that has internet, enter your email address there, and import the license you receive.
 - The key works for 7 days and only on this server. Not there after a few minutes: look in the spam folder, or send it again from the same page.
 - **Sent:** the email address, the organization's name, the server's ID and version. The license service also sees the server's internet address. Nothing about meetings, accounts or passwords is sent.
-- Meetings and calls start only after registration.
-- The panel shows the days left.
+- Until the key is entered, nothing else opens.
+- The days left always stand in the owner's menu.
 - One trial per server. Installing again does not restart the days.
 
 ## Buy a license
 
-Under **System → License** fill in **Ask for a license** with your email and the length. The vendor receives the request and sends the license to your email: a key, and a file for a server without internet.
+Under **Settings → License** fill in **Ask for a license** with your email and the length. The vendor receives the request and sends the license to your email: a key, and a file for a server without internet.
 
 ## Activate
 
-**With a key (server with internet):** enter it under **System → License** and press **Activate online**. The key is then tied to this server.
+**With a key (server with internet):** enter it under **Settings → License** and press **Activate online**. The key is then tied to this server.
 
 **With a file (server without internet):**
 
-1. Open **System → License** as the owner.
+1. Open **Settings → License** as the owner.
 2. Copy **This server's ID** (`FM-XXXX-XXXX-XXXX-XXXX`) and send it to your vendor.
 3. Import the `.lic` file you receive on the same page.
 
@@ -62,4 +63,4 @@ A warning appears 14 days before the end. Enter the new key or file as before. T
 **"The server's clock was set back."** Correct the server's date and time.
 
 ---
-FUBS Meet 4.0.0
+FUBS Meet 4.1.0

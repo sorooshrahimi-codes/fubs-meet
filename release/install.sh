@@ -10,7 +10,7 @@
 #   FUBS_DIR=/opt/fubs-meet where data, backups and settings are kept
 set -euo pipefail
 
-FUBS_VERSION_DEFAULT=4.0.0
+FUBS_VERSION_DEFAULT=4.1.0
 REPO=sorooshrahimi-codes/fubs-meet
 DIR=${FUBS_DIR:-/opt/fubs-meet}
 IMAGE_FILE=""
@@ -21,7 +21,7 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --image) IMAGE_FILE=$(readlink -f "$2"); shift 2 ;;
     --mirror) FUBS_MIRROR=$2; shift 2 ;;
-    --email) LIC_EMAIL=$2; shift 2 ;; # registers the server for its license without a question
+    --email) LIC_EMAIL=$2; shift 2 ;; # for installations by script: asks for the license key right away
     --org) LIC_ORG=$2; shift 2 ;;
     --host-only) HOST_ONLY=1; shift ;; # refresh the command line tool and the updater only (used by updates)
     *) echo "Unknown option: $1" >&2; exit 2 ;;
@@ -59,8 +59,13 @@ net.core.rmem_max = 5000000
 net.core.wmem_max = 5000000
 net.core.rmem_default = 1000000
 net.core.wmem_default = 1000000
+# Web pages, signalling and media over TCP on lines that lose packets: BBR does not slow down at every loss
+-net.core.default_qdisc = fq
+-net.ipv4.tcp_congestion_control = bbr
+-net.ipv4.tcp_notsent_lowat = 131072
 EOF
-sysctl -q -p /etc/sysctl.d/90-fubs-meet.conf || true
+modprobe tcp_bbr 2>/dev/null || true
+sysctl -q -p /etc/sysctl.d/90-fubs-meet.conf 2>/dev/null || true
 
 # ---- 3. The command line tool -------------------------------------------------------
 mkdir -p "$DIR/data"
@@ -86,7 +91,7 @@ for_app() { # name
   local u="$DIR/data/update" t; mkdir -p "$u" && [ ! -L "$DIR/data" ] && [ ! -L "$u" ] || { cat > /dev/null; return 1; }
   t=$(mktemp "$DIR/.app.XXXXXX") && cat > "$t" && chmod 644 "$t" && mv -fT "$t" "$u/$1" || { rm -f "$t"; return 1; }
 }
-# Progress for the web panel (System → Updates) while an update runs from there.
+# Progress for the web panel (Settings → Updates) while an update runs from there.
 st() {
   [ -n "${FUBS_STATUS:-}" ] || return 0
   local m; m=$(printf '%s' "$2" | tr -d '"\\' | tr '\n' ' ' | cut -c1-300)
@@ -125,6 +130,7 @@ ensure_trial_anchor() {
 }
 run() { # version
   ensure_trial_anchor; mkdir -p "$HOST"
+  docker stop -t 20 $NAME >/dev/null 2>&1 || true # running recordings are closed properly
   docker rm -f $NAME >/dev/null 2>&1 || true
   # A second disk for recordings (sudo fubs-meet recordings <folder>). The mark tells the server that the disk is there.
   local rec=(); [ -s "$DIR/recordings.path" ] && rec=(-v "$(cat "$DIR/recordings.path"):/recordings")
@@ -293,10 +299,18 @@ snapshot() { # full copy of what the server keeps, without recordings: database 
   # settings (domain, public IP, ports, WAF), certificates, keys, branding, notification setup. Keeps 10.
   mkdir -p "$DIR/snapshots"; chmod 700 "$DIR/snapshots"
   [ -d "$DIR/data" ] || return 0
-  docker exec $NAME node /opt/fubs/runtime/ctl.mjs backup >/dev/null 2>&1 || true # consistent copy of a live database
+  # A running server writes to its database all the time: the copy takes a consistent one, not the live files.
+  local db tmp ex=() base; db=$(docker exec $NAME node /opt/fubs/runtime/ctl.mjs backup 2>/dev/null) || db=""
+  base=$DIR/data/backups/$(basename "$db" 2>/dev/null)
+  tmp=$(mktemp -d "$DIR/snapshots/.copy.XXXXXX") || return 1; mkdir -m 700 "$tmp/data"
+  if [ -n "$db" ] && [ -s "$base" ]; then ex=(--exclude=data/meet.db --exclude=data/meet.db-wal --exclude=data/meet.db-shm); cp "$base" "$tmp/data/meet.db"; fi
   local f="$DIR/snapshots/fubs-meet-$(date +%Y-%m-%dT%H-%M-%S)-${1:-manual}.tar.gz"
-  tar -C "$DIR" --exclude=data/logs --exclude=data/backups --exclude=data/run --exclude=data/update --exclude=data/recordings --exclude=data/models \
-    -czf "$f" data fubs-meet.conf 2>/dev/null || tar -C "$DIR" --exclude=data/recordings --exclude=data/models -czf "$f" data 2>/dev/null || return 1
+  local conf=(); [ -f "$DIR/fubs-meet.conf" ] && conf=(fubs-meet.conf)
+  tar -C "$DIR" --exclude=data/logs --exclude=data/backups --exclude=data/run --exclude=data/update --exclude=data/recordings --exclude=data/models "${ex[@]}" \
+    -cf "$tmp/all.tar" data "${conf[@]}" 2>/dev/null || [ $? = 1 ] || { rm -rf "$tmp"; return 1; } # 1: a file changed while it was read
+  if [ ${#ex[@]} != 0 ]; then tar -C "$tmp" -rf "$tmp/all.tar" data/meet.db || { rm -rf "$tmp"; return 1; }; fi
+  gzip -c "$tmp/all.tar" > "$f" || { rm -rf "$tmp"; rm -f "$f"; return 1; }
+  rm -rf "$tmp"
   chmod 600 "$f"
   ls -1t "$DIR"/snapshots/fubs-meet-*.tar.gz 2>/dev/null | tail -n +11 | xargs -r rm -f
   echo "$f"
@@ -511,11 +525,16 @@ show_access() {
   local ip; ip=$(hostname -I | awk '{print $1}')
   echo
   echo "  Open:      https://$ip/   (self-signed certificate at first: accept the browser warning)"
-  if [ -f "$DIR/data/initial-admin.txt" ]; then
-    echo "  Sign in:   $(sed -n 's/^username: //p' "$DIR/data/initial-admin.txt") / $(sed -n 's/^password: //p' "$DIR/data/initial-admin.txt")"
-    echo "             change the password after signing in (Account), then: sudo rm $DIR/data/initial-admin.txt"
+  # The first password is made by chance for this server alone. It is shown only while it still opens the account.
+  local first; first=$(docker exec $NAME node /opt/fubs/runtime/ctl.mjs first 2>/dev/null || true)
+  if [ -n "$first" ]; then
+    echo "  License:   the first page asks for your email address; the key comes there"
+    echo "  Sign in:   $first"
+    echo "             made for this server only; choose your own under Account, then this line disappears"
+  else
+    echo "  Sign in:   as before; accounts and passwords were kept (forgotten: sudo fubs-meet password)"
   fi
-  echo "  Then:      System → Troubleshooter, Logs, Network (domain, HTTPS, ports), Help & apps"
+  echo "  Then:      Monitoring → Troubleshooter, Logs, Network (domain, HTTPS, ports), Help & apps"
   echo
 }
 
@@ -529,6 +548,8 @@ case "${1:-help}" in
   logs) docker logs --tail "${2:-200}" -f $NAME ;;
   password) docker exec $NAME node /opt/fubs/runtime/ctl.mjs password "${2:-admin}"
     echo "All sessions of this account were signed out." ;;
+  address-rules-off) docker exec $NAME node /opt/fubs/runtime/ctl.mjs gate ;;
+  two-step-off) docker exec $NAME node /opt/fubs/runtime/ctl.mjs twostep "${2:-admin}" ;;
   users) docker exec $NAME node /opt/fubs/runtime/ctl.mjs users ;;
   license) docker exec $NAME node /opt/fubs/runtime/ctl.mjs license "${@:2}" ;;
   backup) f=$(backup) && say "backup: $f" ;;
@@ -591,14 +612,16 @@ FUBS Meet server
   sudo fubs-meet logs [lines]       follow the server log
   sudo fubs-meet restart | stop | start
   sudo fubs-meet password [user]    set a new random password (default: admin)
+  sudo fubs-meet address-rules-off  owners and administrators may sign in from every address again
+  sudo fubs-meet two-step-off [user]  phone lost: the password alone signs in again
   sudo fubs-meet users              list accounts
   sudo fubs-meet license [email [organization]]   show the license, or register: the key is sent to this address
   sudo fubs-meet license <key>      enter a license key
   sudo fubs-meet recordings [folder|default]   write recordings to a folder on another disk
   sudo fubs-meet disks              the disks of this server, and which one can be prepared for recordings
-  sudo fubs-meet prepare-disk <name>  format an empty disk and write recordings to it (System → Storage → Second disk)
+  sudo fubs-meet prepare-disk <name>  format an empty disk and write recordings to it (Settings → Storage → Second disk)
   sudo fubs-meet update [version]   back up, install the latest (or given) version, go back if it fails
-                                    (same as System → Updates in the web panel)
+                                    (same as Settings → Updates in the web panel)
   sudo fubs-meet update --image f   update from a downloaded image file
   sudo fubs-meet rollback <version> go back to an earlier version
   sudo fubs-meet backup | backups   make / list database backups (kept: 14)
@@ -612,7 +635,7 @@ esac
 CLI
 chmod 755 /usr/local/bin/fubs-meet
 
-# ---- 3b. The updater: the web panel (System → Updates) asks it to update ------------------
+# ---- 3b. The updater: the web panel (Settings → Updates) asks it to update ------------------
 HOST=/var/lib/fubs-meet-host; mkdir -p "$HOST"; chmod 755 "$HOST"; echo 0 > "$HOST/agent" # 0: disks can only be prepared by a command here
 mkdir -p "$DIR/data/update"
 if [ -n "${FUBS_MIRROR:-}" ]; then echo "${FUBS_MIRROR%/}/VERSION"; else echo "https://raw.githubusercontent.com/$REPO/main/release/VERSION"; fi > "$DIR/data/update/source"
@@ -634,7 +657,7 @@ Type=oneshot
 ExecStart=/usr/local/bin/fubs-meet _panel
 TimeoutStartSec=3600
 UNIT
-  # System → Storage → Second disk. The request file belongs to the app; "fubs-meet _disk" trusts nothing in it.
+  # Settings → Storage → Second disk. The request file belongs to the app; "fubs-meet _disk" trusts nothing in it.
   cat > /etc/systemd/system/fubs-meet-disk.path <<UNIT
 [Unit]
 Description=FUBS Meet: watch for a disk request from the web panel
@@ -700,25 +723,12 @@ fi
 # ---- 7. Start -------------------------------------------------------------------------
 say "Starting FUBS Meet $VER"
 fubs-meet _run "$VER"
-for _ in $(seq 1 30); do [ -f "$DIR/data/initial-admin.txt" ] || [ -f "$DIR/data/meet.db" ] && break; sleep 1; done
+for _ in $(seq 1 30); do docker exec fubs-meet node /opt/fubs/runtime/ctl.mjs first >/dev/null 2>&1 && break; sleep 1; done
 say "FUBS Meet $VER is running"
-# The license: the server sends its ID and this address to the vendor's license service; the key comes by email.
-lic=""; for _ in $(seq 1 15); do lic=$(fubs-meet license 2>/dev/null) && break; sleep 1; done
-if [[ $lic == *"not registered yet"* ]]; then
-  if [ -z "$LIC_EMAIL" ] && [ -t 1 ] && { : < /dev/tty; } 2>/dev/null; then
-    echo "  License: this server's ID, version, your email address and organization are sent to the license service."
-    read -r -p "  Email address (Enter: later in the panel): " LIC_EMAIL < /dev/tty || true
-    [ -z "$LIC_EMAIL" ] || [ -n "$LIC_ORG" ] || read -r -p "  Organization: " LIC_ORG < /dev/tty || true
-  fi
-  if [ -n "$LIC_EMAIL" ]; then
-    say "Asking for the license"
-    lic=$(fubs-meet license "$LIC_EMAIL" "$LIC_ORG") && echo "$lic" | sed 's/^/  /' || warn "no license yet. Without internet the server tries again every hour; otherwise: sudo fubs-meet license <email>"
-    while [[ $lic == *"waiting for the key"* ]] && [ -t 1 ] && { : < /dev/tty; } 2>/dev/null; do
-      key=""; read -r -p "  Key from the email (Enter: later in the panel): " key < /dev/tty || true
-      [ -n "$key" ] || break
-      lic=$(fubs-meet license "$key") || true; echo "$lic" | sed 's/^/  /'
-    done
-  fi
+# The license is asked for on the first page in the browser. Only for installations by script: --email registers from here.
+if [ -n "$LIC_EMAIL" ]; then
+  for _ in $(seq 1 15); do fubs-meet license >/dev/null 2>&1 && break; sleep 1; done
+  lic=$(fubs-meet license "$LIC_EMAIL" "$LIC_ORG") && echo "$lic" | sed 's/^/  /' || warn "no license yet: open the address below in a browser and enter it there"
 fi
 fubs-meet info
 echo "  Manage:    sudo fubs-meet help"
