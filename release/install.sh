@@ -10,7 +10,7 @@
 #   FUBS_DIR=/opt/fubs-meet where data, backups and settings are kept
 set -euo pipefail
 
-FUBS_VERSION_DEFAULT=4.2.0
+FUBS_VERSION_DEFAULT=4.3.0
 REPO=sorooshrahimi-codes/fubs-meet
 DIR=${FUBS_DIR:-/opt/fubs-meet}
 IMAGE_FILE=""
@@ -418,7 +418,8 @@ backup() {
   [ -f "$DIR/data/meet.db" ] && cp "$DIR/data/meet.db" "$f" && chmod 600 "$f" && echo "$f"
 }
 # ---- a second disk for recordings (docs/ARCHITECTURE.md, Second disk from the panel) ----
-# Three operations and no others: list the disks, prepare one empty disk, write recordings to the default folder again.
+# Four operations and no others: list the disks, prepare one empty disk, write recordings to the default folder again, and
+# let the server use the rest of its own disk.
 # A disk is offered, and formatted, only when every check of disk_state passes. Whatever cannot be found out counts as "no".
 # The variables FUBS_* here are for tests. They come from root's environment only, never from a request.
 FSTAB=${FUBS_FSTAB:-/etc/fstab}
@@ -439,6 +440,7 @@ why_text() {
     changed) echo "this is no longer the disk that was chosen" ;; busy) echo "an update or another disk operation is running" ;;
     table) echo "$FSTAB could not be changed; nothing was formatted" ;; tools) echo "a program for this is missing (mkfs.ext4, wipefs, blkid, cmp)" ;;
     format) echo "formatting failed" ;; mount) echo "the disk was formatted but could not be mounted; $FSTAB is as before" ;;
+    grow) echo "the space could not be added completely; nothing was lost. Try once more" ;; full) echo "there is no free space on this disk" ;;
     start) echo "the server did not start with the new folder, so the previous one is used again" ;; *) echo "not everything about it could be checked" ;;
   esac
 }
@@ -525,7 +527,8 @@ disks_list() { # for the panel
         "$([ "$(sys "$n" queue/rotational)" = 0 ] && echo true || echo false)" "$(disk_id "$n" || true)" "$([ "$st" = ok ] || echo "$st")"
       sep=,
     done
-    printf '],"mounts":['; sep=""
+    printf ']'; if grow_plan; then printf ',"own":{"size":%s,"free":%s}' "$GROW_SIZE" "$GROW_FREE"; fi
+    printf ',"mounts":['; sep=""
     while read -r t fs size free mm; do # file systems in use elsewhere, only as information
       [[ $size =~ ^[0-9]+$ && $free =~ ^[0-9]+$ ]] && [ "$mm" != "$home" ] && [[ $seen != *" $mm "* ]] && [[ $t != /boot* ]] && [ "$t" = "$(printf %s "$t" | clean 200)" ] || continue
       seen+="$mm "; printf '%s{"path":"%s","fs":"%s","size":%s,"free":%s}' "$sep" "$t" "$fs" "$size" "$free"; sep=,
@@ -569,6 +572,81 @@ prepare() { # name id bytes. Fails with WHY. Everything about the disk is found 
     cp -p "$FSTAB.fubs-old" "$new" && mv "$new" "$FSTAB"; no mount; return 1
   fi
   PLACE=$m
+}
+# ---- the rest of the server's own disk ----
+# An enlarged virtual disk, or an installation that took only a part of it: Linux does not use the rest by itself. This only makes
+# larger, while everything runs: nothing is moved, formatted or made smaller. What is not a plain partition or a plain LVM volume with
+# ext4 or XFS is left alone. The same is shown by runtime/diskspace.mjs without this tool.
+GROW_MIN=${FUBS_GROW_MIN:-5000000000}
+GROW=() GROW_FREE=0 GROW_VOL="" GROW_FS="" GROW_AT="" GROW_SIZE=0
+grow_plan() {
+  local mm top p q d s z e end="" last free lvm="" v total block=/sys/class/block some=$((GROW_MIN / 5)); GROW=(); GROW_FREE=0; GROW_SIZE=0; free=0
+  read -r mm GROW_FS GROW_SIZE GROW_AT < <(findmnt -nbro MAJ:MIN,FSTYPE,SIZE,TARGET -T "$DIR" | tail -1) || return 1
+  [[ $GROW_SIZE =~ ^[0-9]+$ && $GROW_FS =~ ^(ext3|ext4|xfs)$ && $GROW_AT =~ ^/[A-Za-z0-9._/-]*$ && -e /sys/dev/block/$mm ]] || return 1
+  top=$(basename "$(readlink -f "/sys/dev/block/$mm")"); GROW_VOL=/dev/$top; local members=$top
+  if [ -d "$block/$top/dm" ]; then
+    [[ $(cat "$block/$top/dm/uuid") == LVM-* ]] || return 1; lvm=1; GROW_VOL=/dev/mapper/$(cat "$block/$top/dm/name")
+    for p in lvs pvs pvresize lvextend; do command -v $p >/dev/null || return 1; done
+    v=$(lvs --noheadings -o segtype "$GROW_VOL" 2>/dev/null | tr -d ' ' | sort -u) || return 1; [ "$v" = linear ] || return 1
+    members=$(ls "$block/$top/slaves"); [ -n "$members" ] || return 1
+  fi
+  for p in $members; do
+    [ ! -d "$block/$p/dm" ] && [ -b "/dev/$p" ] || return 1; q=0
+    if [ -e "$block/$p/partition" ]; then
+      d=$(readlink -f "$block/$p"); d=${d%/*}; end=0; last=0; disk_names | grep -xF -- "${d##*/}" >/dev/null || return 1
+      for s in "$d"/*/partition; do
+        s=${s%/partition}; z=$(cat "$s/size"); e=$(($(cat "$s/start") + z)); [ "$z" -gt 2 ] || return 1 # 2: an extended partition
+        [ "$e" -le "$end" ] || end=$e; [ "$(cat "$s/start")" -le "$last" ] || last=$(cat "$s/start")
+      done
+      q=$((($(cat "$d/size") - end) * 512))
+      if [ "$last" = "$(cat "$block/$p/start")" ] && [ "$q" -gt "$some" ]; then GROW+=("part ${d##*/} $(cat "$block/$p/partition") $p"); free=$((free + q)); else q=0; fi
+    fi
+    if [ -n "$lvm" ]; then
+      read -r v e < <(pvs --noheadings --nosuffix --units b -o dev_size,pv_size "/dev/$p" 2>/dev/null) || return 1
+      [ $((v - e)) -le "$some" ] || { free=$((free + v - e)); q=1; }
+      [ "$q" = 0 ] || GROW+=("pv $p")
+    fi
+  done
+  if [ -n "$lvm" ]; then v=$(lvs --noheadings --nosuffix --units b -o vg_free "$GROW_VOL" 2>/dev/null | tr -d ' ') || return 1; free=$((free + v)); [ "$free" -le "$some" ] || GROW+=(lv); fi
+  total=$(($(cat "$block/$top/size") * 512)); v=$((total - GROW_SIZE)); if [ $v -gt "$GROW_MIN" ] && [ $v -gt $((total / 10)) ]; then free=$((free + v)); fi
+  if [ "$free" -lt "$GROW_MIN" ]; then GROW=(); return 0; fi
+  GROW+=(fs); GROW_FREE=$free
+}
+part_grow() { # disk number partition: the end moves to the end of the disk; the table is put back when that fails
+  local was old=$HOST/table.$1; was=$(cat "/sys/class/block/$3/size")
+  if command -v growpart >/dev/null; then growpart "/dev/$1" "$2" >/dev/null 2>&1 || return 1
+  else
+    command -v sfdisk >/dev/null && command -v partx >/dev/null || return 1
+    (umask 077; sfdisk -d "/dev/$1" > "$old" 2>/dev/null) || return 1
+    ! grep -q '^label: gpt' "$old" || sfdisk -q --no-reread --force --relocate gpt-bak-std "/dev/$1" >/dev/null 2>&1 || return 1
+    echo ', +' | sfdisk -q --no-reread --force -N "$2" "/dev/$1" >/dev/null 2>&1 || { sfdisk -q --no-reread --force "/dev/$1" < "$old" >/dev/null 2>&1; return 1; }
+    partx -u --nr "$2" "/dev/$1" >/dev/null 2>&1 || true
+  fi
+  [ "$(cat "/sys/class/block/$3/size")" -gt "$was" ]
+}
+grow() { # Fails with WHY. What can be grown is found out here, again.
+  local x had
+  grow_plan || { no unsure; return 1; }; [ "$GROW_FREE" -gt 0 ] || { no full; return 1; }
+  case $GROW_FS in xfs) x=xfs_growfs ;; *) x=resize2fs ;; esac; command -v $x >/dev/null || { no tools; return 1; }
+  had=$GROW_SIZE; job running grow
+  for x in "${GROW[@]}"; do
+    set -- $x
+    case $1 in
+      part) part_grow "$2" "$3" "$4" || { no grow; return 1; } ;;
+      pv) pvresize "/dev/$2" >/dev/null 2>&1 || { no grow; return 1; } ;;
+      lv) lvextend -l +100%FREE "$GROW_VOL" >/dev/null 2>&1 || { no grow; return 1; } ;;
+      fs) if [ "$GROW_FS" = xfs ]; then xfs_growfs "$GROW_AT"; else resize2fs "$GROW_VOL"; fi >/dev/null 2>&1 || { no grow; return 1; } ;;
+    esac
+  done
+  [ "$(findmnt -nbro SIZE -T "$DIR" | tail -1)" -gt "$had" ] || { no grow; return 1; }
+}
+grow_by_hand() {
+  grow_plan || die "this disk is set up in a way that is not changed here"
+  [ "$GROW_FREE" -gt 0 ] || { say "the whole disk is in use already"; return 0; }
+  echo "$((GROW_FREE / 1000000000)) GB are added to the disk of the server. Nothing is deleted; it cannot be taken back. Make a snapshot of a virtual machine first."
+  local got; read -r -p "Go on? (yes/no) " got; [ "$got" = yes ] || die "nothing was changed"
+  disk_lock || die "$(why_text busy)"
+  JOB_ID=""; JOB_OP=grow; JOB_DISK=""; grow || { job failed "$WHY"; die "$WHY_TEXT"; }; job done; say "the server uses its whole disk now ($(df -h --output=size "$DIR" | tail -1 | tr -d ' '))"
 }
 disk_lock() { exec 9>"${FUBS_RUN:-/run}/fubs-meet-update.lock"; flock -n 9; } # shared with updates: both replace the container
 # ---- The command line in the panel (System → Command line) ----
@@ -635,7 +713,7 @@ disk_panel() {
   export LC_ALL=C; mkdir -p "$HOST"; touch "$HOST/seen"; chmod 600 "$HOST/seen"
   # The app can write this file, so it may be anything: never follow a link, never wait, read little, accept one exact form.
   req=$(timeout 5 dd if="$DIR/data/update/disk" iflag=nofollow,nonblock bs=400 count=1 status=none 2>/dev/null | tr '\0' '?') || return 0
-  if ! [[ $req =~ ^fubs-disk\ 1\ ([0-9a-f]{32})\ ([0-9]{13})\ (list|default|prepare)(\ ([0-9a-f]{64})\ ([1-9][0-9]{0,15})\ ([a-z0-9]{3,16}))?$ ]]; then job refused request; return 0; fi
+  if ! [[ $req =~ ^fubs-disk\ 1\ ([0-9a-f]{32})\ ([0-9]{13})\ (list|default|grow|prepare)(\ ([0-9a-f]{64})\ ([1-9][0-9]{0,15})\ ([a-z0-9]{3,16}))?$ ]]; then job refused request; return 0; fi
   JOB_ID=${BASH_REMATCH[1]} t=${BASH_REMATCH[2]} JOB_OP=${BASH_REMATCH[3]} arg=${BASH_REMATCH[4]}
   local id=${BASH_REMATCH[5]} bytes=${BASH_REMATCH[6]} n=${BASH_REMATCH[7]}
   if grep -qxF "$JOB_ID" "$HOST/seen"; then return 0; fi # one request, one run
@@ -652,6 +730,7 @@ disk_panel() {
     [ -s "$DIR/recordings.path" ] || { disks_list; job done; return 0; }
     job running restart; if record_to default; then disks_list; job done; else job failed "$WHY"; fi; return 0
   fi
+  if [ "$JOB_OP" = grow ]; then if grow; then disks_list; job done; else disks_list; job failed "$WHY"; fi; return 0; fi
   job running check
   if ! prepare "$n" "$id" "$bytes"; then job "$(case $WHY in format | mount) echo failed ;; *) echo refused ;; esac)" "$WHY"; disks_list; return 0; fi
   job running restart
@@ -759,6 +838,7 @@ case "${1:-help}" in
     record_to "$2" || die "$WHY_TEXT"
     say "new recordings are written to $(cat "$DIR/recordings.path" 2>/dev/null || echo "$DIR/data/recordings"). Older ones stay where they are." ;;
   disks) disks_show ;;
+  grow-disk) grow_by_hand ;;
   prepare-disk) [ -n "${2:-}" ] || die "usage: sudo fubs-meet prepare-disk <name from: sudo fubs-meet disks>"; prepare_by_hand "$2" ;;
   terminal)
     case "${2:-}" in
@@ -796,6 +876,7 @@ FUBS Meet server
   sudo fubs-meet license <key>      enter a license key
   sudo fubs-meet recordings [folder|default]   write recordings to a folder on another disk
   sudo fubs-meet disks              the disks of this server, and which one can be prepared for recordings
+  sudo fubs-meet grow-disk          let the server use the free rest of its own disk (after a virtual disk was enlarged)
   sudo fubs-meet prepare-disk <name>  format an empty disk and write recordings to it (Settings → Storage → Second disk)
   sudo fubs-meet update [version]   back up, install the latest (or given) version, go back if it fails
                                     (same as Settings → Updates in the web panel)

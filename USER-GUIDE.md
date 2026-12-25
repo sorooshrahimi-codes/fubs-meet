@@ -76,13 +76,13 @@ Guests need no account. With a waiting room, wait until the host lets you in.
 - **Screen sharing:** on computers and in the Android app. iPhone and iPad cannot share the screen. For a browser tab you can also send its sound.
 - **Looking at a shared screen:** zoom with the mouse wheel, two fingers or the buttons above it, and drag to move. Only you see it larger.
 - **Pointing and drawing:** pointer, pen, highlighter, arrow and box above the shared screen. Each person has an own color; marks disappear after 12 seconds. The person who shares can keep them, clear them, or stop the others from drawing, and can open a small window with the marks that stays above other programs (Chrome and Edge).
-- **Layout:** the automatic layout chooses by the number of people, the shared screen and the shape of your window or phone. By hand: grid, speaker view, two large pictures, small pictures over the large one, or only one person. A shared screen and the person speaking stay visible together. **Full screen** uses the whole display. You also choose whether pictures are always whole or fill their frame, where the small ones stand and whether you see yourself.
+- **Layout:** the automatic layout chooses by the number of people, the shared screen and the shape of your window or phone. By hand: grid, who speaks is large, two large pictures, small pictures over the large one, or only one person. A shared screen and the person speaking stay visible together. **Full screen** uses the whole display. You also choose whether pictures are always whole or fill their frame, where the small ones stand and whether you see yourself (**Finer choices**). With two people your own picture floats: drag it anywhere, press it and the two pictures change places.
 - **Weak internet:** the program saves by itself: first the picture becomes smaller, the sound is sent several times against gaps, and at the worst the others see a photo of you every few seconds and hear you. **Layout** > **Internet use** sets this by hand: **Little data**, or **Sound and photos**.
 - **The internet breaks:** you stay in the meeting. The page keeps the last pictures, says what happened and since when, and brings you back by itself, without waiting again. The others see your place with a note that you lost the connection; it is kept for five minutes. **Do not wait** removes it from one's own page only.
 - **Everybody in the same moment:** on a tight line, movement on a shared screen is sent small and at once, and as soon as it stands still it becomes sharp again. When a device falls behind, the top of the page says by how many seconds.
 - **A document in front of the camera:** on a weak line choose **More** > **Show a document to the camera**. The picture then has all its lines and fewer pictures a second, so that print can be read. Often the program notices the page by itself.
 - **Many people:** up to 16 pictures stand on one page on a computer, 8 on a tablet and 6 on a phone. The arrows below, or a swipe, turn to the next page. The owner can set less.
-- **Chat:** messages, emoji and files for everyone in the meeting. **Reactions** appear over the picture for everybody.
+- **Chat:** messages, emoji and files for everyone in the meeting. **Reactions** appear over the picture for everybody. On a phone the hand, reactions, layout, people and chat have a row of their own above the microphone and camera.
 - **Captions** (Persian): what is said appears as text over the picture. The panel beside it keeps everything since you joined. A sentence that is put right later changes its color for a moment; the switch above shows what was heard at first. Search the panel, press a name to give that person a name only you see, or save the text. Everyone sees a notice while captions are on. A computer writes the text, so words can be wrong.
 - **Recording:** while a meeting is recorded, a red bar with a blinking light says so at the top the whole time. It also says when the words are written down as text. You are not asked: by joining you agree, as the page to join says. You are recorded only while your page shows this bar.
 - **Your own small picture** in a meeting of two: drag it wherever it is not in the way. The place is remembered.
@@ -184,7 +184,7 @@ Check the law on recording people before you turn it on.
 |---|---|
 | Quick setup | Hardware found, what was set for it, what you can add; a few questions set up everything |
 | Network | Address, certificate, proxy, ports. Usual values are folded under **Customize** |
-| Meeting settings | Number of meetings and people, pictures per page and pages, picture quality, meeting time and extension, effects, what the server takes over, bandwidth, resources, observation |
+| Meeting settings | **Picture and line:** one page with a switch, the effect and the price of everything that keeps the picture good; number of meetings and people, pictures per page and pages, picture quality, meeting time and extension, effects, what the server takes over, bandwidth, resources, observation |
 | Recording & captions | Recording, film and storage, text, models, captions, knowledge base |
 | Chat & apps | Chats, files and their limits; installing the apps; settings of the phone app |
 | Appearance | Name, logo and icon; size and height of the logo at the top left of meetings, and whether administrators may change it; colors; languages; the standard layout and its lock |
@@ -216,4 +216,4 @@ Each setting shows a suggestion and the risk of another choice.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 4.2.0
+FUBS Meet 4.3.0

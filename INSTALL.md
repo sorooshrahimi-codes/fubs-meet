@@ -212,17 +212,17 @@ curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/i
 ```
 
 ```bash
-for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-4.2.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
+for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-4.3.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
 ```
 
 ```bash
-cat fubs-meet-4.2.0-amd64.tar.gz.part* > fubs-meet-4.2.0-amd64.tar.gz
+cat fubs-meet-4.3.0-amd64.tar.gz.part* > fubs-meet-4.3.0-amd64.tar.gz
 ```
 
 Copy `install.sh` and the `.tar.gz` file to the server. Docker must already be installed there. Then run in that folder:
 
 ```bash
-sudo bash install.sh --image fubs-meet-4.2.0-amd64.tar.gz
+sudo bash install.sh --image fubs-meet-4.3.0-amd64.tar.gz
 ```
 
 Send the server's ID to your vendor and import the license file you receive, also for the 30 free days ([License guide](LICENSE-GUIDE.md)).
@@ -241,6 +241,7 @@ Send the server's ID to your vendor and import the license file you receive, als
 | `sudo fubs-meet terminal on`, `off` | Allow the command line of this server in the panel, or take it away. Whoever knows an owner's password and a Linux account can then do everything on the server from the panel: leave it off if you do not need it, and limit the addresses of owners |
 | `sudo fubs-meet recordings /mnt/disk2` | Write new recordings to another disk; `default` goes back. The server restarts |
 | `sudo fubs-meet disks`, `prepare-disk <name>` | Show the disks; format an empty one for recordings ([details](#a-second-disk-for-recordings)) |
+| `sudo fubs-meet grow-disk` | Let the server use the free rest of its own disk |
 | `sudo fubs-meet backup`, `backups`, `restore` | Back up the database, list backups, restore one |
 | `sudo fubs-meet snapshot`, `restore-all` | Full copy with settings and certificates, restore it |
 | `sudo fubs-meet update`, `rollback` | Install the newest version, go back to the previous one |
@@ -256,6 +257,7 @@ Send the server's ID to your vendor and import the license file you receive, als
 - **If the disk is missing** after a restart, the server runs without it and starts no recording until it is back.
 - **Without the panel** (for example without systemd): `sudo fubs-meet disks`, then `sudo fubs-meet prepare-disk <name>`.
 - **A disk that already has files:** `sudo fubs-meet recordings <folder>`. Nothing is formatted.
+- **The server's own disk was enlarged**, or the installation of Linux took only a part of it: the same page shows how much is not used, and **Use all of it** adds it. The server keeps running and nothing is deleted. Make a snapshot of a virtual machine first; without the panel: `sudo fubs-meet grow-disk`.
 
 ## Updates and backups
 
@@ -281,4 +283,4 @@ Send the server's ID to your vendor and import the license file you receive, als
 - [ ] Test meeting held
 
 ---
-FUBS Meet 4.2.0
+FUBS Meet 4.3.0

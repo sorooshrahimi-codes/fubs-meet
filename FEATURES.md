@@ -19,7 +19,7 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 - Screen sharing with zoom, pointer, pen and highlighter; chat, raised hands and reactions
 - Noise removal, other voices around the speaker turned down, blurred or own background (made for one person at the camera, stops by itself for groups), automatic light, contrast and colors, softer face, face kept in the middle, hand raised by gesture
 - Live captions in Persian, made by your own server: text over the picture and a script beside it that everyone can search. No sound or text leaves the server
-- Layouts that follow the number of people, the shared screen and the shape of the display, upright or wide; grid, speaker, two large, over the picture or only one person; full screen
+- Layouts that follow the number of people, the shared screen and the shape of the display, upright or wide; grid, the speaker large, two large, over the picture or only one person; a touch lets two pictures change places; full screen
 - Join without a camera or microphone; a device that is unplugged is replaced by the next one
 - Meeting clock with a notice before the end and extension by the host
 - **The line is measured first:** while a meeting is being prepared, the program measures what the internet line really carries and begins with the picture that fits. On fast mobile lines the picture is sharp from the first seconds, and it follows when the line changes
@@ -70,7 +70,7 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 | **Server help** | The server takes over effects and picture work for devices that cannot do it themselves, so that calls run smoothly there. Healthy devices keep their own, sharper picture. Automatic, by hand or off, with a limit |
 | **Captions** | Off, by choice or in every meeting; your own list of names and terms makes them more exact. Servers with 8 cores or more read each finished sentence with two speech models. They give way first when the server is busy |
 | **Upload budget** | One limit for the internet line, shared fairly. When it is near, small pictures save first; sound is never limited. Works in running meetings too, with a live graph |
-| **The best the line carries** | On a weak line sound first and a small picture; on a good line with a good camera up to 1440p and fuller sound, by itself and in both directions |
+| **The best the line carries** | On a weak line sound first and one picture that fits it (about 350 lines at 300 kbit/s, 480 at 500); all improvements work together, and a busy device lets the least useful one rest first; on a good line with a good camera up to 1440p and fuller sound, by itself and in both directions |
 | **Video formats** | Chooses the most economical format every device in the meeting can play; can be fixed by hand |
 | **Troubleshooter** | Finds out where your server stands (own address, hosting, router, WAF, office only), shows the most important problem first with its cause, and opens the setting to correct. Looks at one person's trouble step by step, and follows recordings, captions and films too |
 | **Self-repair** | Restarts a service that hangs, follows a changed internet address, retries a late certificate; warns before the disk, certificate or processor becomes a problem. Every part can be switched off |
@@ -104,4 +104,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 4.2.0
+FUBS Meet 4.3.0
