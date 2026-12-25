@@ -212,17 +212,17 @@ curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/i
 ```
 
 ```bash
-for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-4.1.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
+for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-4.1.1-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
 ```
 
 ```bash
-cat fubs-meet-4.1.0-amd64.tar.gz.part* > fubs-meet-4.1.0-amd64.tar.gz
+cat fubs-meet-4.1.1-amd64.tar.gz.part* > fubs-meet-4.1.1-amd64.tar.gz
 ```
 
 Copy `install.sh` and the `.tar.gz` file to the server. Docker must already be installed there. Then run in that folder:
 
 ```bash
-sudo bash install.sh --image fubs-meet-4.1.0-amd64.tar.gz
+sudo bash install.sh --image fubs-meet-4.1.1-amd64.tar.gz
 ```
 
 Send the server's ID to your vendor and import the license file you receive, also for the 30 free days ([License guide](LICENSE-GUIDE.md)).
@@ -258,7 +258,9 @@ Send the server's ID to your vendor and import the license file you receive, als
 
 ## Updates and backups
 
-- **Update:** **Settings → Updates**. A full copy is made first, meetings pause for 10 to 30 seconds, and the previous version comes back by itself if the new one does not start. Choose a quiet hour.
+- **Update:** **Settings → Updates**. A full copy is made first, meetings pause for 10 to 30 seconds, and the previous version comes back by itself if the new one does not start. Every step is shown, also while the server is off for a moment; people in meetings are told and stay in. Choose a quiet hour.
+- **History and way back:** **Settings → Updates → History and way back** lists every update, its result and who started it, and the earlier versions that are still on the server. **Go back** keeps everything written since; **With the data of that day** also takes accounts, meetings, chats and settings back to that day. A full copy of now is made first in both cases. You choose how many earlier versions are kept.
+- **If an update fails** nothing is changed and the page says why: name not found (DNS), refused (firewall), cut or too slow (line or filter), disk full. Press the button again, or run `sudo fubs-meet update` on the server.
 - **Size of an update:** only the parts that changed are downloaded, usually a small share of the whole version. **Settings → Updates** shows the size. If the connection breaks, start the update again: it continues with what it has.
 - **From version 3.0:** run the install command once more. Accounts, passwords and settings stay.
 - **Backups:** the database is saved every night. **Settings → Storage → Retention** sets how many are kept.
@@ -278,4 +280,4 @@ Send the server's ID to your vendor and import the license file you receive, als
 - [ ] Test meeting held
 
 ---
-FUBS Meet 4.1.0
+FUBS Meet 4.1.1

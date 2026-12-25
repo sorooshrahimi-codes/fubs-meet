@@ -10,7 +10,7 @@
 #   FUBS_DIR=/opt/fubs-meet where data, backups and settings are kept
 set -euo pipefail
 
-FUBS_VERSION_DEFAULT=4.1.0
+FUBS_VERSION_DEFAULT=4.1.1
 REPO=sorooshrahimi-codes/fubs-meet
 DIR=${FUBS_DIR:-/opt/fubs-meet}
 IMAGE_FILE=""
@@ -84,7 +84,9 @@ NAME=fubs-meet
 REPO=sorooshrahimi-codes/fubs-meet; MIRROR=""
 [ -f "$DIR/fubs-meet.conf" ] && . "$DIR/fubs-meet.conf"
 say() { printf '\033[1;32m==>\033[0m %s\n' "$*"; st running "$*"; }
-die() { printf '\033[1;31mError:\033[0m %s\n' "$*" >&2; st failed "$*"; exit 1; }
+PH="" HAVE=0 NEED=0 WHY="" # for the panel: which step an update is at (look, load, unpack, backup, soon, start, check), bytes; why a download failed
+BAR=""
+die() { [ -z "$BAR" ] || { kill "$BAR" 2>/dev/null; wait "$BAR" 2>/dev/null || true; }; printf '\033[1;31mError:\033[0m %s\n' "$*" >&2; st failed "$*"; exit 1; }
 # Writes its input to a file the app can read. The app owns that folder: the text is written outside it and moved in,
 # so a link the app may have put there is replaced, never followed.
 for_app() { # name
@@ -92,23 +94,77 @@ for_app() { # name
   t=$(mktemp "$DIR/.app.XXXXXX") && cat > "$t" && chmod 644 "$t" && mv -fT "$t" "$u/$1" || { rm -f "$t"; return 1; }
 }
 # Progress for the web panel (Settings → Updates) while an update runs from there.
+OP="" # update or back, while one runs
 st() {
+  local m op=$OP; m=$(printf '%s' "$2" | tr -d '"\\' | tr '\n' ' ' | cut -c1-300)
+  case $1 in done|failed|rolledback) history "$1" "$m" ;; esac
   [ -n "${FUBS_STATUS:-}" ] || return 0
-  local m; m=$(printf '%s' "$2" | tr -d '"\\' | tr '\n' ' ' | cut -c1-300)
-  printf '{"state":"%s","step":"%s","from":"%s","to":"%s","at":%s}\n' "$1" "$m" "${from:-}" "${ver:-}" "$(date +%s%3N)" | for_app status.json || true
+  printf '{"op":"'"$op"'","state":"%s","step":"%s","phase":"%s","have":%s,"need":%s,"from":"%s","to":"%s","at":%s}\n' "$1" "$m" "$PH" "${HAVE:-0}" "${NEED:-0}" "${from:-}" "${ver:-}" "$(date +%s%3N)" | for_app status.json || true
+}
+# What was installed when, from which version to which, and how it went; which versions and full copies are here. The panel
+# shows it. In the folder of the host: the app reads it and cannot change it.
+HOST=${FUBS_HOST_DIR:-/var/lib/fubs-meet-host}
+history() { # state, words
+  [ -n "$OP" ] || return 0
+  mkdir -p "$HOST"
+  printf '{"t":%s,"op":"%s","state":"%s","from":"%s","to":"%s","by":"%s","ask":%s,"copy":"%s","step":"%s"}\n' "$(date +%s%3N)" "$OP" "$1" "${from:-}" "${ver:-}" \
+    "$([ -n "${FUBS_STATUS:-}" ] && echo panel || echo terminal)" "${FUBS_ASK:-0}" "$(basename "${snap:-}")" "$2" >> "$HOST/updates.jsonl" || true
+  [ "$(wc -l < "$HOST/updates.jsonl")" -le 600 ] || { tail -n 500 "$HOST/updates.jsonl" > "$HOST/updates.tmp" && mv -f "$HOST/updates.tmp" "$HOST/updates.jsonl"; }
+  OP=""; facts
+}
+facts() {
+  mkdir -p "$HOST"; local f v b c="" i="" t last=""
+  # Before this list existed the full copies made before every update say what happened.
+  if [ ! -e "$HOST/updates.jsonl" ]; then
+    for f in "$DIR"/snapshots/fubs-meet-*-before-[0-9]*.tar.gz; do
+      [[ $(basename "$f") =~ ^fubs-meet-([0-9-]{10})T([0-9]{2})-([0-9]{2})-([0-9]{2})-before-([0-9.]+)\.tar\.gz$ ]] || continue
+      v=${BASH_REMATCH[5]}; t=$(date -d "${BASH_REMATCH[1]} ${BASH_REMATCH[2]}:${BASH_REMATCH[3]}:${BASH_REMATCH[4]}" +%s) || continue
+      printf '{"t":%s000,"op":"update","state":"unknown","from":"%s","to":"%s","by":"","ask":0,"copy":"%s","step":""}\n' "$t" "$last" "$v" "$(basename "$f")"; last=$v
+    done > "$HOST/updates.jsonl"
+  fi
+  while IFS=' ' read -r v b; do [[ $v =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || continue; i="$i${i:+,}{\"v\":\"$v\",\"bytes\":$(docker image inspect -f '{{.Size}}' "fubs-meet:$v" 2>/dev/null || echo 0)}"; done < <(docker images --format '{{.Tag}} x' fubs-meet 2>/dev/null)
+  for f in "$DIR"/snapshots/fubs-meet-*.tar.gz; do [[ $(basename "$f") =~ ^[A-Za-z0-9._-]+$ ]] && [ -f "$f" ] || continue; c="$c${c:+,}{\"f\":\"$(basename "$f")\",\"bytes\":$(stat -c %s "$f"),\"t\":$(stat -c %Y "$f")000}"; done
+  printf '{"back":1,"images":[%s],"copies":[%s]}\n' "$i" "$c" > "$HOST/versions.tmp" && mv -f "$HOST/versions.tmp" "$HOST/versions.json"
+  chmod 644 "$HOST/versions.json" "$HOST/updates.jsonl"
+}
+prune_images() { # this version, the one before it, and as many older ones as the owner wants (Settings → Updates)
+  local n; n=$(head -c 2 "$DIR/data/update/keep" 2>/dev/null | tr -dc 1-5 | head -c 1) || true; n=${n:-2}
+  docker images --format '{{.Tag}}' fubs-meet | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | grep -vxF -e "$1" -e "${2:-none}" | sort -rV | tail -n "+$n" | xargs -r -I{} docker rmi "fubs-meet:{}" >/dev/null 2>&1 || true
 }
 [ "$(id -u)" = 0 ] || die "run with sudo"
 
 current() { docker inspect -f '{{.Config.Image}}' $NAME 2>/dev/null | sed 's/^fubs-meet://' || true; }
 url() { # file [version]: the newest release lives in the release/ folder of the public repository
+  local raw=${FUBS_RAW:-https://raw.githubusercontent.com}
   if [ -n "$MIRROR" ]; then echo "${MIRROR%/}/$1"
-  elif [ -n "${2:-}" ]; then echo "https://raw.githubusercontent.com/$REPO/v$2/release/$1"
-  else echo "https://raw.githubusercontent.com/$REPO/main/release/$1"; fi
+  elif [ -n "${2:-}" ]; then echo "$raw/$REPO/${REF:-v$2}/release/$1"
+  else echo "$raw/$REPO/main/release/$1"; fi
+}
+# Lines that come and go: every download is tried four times, a little later each time, and in turn with IPv4 only and through
+# the running server, which often gets through when this machine's own tool does not. WHY then holds the reason in plain words.
+why() { # exit code of curl, its last words
+  case $1 in
+    5|6) echo "the name ${3:-} cannot be found: check the DNS of this server" ;; 7) echo "the connection to ${3:-} was refused or there is no way out: check the firewall and the gateway" ;;
+    28) echo "${3:-} did not answer in time: the line is slow or filtered" ;; 35|52|55|56|16|18|92) echo "the connection to ${3:-} was cut: a filter or firewall in between, or a bad line" ;;
+    60|77|51) echo "the certificate of ${3:-} is not trusted here: check the clock of this server and whether a firewall opens HTTPS" ;; 22) echo "${3:-} answered with an error ($(printf '%s' "$2" | tail -1 | tr -dc '0-9' | tail -c 3))" ;;
+    23) echo "the disk is full" ;; *) echo "curl error $1" ;;
+  esac
+}
+get() { # url file [options of curl]: a small file
+  local u=$1 f=$2 n rc e host; shift 2; host=$(printf '%s' "$u" | sed -E 's#^[a-z]+://([^/:]+).*#\1#')
+  for n in $(seq "${TRIES:-4}"); do
+    rc=0; e=$(curl -fsSL --connect-timeout 15 --max-time 120 $([ $((n % 2)) = 1 ] || echo -4) "$@" -o "$f" "$u" 2>&1 >/dev/null) || rc=$?
+    [ $rc = 0 ] && return 0
+    WHY=$(why $rc "$e" "$host"); [ $rc != 22 ] || case "$e" in *" 404"*|*" 403"*) return 1 ;; esac
+    if [ $n -ge 2 ] && docker exec $NAME node -e 'fetch(process.argv[1],{signal:AbortSignal.timeout(60000)}).then(async(r)=>{if(!r.ok)process.exit(1);process.stdout.write(Buffer.from(await r.arrayBuffer()))}).catch(()=>process.exit(1))' "$u" > "$f" 2>/dev/null && [ -s "$f" ]; then return 0; fi
+    [ $n = "${TRIES:-4}" ] || sleep "${FUBS_WAIT:-$((n * 4))}"
+  done
+  return 1
 }
 download() { # file version dest: whole file, or its parts listed in <file>.parts (GitHub keeps files under 100 MB)
   local list
-  if ! list=$(curl -fsSL --retry 3 "$(url "$1.parts" "$2")" 2>/dev/null); then
-    curl -fL --retry 3 --progress-bar -o "$3" "$(url "$1" "$2")" >&2; return
+  if get "$(url "$1.parts" "$2")" "$DL/parts"; then list=$(cat "$DL/parts"); else
+    curl -fL --connect-timeout 15 --retry 3 --progress-bar -o "$3" "$(url "$1" "$2")" >&2; return
   fi
   : > "$3"
   for p in $list; do
@@ -121,7 +177,6 @@ download() { # file version dest: whole file, or its parts listed in <file>.part
 # date. Mounted into the container read-only; the app can read it but never write or delete it.
 ANCHOR_DIR=/var/lib/fubs-meet-trial
 # What this tool tells the panel about the disks. Outside $DIR/data, so the app can read it but not change it.
-HOST=${FUBS_HOST_DIR:-/var/lib/fubs-meet-host}
 ensure_trial_anchor() {
   mkdir -p "$ANCHOR_DIR"; chmod 700 "$ANCHOR_DIR"
   [ -f "$ANCHOR_DIR/trial.json" ] && return 0
@@ -153,23 +208,25 @@ up() { # true once the new container answers and keeps answering
 wait_up() { up || { docker logs --tail 40 $NAME >&2; die "the server did not start (logs above)"; }; }
 refresh_tools() { # newest command line tool and updater from the release, so every update can improve them too
   local t; t=$(mktemp)
-  if curl -fsSL --retry 3 -o "$t" "$(url install.sh)" 2>/dev/null && head -1 "$t" | grep -q bash && grep -q 'host-only' "$t"; then
+  PH=look; st running "Looking for the newest release"
+  if TRIES=2 get "$(url install.sh)" "$t" && head -1 "$t" | grep -q bash && grep -q 'host-only' "$t"; then
     bash "$t" --host-only >/dev/null 2>&1 || true
   fi
   rm -f "$t"
 }
 update() { # [version]: back up, load the new image, switch, check; go back automatically if it does not start
-  from=$(current)
+  from=$(current); OP=update; PH=look; ver=""; snap=""
   if [ "${1:-}" = --image ]; then ver=$(load_image "$(readlink -f "$2")"); else say "Checking the newest release"; ver=$(fetch "${1:-}"); fi
   [ -n "$ver" ] || die "could not read the image version"
-  if [ "$ver" = "$from" ] && [ "${FORCE:-}" != 1 ]; then say "already up to date ($ver)"; st done "Already up to date ($ver)"; return 0; fi
-  say "Backup before updating"; backup >/dev/null || true
-  snap=$(snapshot "before-$ver") && say "full copy: $snap"
-  say "Switching $from → $ver (meetings reconnect by themselves)"
-  run "$ver"
+  if [ "$ver" = "$from" ] && [ "${FORCE:-}" != 1 ]; then OP=""; say "already up to date ($ver)"; st done "Already up to date ($ver)"; return 0; fi
+  PH=backup; say "Backup before updating"; backup >/dev/null || true
+  snap=$(snapshot "before-$ver") && say "full copy: $snap" || snap=""
+  # Whoever is in a meeting or on the panel reads it before the server goes away.
+  if [ -n "${FUBS_STATUS:-}" ] && [ -n "$from" ]; then PH=soon; st running "The server restarts in a few seconds"; sleep "${FUBS_SOON:-12}"; fi
+  PH=start; say "Switching $from → $ver (meetings reconnect by themselves)"
+  run "$ver"; PH=check; st running "Checking the new version"
   if up; then
-    # Keep this version and the one before it (for rollback); remove older images.
-    docker images --format '{{.Tag}}' fubs-meet | grep -vxF -e "$ver" -e "${from:-none}" -e latest | xargs -r -I{} docker rmi "fubs-meet:{}" >/dev/null 2>&1 || true
+    prune_images "$ver" "$from"
     say "updated to $ver (to go back: sudo fubs-meet rollback $from)"; st done "Updated $from → $ver"
     return 0
   fi
@@ -179,6 +236,29 @@ update() { # [version]: back up, load the new image, switch, check; go back auto
   run "$from"; up || true
   st rolledback "Version $ver did not start, so $from was started again. Nothing was lost. Log: data/update/failed-$ver.log"
   exit 1
+}
+put_back() { # full copy: everything in it takes the place of what is there; the server is stopped
+  docker stop -t 20 $NAME >/dev/null 2>&1 || true
+  rm -f "$DIR/data/meet.db-wal" "$DIR/data/meet.db-shm"; tar -C "$DIR" -xzf "$1"
+}
+back() { # version [full copy]: go back to an earlier version; with a full copy also to the data of that day
+  local old=""; from=$(current); OP=back; ver=$1; snap=""
+  [ "$ver" != "$from" ] || { OP=""; die "version $ver is running already"; }
+  if [ -n "${2:-}" ]; then old="$DIR/snapshots/$(basename "$2")"; [ -f "$old" ] && gzip -t "$old" 2>/dev/null || die "this full copy is not there or damaged: $(basename "$2")"; fi
+  docker image inspect "fubs-meet:$ver" >/dev/null 2>&1 || { [ -z "${FUBS_STATUS:-}" ] || die "version $ver is not on this server any more"; FORCE=1 fetch "$ver" >/dev/null; }
+  PH=backup; say "Full copy of now, before going back"; snap=$(snapshot "before-$ver-back") && say "full copy: $snap" || snap=""
+  [ -z "$old" ] || [ -n "$snap" ] || die "no full copy of now could be made; nothing was changed"
+  [ -z "$old" ] || [ -f "$old" ] || die "this full copy is not there any more"
+  if [ -n "${FUBS_STATUS:-}" ]; then PH=soon; st running "The server restarts in a few seconds"; sleep "${FUBS_SOON:-12}"; fi
+  PH=start; say "Going back $from → $ver"
+  [ -z "$old" ] || put_back "$old" || true
+  run "$ver"; PH=check; st running "Checking the version"
+  if up; then say "running $ver"; st done "Back from $from to $ver"; return 0; fi
+  docker logs --tail 80 $NAME 2>&1 | for_app "failed-$ver.log" || true
+  printf 'Version %s did not start; %s is started again\n' "$ver" "$from" >&2
+  [ -z "$old" ] || put_back "$snap" || true
+  run "$from"; up || true
+  st rolledback "Version $ver did not start, so $from was started again. Nothing was lost."; exit 1
 }
 load_image() { # file.tar.gz [SHA256SUMS] -> prints version
   local f=$1 sums=${2:-}
@@ -199,15 +279,22 @@ mb() { echo "$((($1 + 999999) / 1000000)) MB"; }
 get_part() { # url sha256 bytes: into $DL/<sha256>; an interrupted download continues where it stopped, also after a new start
   local f="$DL/$2" n rc bad="" show=-sS; [ "$3" -lt 1000000 ] || show=--progress-bar
   [ "$(sum_of "$f")" = "$2" ] && return 0
-  for n in 1 2 3; do
-    rc=0; curl -fL --retry 5 -C - $show -o "$f.part" "$1" >&2 || rc=$?
+  for n in 1 2 3 4 5 6; do
+    [ $n = 1 ] || sleep "${FUBS_WAIT:-$((n * 3))}"
+    # Less than 1 kB a second for 40 seconds: the line is dead, a new connection goes on where this one stopped.
+    rc=0; curl -fL --connect-timeout 15 --speed-limit 1000 --speed-time "${FUBS_STALL:-40}" $([ $((n % 2)) = 1 ] || echo -4) --retry 2 -C - $show -o "$f.part" "$1" >&2 || rc=$?
+    # This machine's own tool gets nothing through: the running server fetches the rest.
+    if [ $rc != 0 ] && [ $n -ge 2 ] && [ "$(stat -c %s "$f.part" 2>/dev/null || echo 0)" -lt "$3" ]; then
+      touch "$f.part"; docker exec $NAME node -e 'const [u,n]=process.argv.slice(1);(async()=>{const r=await fetch(u,{headers:+n?{range:"bytes="+n+"-"}:{}});if(r.status!==(+n?206:200))process.exit(1);for await(const b of r.body)if(!process.stdout.write(b))await new Promise((k)=>process.stdout.once("drain",k))})().catch(()=>process.exit(1))' "$1" "$(stat -c %s "$f.part")" >> "$f.part" 2>/dev/null || true
+    fi
+    [ $rc = 0 ] || WHY=$(why $rc "" "$(printf '%s' "$1" | sed -E 's#^[a-z]+://([^/:]+).*#\1#')")
     [ "$(sum_of "$f.part")" = "$2" ] && { mv "$f.part" "$f"; return 0; }
     # Keep only the beginning of a file whose connection broke.
     if [ $rc = 0 ] || [ $rc = 22 ] || [ $rc = 33 ] || [ "$(stat -c %s "$f.part" 2>/dev/null || echo 0)" -ge "$3" ]; then rm -f "$f.part"; fi
-    [ $rc = 0 ] && bad=1
+    [ $rc != 0 ] || bad=$((${bad:-0} + 1)); [ "${bad:-0}" -lt 3 ] || break # whole, and wrong each time
   done
   [ -z "$bad" ] || die "checksum mismatch for $(basename "$1"): the file was refused, nothing was changed"
-  die "download failed: $(basename "$1") (GitHub blocked? use FUBS_MIRROR or --image). Start it again to continue."
+  die "download failed: $WHY. Nothing was changed. Start it again to continue where it stopped."
 }
 own_layers() { # list: fills $DL/own with the layers of the list that images on this server have, one file per layer id
   local img id f found imgs=()
@@ -241,7 +328,7 @@ join_image() { # list: the whole image file, unpacked
 fetch_layers() { # version, SHA256SUMS, release asked for: leaves the image loaded. False: this release has no usable list
   local name="fubs-meet-$1-amd64" list="$DL/list" own sha bytes no id raw all left got n
   grep -q "^[0-9a-f]\{64\}  $name\.layers\$" "$2" || return 1
-  curl -fsSL --retry 3 --max-filesize 1000000 -o "$DL/$name.layers" "$(url "$name.layers" "$3")" || return 1
+  get "$(url "$name.layers" "$3")" "$DL/$name.layers" --max-filesize 1000000 || return 1
   (cd "$DL" && grep "^[0-9a-f]\{64\}  $name\.layers\$" "$2" | sha256sum -c --quiet - >&2) || return 1
   # Nothing of the list is used before every line has exactly the expected form.
   [ "$(head -1 "$DL/$name.layers")" = "fubs-meet-layers 1 $1" ] || return 1
@@ -264,11 +351,14 @@ fetch_layers() { # version, SHA256SUMS, release asked for: leaves the image load
     got=0
     while read -r sha bytes no id raw; do
       if [ -f "$DL/own/$id" ] || [ -f "$DL/$sha" ]; then continue; fi
-      st running "Downloading: $(mb $got) of $(mb "$left")"
+      PH=load NEED=$left HAVE=$got; st running "Downloading: $(mb $got) of $(mb "$left")"
+      # Every second the panel sees how much is there; the counting ends with the download.
+      local bar=""; if [ -n "${FUBS_STATUS:-}" ]; then (while sleep 1; do HAVE=$((got + $(stat -c %s "$DL/$sha.part" 2>/dev/null || echo 0))); st running "Downloading: $(mb $HAVE) of $(mb "$left")"; done) >/dev/null 2>&1 8>&- 9>&- & bar=$!; BAR=$bar; fi
       get_part "$(url "$name.tar.gz.part$no" "$3")" "$sha" "$bytes"
+      [ -z "$bar" ] || { kill "$bar" 2>/dev/null; wait "$bar" 2>/dev/null || true; BAR=""; rm -f "$DIR"/.app.??????; }
       got=$((got + bytes))
     done < "$list"
-    st running "Installing the files"
+    PH=unpack HAVE=$left; st running "Installing the files"
     # Files of an earlier, interrupted download are checked too.
     while read -r sha bytes no id raw; do
       [ -f "$DL/own/$id" ] || [ "$(sum_of "$DL/$sha")" = "$sha" ] || { rm -f "$DL/$sha"; die "checksum mismatch for part $no: start it again"; }
@@ -281,7 +371,12 @@ fetch_layers() { # version, SHA256SUMS, release asked for: leaves the image load
 fetch() { # [version] -> prints version; leaves the image loaded
   mkdir -p "$DL"; chmod 700 "$DL" # not in /tmp, which can be small or in memory
   exec 8>"$DIR/.download.lock"; flock -n 8 || die "another download is running"
-  curl -fsSL --retry 3 -o "$DL/SHA256SUMS" "$(url SHA256SUMS "${1:-}")" || die "cannot download the release list (GitHub blocked? use FUBS_MIRROR or --image)"
+  PH=look; st running "Looking for the newest release"
+  # The panel names the version. When it is the newest one it is in the main folder; only older ones are looked for: release/older says in which state of the repository each of them is.
+  if [ -n "${1:-}" ] && [ -z "$MIRROR" ] && get "$(url VERSION)" "$DL/VERSION" --max-filesize 100 && [ "$(tr -d '[:space:]' < "$DL/VERSION")" = "$1" ]; then set --; fi
+  REF=""
+  if [ -n "${1:-}" ] && [ -z "$MIRROR" ] && get "$(url older)" "$DL/older" --max-filesize 100000; then REF=$(awk -v v="$1" '$1 == v && $2 ~ /^[0-9a-f]+$/ && length($2) == 40 {print $2; exit}' "$DL/older"); fi
+  get "$(url SHA256SUMS "${1:-}")" "$DL/SHA256SUMS" || die "cannot download the release list: $WHY. Nothing was changed. Try again later, or update from a file (sudo fubs-meet update --image)"
   local file; file=$(awk '{print $2}' "$DL/SHA256SUMS" | grep '^fubs-meet-.*-amd64\.tar\.gz$' | head -1)
   [ -n "$file" ] || die "no image in the release"
   local ver=${file#fubs-meet-}; ver=${ver%-amd64.tar.gz}
@@ -313,6 +408,7 @@ snapshot() { # full copy of what the server keeps, without recordings: database 
   rm -rf "$tmp"
   chmod 600 "$f"
   ls -1t "$DIR"/snapshots/fubs-meet-*.tar.gz 2>/dev/null | tail -n +11 | xargs -r rm -f
+  facts >/dev/null 2>&1 || true
   echo "$f"
 }
 backup() {
@@ -578,13 +674,22 @@ case "${1:-help}" in
   _panel) # started by systemd when the web panel asks for an update
     exec 9>/run/fubs-meet-update.lock; flock -n 9 || exit 0
     req="$DIR/data/update/request"; [ -f "$req" ] || exit 0
-    v=$(sed -n 's/.*"version":"\([0-9][0-9.]*\)".*/\1/p' "$req"); rm -f "$req"
-    export FUBS_STATUS=1
+    v=$(sed -n 's/.*"version":"\([0-9][0-9.]*\)".*/\1/p' "$req"); a=$(sed -n 's/.*"at":\([0-9]\{1,15\}\)[,}].*/\1/p' "$req")
+    b=$(grep -c '"back":true' "$req" || true); c=$(sed -n 's/.*"copy":"\(fubs-meet-[A-Za-z0-9._-]*\.tar\.gz\)".*/\1/p' "$req")
+    ! grep -q '"copy"' "$req" || [ -n "$c" ] || { rm -f "$req"; exit 1; }; rm -f "$req" # a copy with a strange name: nothing at all
+    export FUBS_STATUS=1 FUBS_ASK=${a:-0}
+    if [ "$b" = 1 ]; then [[ $v =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 0; back "$v" "$c"; exit 0; fi
+    # A terminal gets the proxy of this machine at sign-in; a service of the system does not. The same way out for both.
+    while IFS='=' read -r k val; do k=${k#export }; val=${val%[\"\']}; val=${val#[\"\']}; [ -n "${!k:-}" ] || export "$k=$val"
+    done < <(grep -hiE '^(export )?(https?|all|no)_proxy=' "${FUBS_ENV_FILE:-/etc/environment}" 2>/dev/null || true)
     exec /usr/local/bin/fubs-meet update $v ;;
   rollback)
     [ -n "${2:-}" ] || die "usage: sudo fubs-meet rollback <version>"
-    docker image inspect "fubs-meet:$2" >/dev/null 2>&1 || FORCE=1 fetch "$2" >/dev/null
-    run "$2"; wait_up; say "running $2" ;;
+    [[ $2 =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "not a version: $2"
+    if [ -n "${3:-}" ]; then echo "Accounts, meetings, chats and settings go back to the day of this copy; what came later is only in the full copy made now."; read -r -p "Type yes to go on: " a; [ "$a" = yes ] || exit 0; fi
+    back "$2" "${3:-}" ;;
+  _facts) facts ;;
+  _installed) ver=$2; from=${3:-}; OP=$([ -n "$from" ] && echo update || echo install); history done "" ;;
   recordings) # where new recordings are written
     case "${2:-}" in
       "") if [ -s "$DIR/recordings.path" ]; then echo "$(cat "$DIR/recordings.path")"; else echo "$DIR/data/recordings"; fi; exit 0 ;;
@@ -623,7 +728,9 @@ FUBS Meet server
   sudo fubs-meet update [version]   back up, install the latest (or given) version, go back if it fails
                                     (same as Settings → Updates in the web panel)
   sudo fubs-meet update --image f   update from a downloaded image file
-  sudo fubs-meet rollback <version> go back to an earlier version
+  sudo fubs-meet rollback <version> [full copy]
+                                    go back to an earlier version; with a full copy also to the data of that day
+                                    (same as Settings → Updates → History in the web panel)
   sudo fubs-meet backup | backups   make / list database backups (kept: 14)
   sudo fubs-meet restore <file>     restore a backup
   sudo fubs-meet snapshot           full copy: database, settings, IP, certificates, keys (kept: 10)
@@ -682,7 +789,9 @@ UNIT
 else
   warn "no systemd: updates from the web panel are off; use: sudo fubs-meet update"
 fi
+fubs-meet _facts >/dev/null 2>&1 || true
 [ -n "$HOST_ONLY" ] && exit 0
+OLD=$(docker inspect -f '{{.Config.Image}}' fubs-meet 2>/dev/null | sed 's/^fubs-meet://' || true)
 
 # ---- 3c. An existing installation: keep everything, and save a full copy first ---------------
 if [ -f "$DIR/data/meet.db" ] || [ -f "$DIR/data/settings.json" ]; then
@@ -723,6 +832,7 @@ fi
 # ---- 7. Start -------------------------------------------------------------------------
 say "Starting FUBS Meet $VER"
 fubs-meet _run "$VER"
+[ "$VER" = "$OLD" ] || fubs-meet _installed "$VER" "$OLD" || true
 for _ in $(seq 1 30); do docker exec fubs-meet node /opt/fubs/runtime/ctl.mjs first >/dev/null 2>&1 && break; sleep 1; done
 say "FUBS Meet $VER is running"
 # The license is asked for on the first page in the browser. Only for installations by script: --email registers from here.
