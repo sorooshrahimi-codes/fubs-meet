@@ -16,9 +16,9 @@ Your administrator gives you the address, a user name and a password.
 | Device | How |
 |---|---|
 | Computer | Open the address in Chrome, Edge, Firefox or Safari |
-| Android | Open the address on the phone and press **Get the app** > **Android**. The app knows the address by itself |
-| Windows, as a program of its own | Press **Get the app** > **Computer**, open the downloaded file and follow it. It rings while its window is closed and tells you about new versions |
-| Mac and Linux, as a program of its own | Press **Get the app** > **Computer**: an own window and icon |
+| Android | Open the address on the phone and press **Install the Android app** on the sign-in page. The app knows the address by itself |
+| Windows, as a program of its own | Press **Install for Windows** on the sign-in page, open the downloaded file and follow it. It rings while its window is closed and tells you about new versions |
+| Mac and Linux, as a program of its own | Press **Install on this computer**: an own window and icon |
 | iPhone and iPad | Open the address in Safari, tap Share, then Add to Home Screen. From then on open it from that icon |
 
 - Allow the camera, microphone and notifications the first time. Without notifications a phone does not ring.
@@ -182,6 +182,10 @@ Recording is off at first. Turn it on under **Settings** > **Recording & caption
 
 Check the law on recording people before you turn it on.
 
+### History
+
+**History** in the menu answers who was there and when. **People**: every sign-in and every visit to a meeting, with date and time, how long, address, device and how it ended. **Meetings**: title, day, start, end, recording and minutes; press a meeting to see its people from when to when. Search, choose days, export. An address in brackets is the WAF or proxy the person came through. Kept for one year; what was said or written is not in it.
+
 ### System
 
 **Monitoring** shows how things are. **Settings** changes them.
@@ -190,7 +194,7 @@ Check the law on recording people before you turn it on.
 |---|---|
 | Overview | State of the server at a glance |
 | Troubleshooter | Problems by importance, with cause and solution; location of the server; ports; **One person**: what went wrong for a single account or guest, step by step; solved problems; repairs done; switches for self-repair and warnings |
-| Logs & errors | A summary first, then all events with search, filters and export; addresses people come from; the audit log. Recent days are searched at once, older ones go to a small archive, the oldest are deleted: you set the times |
+| Logs & errors | A summary first, then all events with search, filters and export; addresses people come from; the audit log. Lines that belong together stand together, technical ones only with **Technical lines too**. Recent days are searched at once, older ones go to a small archive, the oldest are deleted: you set the times |
 | History | Charts of load, people, network and quality; what most likely lowered quality; values with export; reports by email |
 
 | Settings | What it is for |
@@ -200,7 +204,7 @@ Check the law on recording people before you turn it on.
 | Meeting settings | **Picture and line:** one page with a switch, the effect and the price of everything that keeps the picture good; number of meetings and people, pictures per page and pages, picture quality, meeting time and extension, effects, what the server takes over, bandwidth, resources, observation |
 | Recording & captions | Recording, film and storage, text, models, captions, knowledge base |
 | Chat & apps | Chats, files and their limits, text of voice messages; installing the apps; settings of the phone app |
-| Appearance | Name, logo and icon; size and height of the logo at the top left of meetings, and whether administrators may change it; colors; languages; the standard layout and its lock |
+| Appearance | Name and logo of your organization, at the top left of the picture in meetings and at the top of the sign-in page: size, height, the web address that a press opens, and where they are shown; whether administrators may change them; colors; languages; the standard layout and its lock |
 | Notifications | Email rules, mail server, password reset by email; invitations: notices, emails, reminders, how early the room opens |
 | Storage | What uses the disk, when it will be full, a second disk, backups, how long things are kept; **Save and bring in**: settings, people, groups, words, planned meetings and logs in one locked file |
 | Command line | The Linux command line of the server, for owners. Off until it is switched on once on the server; asks for the panel password and then for a Linux account ([Installation guide](INSTALL.md#commands)) |
@@ -229,4 +233,4 @@ Each setting shows a suggestion and the risk of another choice.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 4.5.0
+FUBS Meet 4.6.0

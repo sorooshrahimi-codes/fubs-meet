@@ -65,6 +65,7 @@
 ![History of load, people and network](pictures/en/history.webp)
 
 - All running meetings on one page, with the connection of each person and help from a distance
+- Who was there: people and meetings in one readable history, with times, address and device, ready to export
 - Charts of the past, with the most likely cause when the quality was lower
 - One upload line, one processor, one disk: the program shows how much room is left and protects running meetings
 
@@ -91,7 +92,7 @@
 
 ![Appearance settings](pictures/en/looks.webp)
 
-- Your name, logo, icon and color on every page, in emails and on phones
+- Your name and logo on the picture of every meeting and at the top of the sign-in page; one press opens your website
 - English and Persian, right to left included; more languages can be added
 - Audio, video, chats, recordings and captions stay on your server. Nothing is sent to another company to be processed
 - One license for one server: no fee per person or per minute
@@ -101,4 +102,4 @@
 30 days with every feature. The [installation guide](INSTALL.md) takes you from an empty server to the first meeting, the [license guide](LICENSE-GUIDE.md) shows what comes after.
 
 ---
-FUBS Meet 4.5.0
+FUBS Meet 4.6.0

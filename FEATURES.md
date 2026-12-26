@@ -1,6 +1,6 @@
 # Features
 
-FUBS Meet is a complete meeting and calling service for one organization, on a server that the organization owns. It carries your name and logo.
+FUBS Meet is a complete meeting and calling service for one organization, on a server that the organization owns. Your name and logo stand on the picture and on the sign-in page.
 
 ## Why your own server
 
@@ -8,7 +8,7 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 |---|---|
 | **Your data stays with you** | Meetings, accounts and records are on your server. Audio and video do not pass through another company's service |
 | **Your rules** | Every feature has a switch or a strength setting in the panel |
-| **Your brand** | Your name, logo, icon and color on every page and on phones |
+| **Your brand** | Your name and logo on the picture of every meeting and at the top of the sign-in page, with a link to your website; your color |
 | **Clear costs** | One license for a server: no fee per person or per minute |
 | **Little work** | One command to install, updates that are found, downloaded and installed by themselves or by one button, never during a meeting; automatic return if an update fails |
 
@@ -27,7 +27,7 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 - **Every device understands every other:** each one sends in the best format it has; the server translates for a device that cannot play it
 - **Indoors, outdoors, in a crowd:** the program notices the surroundings and treats picture and voices accordingly; one press sets it by hand. Outdoors wind and street are taken out of the sound
 - **You see it getting better:** a small line at the top shows how the picture climbs to the best your line and devices allow
-- **Your guests' logo** beside yours at the top, if the owner allows it, and one look for all pictures, so that nobody is much darker than the rest
+- **Your guests' logo** at the top right, if the owner allows it, and one look for all pictures, so that nobody is much darker than the rest
 - **Made for weak internet:** the picture becomes smaller before the sound suffers, the sound is sent in several copies against gaps, and at the worst photos and sound go on. Slow pictures are made to move smoothly on the viewer's device
 - **Nobody falls out:** when somebody's internet breaks, their place stays with the reason, and they come back by themselves within seconds
 - **Live means live:** the mouse, windows and pages of a shared screen arrive at once even on thin lines, then turn sharp; print held in front of a camera becomes readable
@@ -81,7 +81,9 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 | **Self-repair** | Restarts a service that hangs, follows a changed internet address, retries a late certificate; warns before the disk, certificate or processor becomes a problem. Every part can be switched off |
 | **Storage** | What uses the disk, when it will be full, cleanup and retention; an empty second disk is prepared for recordings from the panel |
 | **Notifications** | Email for the events you choose, at once or as a summary |
-| **Logs** | Searchable events with export; recent days at hand, older ones in an archive, the oldest deleted on your schedule. Passwords and messages are never written |
+| **History of people and meetings** | Who signed in and who was in which meeting, from when to when, from which address and with which device; search, days, export. Behind a WAF or proxy with the visitor's own address, the WAF's in brackets |
+| **People behind strict networks** | Relays for closed ports; and where only web pages get through, the programs for Android and Windows carry sound and picture over the same address |
+| **Logs** | In plain words, searchable, with export; recent days at hand, older ones in an archive, the oldest deleted on your schedule. Passwords and messages are never written |
 | **Everything in one file** | Settings, accounts, groups, name and logo, words, planned meetings and logs in one locked file, to keep or to bring to another server |
 | **Backups and updates** | Every night, and before each update |
 
@@ -109,4 +111,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 4.5.0
+FUBS Meet 4.6.0

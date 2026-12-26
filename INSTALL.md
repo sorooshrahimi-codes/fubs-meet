@@ -93,26 +93,26 @@ Cloud servers often show a private address inside. Enter the public one.
 
 ### C. Behind a WAF or reverse proxy
 
-Web traffic goes through the WAF. Audio and video go **directly** to the server; they are encrypted already and cannot pass a WAF.
+Web traffic goes through the WAF. Audio and video go **directly** to the server, encrypted already. Only for people whose network lets nothing else through do the programs for Android and Windows send them through the WAF as well (`/door`).
 
-1. In the panel: **Settings → Network → Reverse proxy / WAF**. Turn it on, keep port 8080, and enter the address the WAF connects from.
+1. In the panel: **Settings → Network → Reverse proxy / WAF**. Enter the address the WAF connects from. This is always needed: only from this address does the server believe who the visitor is. If the WAF holds the certificate and cannot forward HTTPS, also turn on **The WAF hands on plain HTTP** and keep port 8080.
 2. On the WAF, create a site for `<DOMAIN>`:
 
 | Setting | Value | If it is missing |
 |---|---|---|
 | Certificate | Trusted, for `<DOMAIN>` | Browsers warn and block the camera |
-| Backend | `http://<SERVER-IP>:8080` | The page does not open |
+| Backend | `https://<SERVER-IP>:443`, or `http://<SERVER-IP>:8080` with plain HTTP turned on | The page does not open |
 | Host header | Passed unchanged | Sign-in fails with "Invalid request" |
-| X-Forwarded-For | The visitor's address | Everyone looks like one visitor and is locked out together |
-| WebSocket | Allowed for `/rtc` | Pages open, meetings do not connect |
+| X-Forwarded-For | The visitor's own address, for HTTPS and plain HTTP alike (often called "add client IP" or "preserve client address") | Everyone looks like one visitor: lists show the WAF only, everyone is locked out together, and allowed addresses of administrators cannot work |
+| WebSocket | Allowed for `/rtc`, `/ring`, `/shell` and `/door` | Pages open, meetings do not connect |
 | Idle timeout | At least 120 seconds | Meetings reconnect every few minutes |
 | Request size | At least 1 MB | Uploading a logo or certificate fails |
-| Cache | Off for `/` and `/rtc` | Old pages are shown |
+| Cache | Off for `/`, `/rtc` and `/door` | Old pages are shown |
 | Bot or JavaScript challenge | Off for `/rtc` and `POST /` | The app and meetings do not connect |
 
 3. On the router, send public 443 and 80 to the WAF, and forward 7882/UDP, 7881/TCP and 3478/UDP directly to the server.
 4. In DNS, `<DOMAIN>` points to the public address of the WAF. The public IP in the panel stays the address of the audio and video ports.
-5. [Check](#check).
+5. [Check](#check). The page of the setting says at once whether the server sees your own address. If it sees the same address for everybody, the **Troubleshooter** names the switch that is missing, on the WAF, on a firewall in front of it or here.
 
 Separate the traffic by port on the router or edge firewall, not on the WAF. If the whole public address is translated to the WAF (one-to-one NAT), change that to forwarding single ports, or use a second public address for audio and video. Audio and video come from the visitors themselves, so allow these ports from every address.
 
@@ -191,7 +191,8 @@ On the server and on people's computers, allow the ports above. On the server, l
 | Symptom | Cause | Solution |
 |---|---|---|
 | The page does not open | Port 443, DNS or the WAF's backend is wrong | Check the guide for your situation |
-| "Too many attempts" for everyone | The WAF's address is not entered in the panel | Guide C, step 1 |
+| "Too many attempts" for everyone, or all people with the same address in **History** | The WAF's address is not entered in the panel, or the WAF does not send `X-Forwarded-For` | Guide C, steps 1 and 2 |
+| People behind a second router or modem get pages but no sound and picture | Their network lets through nothing but web pages | They install the program for Android or Windows; it has a last way over port 443. Browsers and iPhone cannot use it |
 | The meeting stays at "Connecting" | WebSocket is blocked | Guide C, table |
 | Connected, but no picture and sound | Audio and video ports are not forwarded | [Ports](#ports) |
 | Works outside, not inside | Hairpin NAT is missing | Guide B, step 4 |
@@ -212,17 +213,17 @@ curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/i
 ```
 
 ```bash
-for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-4.5.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
+for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-4.6.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
 ```
 
 ```bash
-cat fubs-meet-4.5.0-amd64.tar.gz.part* > fubs-meet-4.5.0-amd64.tar.gz
+cat fubs-meet-4.6.0-amd64.tar.gz.part* > fubs-meet-4.6.0-amd64.tar.gz
 ```
 
 Copy `install.sh` and the `.tar.gz` file to the server. Docker must already be installed there. Then run in that folder:
 
 ```bash
-sudo bash install.sh --image fubs-meet-4.5.0-amd64.tar.gz
+sudo bash install.sh --image fubs-meet-4.6.0-amd64.tar.gz
 ```
 
 Send the server's ID to your vendor and import the license file you receive, also for the 30 free days ([License guide](LICENSE-GUIDE.md)).
@@ -284,4 +285,4 @@ Send the server's ID to your vendor and import the license file you receive, als
 - [ ] Test meeting held
 
 ---
-FUBS Meet 4.5.0
+FUBS Meet 4.6.0

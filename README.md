@@ -4,7 +4,7 @@
 
 [![A meeting in FUBS Meet](pictures/en/meeting.webp)](CATALOGUE.md)
 
-Your organization gets a complete meeting and calling service under its own name and logo. Audio, video and meeting data pass through your server, not another company's service.
+Your organization gets a complete meeting and calling service with its own name and logo in every meeting. Audio, video and meeting data pass through your server, not another company's service.
 
 | Document | For |
 |---|---|
@@ -51,4 +51,4 @@ The installer prints the address and the `admin` password. Then follow the [guid
 FUBS Meet is commercial software. Use after the trial needs a license. The notices of the open-source components are included in the product.
 
 ---
-FUBS Meet 4.5.0
+FUBS Meet 4.6.0
