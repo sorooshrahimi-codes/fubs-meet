@@ -127,6 +127,7 @@ Admins and owners create meetings under **Meetings**:
 | Owner | Everything: admins, roles, deleting accounts, the system |
 
 - **Groups and rights:** the owner makes groups under **Users** > **Groups and rights** and sets for everybody or for a group who may call, write, send files, make groups, share the screen, make meetings and see all accounts. Admins choose the members among ordinary users.
+- **Roles:** under **Users** > **Roles** the owner makes roles, for example a help desk that only resets passwords, and gives them in the list of accounts. For each right the owner also sets whether it may be passed on. Nobody can give more than they have, and **Limit** beside an administrator sets a lower limit for that one person. The role Admin is there from the beginning and can be changed too.
 - **Create an account:** under **Users**. A user name has 3 to 32 English letters or digits.
 - **Disable:** the person is signed out everywhere and nothing is deleted.
 - **Delete:** cannot be undone.
@@ -216,4 +217,4 @@ Each setting shows a suggestion and the risk of another choice.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 4.3.0
+FUBS Meet 4.4.0

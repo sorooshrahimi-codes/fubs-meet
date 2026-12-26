@@ -73,13 +73,14 @@
 - Finds a problem, says in plain words what it means and opens the place to correct it
 - Follows a single person's trouble step by step: "Reza cannot join" becomes an answer
 - Restarts what hangs, renews certificates, warns before a disk is full
-- One command to install, one button to update, and back again by itself if an update fails
+- One command to install; updates by themselves or with one button, never during a meeting, and back again by itself if an update fails
 
 ## Your people, your rules
 
 ![Groups of an organization](pictures/en/groups.webp)
 
 - Owners, administrators, users and groups; each group with its own rights
+- Roles of your own, with a limit on what each administrator may pass on
 - Two-step sign-in without text messages, and administration only from addresses you choose; both only if you want them
 - Meetings only for chosen groups, and a record of every use of administration
 - Settings, people and plans in one locked file, to keep or to move to another server
@@ -98,4 +99,4 @@
 30 days with every feature. The [installation guide](INSTALL.md) takes you from an empty server to the first meeting, the [license guide](LICENSE-GUIDE.md) shows what comes after.
 
 ---
-FUBS Meet 4.3.0
+FUBS Meet 4.4.0

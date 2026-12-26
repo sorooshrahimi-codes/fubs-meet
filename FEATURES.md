@@ -10,7 +10,7 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 | **Your rules** | Every feature has a switch or a strength setting in the panel |
 | **Your brand** | Your name, logo, icon and color on every page and on phones |
 | **Clear costs** | One license for a server: no fee per person or per minute |
-| **Little work** | One command to install, one button to update, automatic return if an update fails |
+| **Little work** | One command to install, updates that are found, downloaded and installed by themselves or by one button, never during a meeting; automatic return if an update fails |
 
 ## Meetings
 
@@ -53,6 +53,7 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 | **People** | Owner, admin and user roles; disable an account without deleting it; password reset by email |
 | **Speaking in turns** | One microphone for the meeting: people stand in a line and the turn goes on by itself, or a host gives it; set for all meetings, for one, or during a meeting |
 | **Groups and rights** | Decide for everybody or for a group who may call, write, send files, share, make meetings and see all accounts; meetings only for chosen groups |
+| **Roles** | Make roles of your own, choose what each may do in the panel, and set how much may be passed on; nobody can give more than they have |
 | **Two-step sign-in** | Password and a code from the phone, without SMS or internet; backup codes; required for nobody, administrators or everybody |
 | **Allowed addresses** | The owner's and administrators' rights only from chosen addresses, networks and ranges; off at first |
 | **Live view** | All running meetings on one page, each person's connection quality, remote control |
@@ -104,4 +105,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 4.3.0
+FUBS Meet 4.4.0

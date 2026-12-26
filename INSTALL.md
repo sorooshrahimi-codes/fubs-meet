@@ -212,17 +212,17 @@ curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/i
 ```
 
 ```bash
-for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-4.3.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
+for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-4.4.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
 ```
 
 ```bash
-cat fubs-meet-4.3.0-amd64.tar.gz.part* > fubs-meet-4.3.0-amd64.tar.gz
+cat fubs-meet-4.4.0-amd64.tar.gz.part* > fubs-meet-4.4.0-amd64.tar.gz
 ```
 
 Copy `install.sh` and the `.tar.gz` file to the server. Docker must already be installed there. Then run in that folder:
 
 ```bash
-sudo bash install.sh --image fubs-meet-4.3.0-amd64.tar.gz
+sudo bash install.sh --image fubs-meet-4.4.0-amd64.tar.gz
 ```
 
 Send the server's ID to your vendor and import the license file you receive, also for the 30 free days ([License guide](LICENSE-GUIDE.md)).
@@ -262,6 +262,7 @@ Send the server's ID to your vendor and import the license file you receive, als
 ## Updates and backups
 
 - **Update:** **Settings → Updates**. A full copy is made first, meetings pause for 10 to 30 seconds, and the previous version comes back by itself if the new one does not start. Every step is shown, also while the server is off for a moment; people in meetings are told and stay in. Choose a quiet hour.
+- **By itself:** **Settings → Updates → By itself** sets three steps apart: look for a new version (every 30 minutes to once a day, or never), download it and keep it ready, and install it (at once, at a set hour, or by hand). At first the server looks and downloads by itself, and you install by hand. Nothing is downloaded or installed while people are in a meeting, and nothing is installed in the 30 minutes before a planned one. A version that did not start, or that you went back from, is not installed by itself again. On the server: `sudo fubs-meet update --ready` only downloads.
 - **History and way back:** **Settings → Updates → History and way back** lists every update, its result and who started it, and the earlier versions that are still on the server. **Go back** keeps everything written since; **With the data of that day** also takes accounts, meetings, chats and settings back to that day. A full copy of now is made first in both cases. You choose how many earlier versions are kept.
 - **If an update fails** nothing is changed and the page says why: name not found (DNS), refused (firewall), cut or too slow (line or filter), disk full. Press the button again, or run `sudo fubs-meet update` on the server.
 - **Size of an update:** only the parts that changed are downloaded, usually a small share of the whole version. **Settings → Updates** shows the size. If the connection breaks, start the update again: it continues with what it has.
@@ -283,4 +284,4 @@ Send the server's ID to your vendor and import the license file you receive, als
 - [ ] Test meeting held
 
 ---
-FUBS Meet 4.3.0
+FUBS Meet 4.4.0

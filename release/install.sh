@@ -10,7 +10,7 @@
 #   FUBS_DIR=/opt/fubs-meet where data, backups and settings are kept
 set -euo pipefail
 
-FUBS_VERSION_DEFAULT=4.3.0
+FUBS_VERSION_DEFAULT=4.4.0
 REPO=sorooshrahimi-codes/fubs-meet
 DIR=${FUBS_DIR:-/opt/fubs-meet}
 IMAGE_FILE=""
@@ -105,7 +105,7 @@ st() {
 # shows it. In the folder of the host: the app reads it and cannot change it.
 HOST=${FUBS_HOST_DIR:-/var/lib/fubs-meet-host}
 history() { # state, words
-  [ -n "$OP" ] || return 0
+  [ -n "$OP" ] && [ "$OP" != ready ] || return 0 # a download that is only kept ready changes nothing
   mkdir -p "$HOST"
   printf '{"t":%s,"op":"%s","state":"%s","from":"%s","to":"%s","by":"%s","ask":%s,"copy":"%s","step":"%s"}\n' "$(date +%s%3N)" "$OP" "$1" "${from:-}" "${ver:-}" \
     "$([ -n "${FUBS_STATUS:-}" ] && echo panel || echo terminal)" "${FUBS_ASK:-0}" "$(basename "${snap:-}")" "$2" >> "$HOST/updates.jsonl" || true
@@ -215,8 +215,8 @@ refresh_tools() { # newest command line tool and updater from the release, so ev
   rm -f "$t"
 }
 update() { # [version]: back up, load the new image, switch, check; go back automatically if it does not start
-  from=$(current); OP=update; PH=look; ver=""; snap=""
-  if [ "${1:-}" = --image ]; then ver=$(load_image "$(readlink -f "$2")"); else say "Checking the newest release"; ver=$(fetch "${1:-}"); fi
+  from=$(current); OP=update; PH=look; ver="${1:-}"; snap=""
+  if [ "$ver" = --image ]; then ver=""; ver=$(load_image "$(readlink -f "$2")"); else say "Checking the newest release"; ver=$(fetch "${1:-}"); fi
   [ -n "$ver" ] || die "could not read the image version"
   if [ "$ver" = "$from" ] && [ "${FORCE:-}" != 1 ]; then OP=""; say "already up to date ($ver)"; st done "Already up to date ($ver)"; return 0; fi
   PH=backup; say "Backup before updating"; backup >/dev/null || true
@@ -382,13 +382,28 @@ fetch() { # [version] -> prints version; leaves the image loaded
   local ver=${file#fubs-meet-}; ver=${ver%-amd64.tar.gz}
   [[ $ver =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "the release list is damaged"
   if [ "$ver" = "$(current)" ] && [ "${FORCE:-}" != 1 ]; then rm -rf "$DL"; echo "$ver"; return; fi
+  # Downloaded ahead and checked then: exactly these files, and the image is still the one that was loaded.
+  if [ "$(cat "$HOST/ready" 2>/dev/null)" = "$(ready_mark "$ver")" ]; then rm -rf "$DL"; echo "$ver"; return; fi
   if ! fetch_layers "$ver" "$DL/SHA256SUMS" "${1:-}"; then # releases before 3.11, or a list that cannot be used
     printf 'Downloading %s …\n' "$file" >&2; st running "Downloading the whole version"
     download "$file" "${1:-}" "$DL/$file" || die "download failed (GitHub blocked? use FUBS_MIRROR or --image)"
     load_image "$DL/$file" "$DL/SHA256SUMS" >/dev/null || { rm -f "$DL/$file"; die "the image was refused"; }
   fi
-  rm -rf "$DL"
+  if [ -n "${KEEP_SUMS:-}" ]; then find "$DL" -mindepth 1 ! -name SHA256SUMS -delete; else rm -rf "$DL"; fi
   echo "$ver"
+}
+ready_mark() { echo "$1 $(sum_of "$DL/SHA256SUMS") $(docker image inspect -f '{{.Id}}' "fubs-meet:$1" 2>/dev/null || echo none)"; }
+ready() { # [version]: download, check and keep; the running server is not touched
+  local v; from=$(current); OP=ready; PH=look; ver="${1:-}"; snap=""
+  mkdir -p "$DL"; ver=$(KEEP_SUMS=1 fetch "${1:-}"); [ -n "$ver" ] || die "could not read the image version"
+  if [ "$ver" != "$from" ]; then
+    [ ! -f "$DL/SHA256SUMS" ] || { mkdir -p "$HOST"; ready_mark "$ver" > "$HOST/ready"; }
+    # An earlier one that was kept ready and never installed.
+    for v in $(docker images --format '{{.Tag}}' fubs-meet | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$'); do
+      [ "$v" = "$ver" ] || [ "$v" = "$from" ] || [ "$(printf '%s\n%s\n' "$v" "$from" | sort -V | tail -1)" = "$from" ] || docker rmi "fubs-meet:$v" >/dev/null 2>&1 || true
+    done
+  fi
+  rm -rf "$DL"; facts; say "version $ver is ready"; st done "Version $ver is downloaded, checked and ready to install"
 }
 snapshot() { # full copy of what the server keeps, without recordings: database (accounts, password hashes, meetings),
   # settings (domain, public IP, ports, WAF), certificates, keys, branding, notification setup. Keeps 10.
@@ -808,18 +823,19 @@ case "${1:-help}" in
   update)
     # First the newest version of this tool, then the update itself with it.
     if [ "${2:-}" != --image ] && [ -z "${FUBS_REFRESHED:-}" ]; then refresh_tools; FUBS_REFRESHED=1 exec /usr/local/bin/fubs-meet "$@"; fi
-    shift; update "$@" ;;
+    shift; if [ "${1:-}" = --ready ]; then ready "${2:-}"; else update "$@"; fi ;;
   _panel) # started by systemd when the web panel asks for an update
     exec 9>/run/fubs-meet-update.lock; flock -n 9 || exit 0
     req="$DIR/data/update/request"; [ -f "$req" ] || exit 0
     v=$(sed -n 's/.*"version":"\([0-9][0-9.]*\)".*/\1/p' "$req"); a=$(sed -n 's/.*"at":\([0-9]\{1,15\}\)[,}].*/\1/p' "$req")
-    b=$(grep -c '"back":true' "$req" || true); c=$(sed -n 's/.*"copy":"\(fubs-meet-[A-Za-z0-9._-]*\.tar\.gz\)".*/\1/p' "$req")
+    r=$(grep -c '"ready":true' "$req" || true); b=$(grep -c '"back":true' "$req" || true); c=$(sed -n 's/.*"copy":"\(fubs-meet-[A-Za-z0-9._-]*\.tar\.gz\)".*/\1/p' "$req")
     ! grep -q '"copy"' "$req" || [ -n "$c" ] || { rm -f "$req"; exit 1; }; rm -f "$req" # a copy with a strange name: nothing at all
     export FUBS_STATUS=1 FUBS_ASK=${a:-0}
     if [ "$b" = 1 ]; then [[ $v =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 0; back "$v" "$c"; exit 0; fi
     # A terminal gets the proxy of this machine at sign-in; a service of the system does not. The same way out for both.
     while IFS='=' read -r k val; do k=${k#export }; val=${val%[\"\']}; val=${val#[\"\']}; [ -n "${!k:-}" ] || export "$k=$val"
     done < <(grep -hiE '^(export )?(https?|all|no)_proxy=' "${FUBS_ENV_FILE:-/etc/environment}" 2>/dev/null || true)
+    if [ "$r" != 0 ]; then exec /usr/local/bin/fubs-meet update --ready $v; fi
     exec /usr/local/bin/fubs-meet update $v ;;
   rollback)
     [ -n "${2:-}" ] || die "usage: sudo fubs-meet rollback <version>"
@@ -880,6 +896,7 @@ FUBS Meet server
   sudo fubs-meet prepare-disk <name>  format an empty disk and write recordings to it (Settings → Storage → Second disk)
   sudo fubs-meet update [version]   back up, install the latest (or given) version, go back if it fails
                                     (same as Settings → Updates in the web panel)
+  sudo fubs-meet update --ready     download and check the latest version, install it later
   sudo fubs-meet update --image f   update from a downloaded image file
   sudo fubs-meet rollback <version> [full copy]
                                     go back to an earlier version; with a full copy also to the data of that day
@@ -938,7 +955,7 @@ TimeoutStartSec=3600
 UNIT
   systemctl daemon-reload
   if systemctl enable --now fubs-meet-disk.path >/dev/null 2>&1; then echo 1 > "$HOST/agent"; else warn "could not start the disk helper (systemctl status fubs-meet-disk.path)"; fi
-  if systemctl enable --now fubs-meet-update.path >/dev/null 2>&1; then echo 2 > "$DIR/data/update/agent"; else warn "could not start the updater (systemctl status fubs-meet-update.path)"; fi
+  if systemctl enable --now fubs-meet-update.path >/dev/null 2>&1; then echo 3 > "$DIR/data/update/agent"; else warn "could not start the updater (systemctl status fubs-meet-update.path)"; fi
 else
   warn "no systemd: updates from the web panel are off; use: sudo fubs-meet update"
 fi
