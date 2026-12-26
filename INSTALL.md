@@ -213,17 +213,17 @@ curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/i
 ```
 
 ```bash
-for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-4.6.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
+for p in $(curl -fsSL https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/fubs-meet-4.7.0-amd64.tar.gz.parts); do curl -fLO https://raw.githubusercontent.com/sorooshrahimi-codes/fubs-meet/main/release/$p; done
 ```
 
 ```bash
-cat fubs-meet-4.6.0-amd64.tar.gz.part* > fubs-meet-4.6.0-amd64.tar.gz
+cat fubs-meet-4.7.0-amd64.tar.gz.part* > fubs-meet-4.7.0-amd64.tar.gz
 ```
 
 Copy `install.sh` and the `.tar.gz` file to the server. Docker must already be installed there. Then run in that folder:
 
 ```bash
-sudo bash install.sh --image fubs-meet-4.6.0-amd64.tar.gz
+sudo bash install.sh --image fubs-meet-4.7.0-amd64.tar.gz
 ```
 
 Send the server's ID to your vendor and import the license file you receive, also for the 30 free days ([License guide](LICENSE-GUIDE.md)).
@@ -285,4 +285,4 @@ Send the server's ID to your vendor and import the license file you receive, als
 - [ ] Test meeting held
 
 ---
-FUBS Meet 4.6.0
+FUBS Meet 4.7.0

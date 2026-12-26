@@ -8,7 +8,7 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 |---|---|
 | **Your data stays with you** | Meetings, accounts and records are on your server. Audio and video do not pass through another company's service |
 | **Your rules** | Every feature has a switch or a strength setting in the panel |
-| **Your brand** | Your name and logo on the picture of every meeting and at the top of the sign-in page, with a link to your website; your color |
+| **Your brand** | Your name and logo on the picture of every meeting, at the top of the sign-in page and in the tab of the browser, with a link to your website; place, size, color and font of titles and captions as you like them; your color |
 | **Clear costs** | One license for a server: no fee per person or per minute |
 | **Little work** | One command to install, updates that are found, downloaded and installed by themselves or by one button, never during a meeting; automatic return if an update fails |
 
@@ -26,7 +26,9 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 - **The line is measured first:** while a meeting is being prepared, the program measures what the internet line really carries and begins with the picture that fits. On fast mobile lines the picture is sharp from the first seconds, and it follows when the line changes
 - **Every device understands every other:** each one sends in the best format it has; the server translates for a device that cannot play it
 - **Indoors, outdoors, in a crowd:** the program notices the surroundings and treats picture and voices accordingly; one press sets it by hand. Outdoors wind and street are taken out of the sound
-- **You see it getting better:** a small line at the top shows how the picture climbs to the best your line and devices allow
+- **You see it getting better:** a small gauge at the top shows how the picture climbs to the best your line and devices allow
+- **Phones stay cool:** a phone does only what the picture needs, and less, step by step, when it gets warm. A poor camera on a good line is improved by your server
+- **Links open where you want:** on Android the first link asks once, app or browser. The app you download already knows the address of your server
 - **Your guests' logo** at the top right, if the owner allows it, and one look for all pictures, so that nobody is much darker than the rest
 - **Made for weak internet:** the picture becomes smaller before the sound suffers, the sound is sent in several copies against gaps, and at the worst photos and sound go on. Slow pictures are made to move smoothly on the viewer's device
 - **Nobody falls out:** when somebody's internet breaks, their place stays with the reason, and they come back by themselves within seconds
@@ -111,4 +113,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 4.6.0
+FUBS Meet 4.7.0

@@ -67,7 +67,7 @@ What is possible, how large files may be and how long messages stay is decided b
 
 ## Join a meeting
 
-1. Open the invitation link, or paste it into the box on the **Calls** page.
+1. Open the invitation link, or paste it into the box on the **Calls** page. On an Android phone you are asked once whether meetings open in the app or in the browser; the button **Open in the app** stays below the picture.
 2. Enter your name and check the camera and microphone. You can also join without them and turn them on later.
 3. Enter the meeting's password if it has one, and join.
 
@@ -204,7 +204,7 @@ Check the law on recording people before you turn it on.
 | Meeting settings | **Picture and line:** one page with a switch, the effect and the price of everything that keeps the picture good; number of meetings and people, pictures per page and pages, picture quality, meeting time and extension, effects, what the server takes over, bandwidth, resources, observation |
 | Recording & captions | Recording, film and storage, text, models, captions, knowledge base |
 | Chat & apps | Chats, files and their limits, text of voice messages; installing the apps; settings of the phone app |
-| Appearance | Name and logo of your organization, at the top left of the picture in meetings and at the top of the sign-in page: size, height, the web address that a press opens, and where they are shown; whether administrators may change them; colors; languages; the standard layout and its lock |
+| Appearance | Name, logo and icon of your organization, on the picture in meetings, at the top of the sign-in page and in the tab of the browser: size, height, the web address that a press opens, and where they are shown. **Captions and titles** sets place, size, color, font and background of the captions and of your name and logo, and can make the plain background of a logo transparent. Also: whether administrators may change them; colors; languages; the standard layout and its lock |
 | Notifications | Email rules, mail server, password reset by email; invitations: notices, emails, reminders, how early the room opens |
 | Storage | What uses the disk, when it will be full, a second disk, backups, how long things are kept; **Save and bring in**: settings, people, groups, words, planned meetings and logs in one locked file |
 | Command line | The Linux command line of the server, for owners. Off until it is switched on once on the server; asks for the panel password and then for a Linux account ([Installation guide](INSTALL.md#commands)) |
@@ -233,4 +233,4 @@ Each setting shows a suggestion and the risk of another choice.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 4.6.0
+FUBS Meet 4.7.0
