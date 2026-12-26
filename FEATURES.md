@@ -14,6 +14,7 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 
 ## Meetings
 
+- **Calendar and invitations:** Persian, Gregorian or both; invite people and whole groups, who hear of it in every program and by email, answer with one press, are reminded, and may wait in the room before the start
 - Scheduled meetings with an invitation link, optional password and waiting room
 - Guests join from the link, without an account
 - Screen sharing with zoom, pointer, pen and highlighter; chat, raised hands and reactions
@@ -24,7 +25,8 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 - Meeting clock with a notice before the end and extension by the host
 - **The line is measured first:** while a meeting is being prepared, the program measures what the internet line really carries and begins with the picture that fits. On fast mobile lines the picture is sharp from the first seconds, and it follows when the line changes
 - **Every device understands every other:** each one sends in the best format it has; the server translates for a device that cannot play it
-- **Indoors, outdoors, in a crowd:** the program notices the surroundings and treats picture and voices accordingly; hosts can set it by hand
+- **Indoors, outdoors, in a crowd:** the program notices the surroundings and treats picture and voices accordingly; one press sets it by hand. Outdoors wind and street are taken out of the sound
+- **You see it getting better:** a small line at the top shows how the picture climbs to the best your line and devices allow
 - **Your guests' logo** beside yours at the top, if the owner allows it, and one look for all pictures, so that nobody is much darker than the rest
 - **Made for weak internet:** the picture becomes smaller before the sound suffers, the sound is sent in several copies against gaps, and at the worst photos and sound go on. Slow pictures are made to move smoothly on the viewer's device
 - **Nobody falls out:** when somebody's internet breaks, their place stays with the reason, and they come back by themselves within seconds
@@ -42,7 +44,9 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 
 ## Chats
 
-- One-to-one and group chats with files, pictures, voice messages, emoji, reactions, answers and link previews
+- One-to-one and group chats with files, pictures, voice messages, emoji, reactions, answers and link previews; groups have a picture and pinned messages
+- Photos and films taken right in the chat; documents, tables, slides and PDF open in the page
+- **Voice messages become text** with one press, long ones with their main points, written by your own server
 - Calls straight from the chat; notices on every device
 - Everything stays on your server; the owner sets limits and how long messages are kept
 
@@ -105,4 +109,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 4.4.0
+FUBS Meet 4.5.0

@@ -54,8 +54,12 @@ A video call can be answered with voice only. Missed calls stay under **Recent**
 Open **Chats**. Press a colleague to write to them, or make a group.
 
 - **Send** text, emoji, pictures, files and voice messages. You can answer a message, react to it, correct it or take it back.
+- **Camera button:** take a photo or a film right in the chat and send it with a few words.
+- **Text of a voice message:** press **Text** below it. The server writes down what was said; a long one gets its main points first. Needs the captions of the server.
+- **Files open in the page:** PDF, documents, tables, slides, pictures, sound and video, with larger, smaller and save. Files of other kinds are saved.
+- **Pin** what must stay in sight: it stands above the chat. In groups the people who look after the group do this.
 - **Call** from the chat with the voice or video button. Missed calls stand in the chat too.
-- **Groups:** give a name and choose the people. Whoever made the group can add and remove people.
+- **Groups:** give a name, a picture and choose the people. Whoever made the group can add and remove people.
 - **Search** finds chats and words in them.
 - New messages show a notice on all your devices, on phones also when the app is closed.
 
@@ -97,10 +101,18 @@ On iPhone and iPad keep the meeting on the screen. The call pauses while another
 
 Admins and owners create meetings under **Meetings**:
 
-1. Press **New meeting** and enter a title, start and end (24 hours at most).
-2. Add a password or a **waiting room** if you want.
-3. Limit it to groups of people if it is not for everybody.
-4. Create it, copy the invitation and send it.
+1. Press **New meeting**, or a day in the calendar, and enter a title, day, time and length (24 hours at most).
+2. **Invite** people or whole groups. They hear of it in their programs and by email. **Only invited people may enter** closes the meeting to everybody else.
+3. Under **More options**: password, **waiting room**, extensions, speaking in turns.
+4. Create it. The link is copied, for guests without an account.
+
+### Calendar and invitations
+
+- The calendar shows a month, a week or a list. Everybody sees their own meetings, administrators all of them. Persian, Gregorian or both is your own choice.
+- Press a meeting to see when it is, who comes, and to answer: **I will come**, **Maybe** or **I will not come**. In the email this works without signing in.
+- Invited people are told when the meeting moves or is cancelled, and are reminded before it begins.
+- You may come early: the page waits with a clock, and lets you in by itself when the meeting starts.
+- **Remind who has not answered** sends one more notice. **To my own calendar** saves the meeting for Outlook, Google or the calendar of the phone.
 
 | Action | Result |
 |---|---|
@@ -109,7 +121,7 @@ Admins and owners create meetings under **Meetings**:
 | Turn cameras off | For one person or everyone |
 | Lock | Nobody new can join |
 | Sharing and chat | For everyone, or hosts only |
-| Surroundings | For meetings on site: a room, open air, or a crowd. Automatic: each device finds out by itself |
+| Surroundings | For meetings on site: one person or a group, indoors or outdoors. Automatic: each device finds out by itself and shows what it found. Outdoors wind and street are taken out of the sound |
 | Logo of the guests | Under **Layout**: title and logo of the guests at the top right, if the owner allows it |
 | Show to everyone | One person's picture is large for all |
 | Remove | You can also stop the person from coming back |
@@ -187,12 +199,12 @@ Check the law on recording people before you turn it on.
 | Network | Address, certificate, proxy, ports. Usual values are folded under **Customize** |
 | Meeting settings | **Picture and line:** one page with a switch, the effect and the price of everything that keeps the picture good; number of meetings and people, pictures per page and pages, picture quality, meeting time and extension, effects, what the server takes over, bandwidth, resources, observation |
 | Recording & captions | Recording, film and storage, text, models, captions, knowledge base |
-| Chat & apps | Chats, files and their limits; installing the apps; settings of the phone app |
+| Chat & apps | Chats, files and their limits, text of voice messages; installing the apps; settings of the phone app |
 | Appearance | Name, logo and icon; size and height of the logo at the top left of meetings, and whether administrators may change it; colors; languages; the standard layout and its lock |
-| Notifications | Email rules, mail server, password reset by email |
+| Notifications | Email rules, mail server, password reset by email; invitations: notices, emails, reminders, how early the room opens |
 | Storage | What uses the disk, when it will be full, a second disk, backups, how long things are kept; **Save and bring in**: settings, people, groups, words, planned meetings and logs in one locked file |
 | Command line | The Linux command line of the server, for owners. Off until it is switched on once on the server; asks for the panel password and then for a Linux account ([Installation guide](INSTALL.md#commands)) |
-| Updates | Install a new version with one button |
+| Updates | New versions are found and downloaded by themselves. You are told, and can install at once; otherwise it happens at midnight when nobody is in a meeting. Each of the three steps can be changed |
 | License | Days left, key or file ([License guide](LICENSE-GUIDE.md)) |
 | Setup guides | Network setup for each situation, with your server's values |
 
@@ -217,4 +229,4 @@ Each setting shows a suggestion and the risk of another choice.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 4.4.0
+FUBS Meet 4.5.0

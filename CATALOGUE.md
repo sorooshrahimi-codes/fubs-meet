@@ -11,6 +11,7 @@
 - Up to 16 pictures on one page, with more pages for large meetings
 - Waiting room, password, lock, raised hands, reactions and a clock that warns before the end
 - Everybody chooses their own view, or the host shows one person large to all
+- **A calendar that invites for you:** Persian, Gregorian or both. People and groups are told, answer with one press and are reminded in time
 
 ## Everybody sees the same moment
 
@@ -45,6 +46,7 @@
 - An app for Android, a Home Screen app for iPhone and iPad, an installed app on Windows and other computers
 - Phones ring for calls, even when the app is closed
 - Chats like in the messenger you know: one-to-one and groups, voice messages, files, reactions, notices on every device
+- Photos and films straight from the camera; documents, tables and slides open at a touch; a voice message turns into text when you cannot listen
 - New versions announce themselves and install with one press; accounts stay signed in
 
 ## The meeting stays, without the paperwork
@@ -99,4 +101,4 @@
 30 days with every feature. The [installation guide](INSTALL.md) takes you from an empty server to the first meeting, the [license guide](LICENSE-GUIDE.md) shows what comes after.
 
 ---
-FUBS Meet 4.4.0
+FUBS Meet 4.5.0
