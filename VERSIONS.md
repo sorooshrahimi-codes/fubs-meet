@@ -1,0 +1,263 @@
+# History of versions
+
+What each version brought, the newest first. The newest version is the one offered for download; every server updates to it from any earlier one.
+
+## 5.3.5 · 2026-12-29 · newest
+
+- Servers without internet: the license is renewed every six months with a code. The license page shows it one month before; you enter it on a phone and bring the file back. The server itself never connects
+- The license recognizes the server by several parts, so one replaced part (network card, disk or processor) never matters
+- The menu of administrators and the sign-in page show the organization the license was made for; the sign-in page can be switched off under Maintenance → License
+- A page with the history of all versions stands beside the program
+
+## 5.3.4 · 2026-12-29
+
+- Important for privacy: when a device cannot run the chosen background, the room now stays hidden in every case, also when the effect fails in the middle of a meeting or the camera is switched off and on
+- The server takes over a background that fails on your device, within a few seconds and without switching your camera off; if it cannot, the camera goes off and the program says why
+- Strong phones that stay cool can now send Full HD when somebody watches them large; when the phone gets warm the picture becomes smaller by itself
+- Ending several meetings one after the other no longer makes the server's help pause
+
+## 5.3.3 · 2026-12-29
+
+- On a good line, the balanced setting holds the size of the picture longer on strong phones and computers
+- If your device cannot run the background effect itself, the server can take it over (completed in 5.3.4)
+- When the server has room to spare, it takes the background effect even for strong phones, so your phone stays cooler and everyone's picture looks the same
+
+## 5.3.2 · 2026-12-29
+
+- On Android a new version installs with one tap again, from the phone's own download instead of the browser; you stay signed in
+- For owners: a new command, sudo fubs-meet repair, puts the program's files back if any are damaged, without touching accounts, data or settings
+- Smaller fixes and groundwork for the versions to come
+
+## 5.3.1 · 2026-12-29
+
+- In front of a window the picture no longer goes bright and dark when you turn your head; the light of the room stays as it is
+- On a good line Full HD comes in the first half minute, and a picture that grows is clear at once
+- See at a glance who is there: green is online, orange is busy or in a meeting; say with one press that you are busy
+- The command line stays open until you close it, brings back earlier commands, and copies text with a few clear keys
+- Every page has been checked from right to left and from left to right, on phones and computers
+
+## 5.3.0 · 2026-12-29
+
+- Your picture stays steady: it no longer keeps jumping up and down in quality, and after a weak moment it returns to a clear picture sooner
+- When the internet suddenly narrows, your camera steps down one size at a time instead of straight to a tiny picture, so the others keep seeing you
+- One set of rules now looks after the picture on every phone, tablet and computer, which makes meetings calmer and prepares the next steps (cooler phones, the server carrying more of the work)
+
+## 5.2.4 · 2026-12-28
+
+- Profiles with a picture and a display name, shown in contacts, chats, calls and meetings
+- Your organization decides the fields, for example staff number, national ID, mobile or address: who sees each one, who changes it and whether it must be filled in
+- Forward one or many messages, with their files, to several people and groups at once; answer by pulling a message sideways
+
+## 5.2.3 · 2026-12-28
+
+- Calls and messages surely reach the phone: they wait on the server until the phone has confirmed them, and a dead connection is noticed within seconds
+- Account → This phone shows everything that holds back calls and messages, with a button for each, and a real test from the server
+- Reply or mark as read in the notification; missed calls are told later; calls can ring on a silent phone too, if you wish
+
+## 5.2.2 · 2026-12-28
+
+- Android: the app may no longer install other apps, is called FUBS Meet and is the same file on every server, so that Google Play Protect does not take it for harmful. New versions come through the browser
+- A small file for updating without internet: only what changed since your version, beside the whole one
+- What is new in every version stands in the program itself, before and after an update
+- The security standards the program was checked against stand in the guide, point by point, with what is still open
+
+## 5.2.1 · 2026-12-28
+
+- No domain name needed: one page shows every way to the server, the safest first, with the addresses of your own server
+- More names and addresses for a VPN, a second line or the office network
+- A new installation finds free ports by itself when another web server is already there
+- For closed networks without HTTPS: a way without encryption, off by default, with a clear warning; the programs for Android and Windows work on it too
+
+## 5.2.0 · 2026-12-28
+
+- Everything has one place and one name: a short menu, long boxes became pages, and "back" is always where you look for it
+- Chats open and send at once, in a calm new look; what does not get through stays and can be sent again
+- One voice message at a time, and nothing plays while you record
+- Your own speaker can be switched off in the meeting, like microphone and camera
+- Signing in fits the smallest phone
+
+## 5.1.0 · 2026-12-28
+
+- Muted before the meeting stays muted inside, for microphone and camera
+- On phones the panel is laid out like an app, and coming back leads to the same place with what you had begun
+- On Windows a slow camera no longer holds up the entry, and "back" is always in sight
+- Update from a file with one press: it goes on by itself, also after the page was closed
+- The number of people in the room counts everybody once
+
+## 5.0.5 · 2026-12-27
+
+- Names and terms of your organization are put right in the summary where they were misheard; one switch turns it off
+
+## 5.0.4 · 2026-12-27
+
+- A larger reader for English and French can be added with one press: fewer mistakes in captions and in the text of recordings, above all where there is noise
+
+## 5.0.3 · 2026-12-27
+
+- Live captions are put right while somebody is still speaking: far fewer wrong words on the picture, in Persian, English and French
+
+## 5.0.2 · 2026-12-27
+
+- Events also go to the log system of your organization (syslog), if you wish
+- Sign-ins of your organization can be limited to those with a second step
+- Switched off for a meeting, the studio picture stops for every device
+- Security: the server now trusts only the well-known certificate authorities
+
+## 5.0.1 · 2026-12-27
+
+- Summaries in English and French find far more of what was decided
+- Persian stays as it was
+
+## 5.0.0 · 2026-12-27
+
+- Live captions, text, summary and minutes in English and French as well
+- The whole program in French, for screens, emails and apps
+- One place for each account, sign-in with the accounts of your organization, updates from a file
+
+## 4.9.2 · 2026-12-27
+
+- Exit the apps for Android and Windows without signing out
+- A cross on every box on phones, and a raised hand everybody sees
+- Logo and icon without their plain white surround
+
+## 4.9.1 · 2026-12-26
+
+- The voices never stop: each one is looked after every second
+- Camera and microphone come back after another app was in front
+- A line that breaks twice is back in seconds
+
+## 4.9.0 · 2026-12-26
+
+- One finished picture for each viewer
+- Every camera shown whole
+- Updates only with the maker's signature
+- A question before ending, removing or leaving
+
+## 4.8.0 · 2026-12-26
+
+- Studio picture on the server
+- Two simple layouts that fill the page
+- Names at marks and question pins on shared screens
+
+## 4.7.0 · 2026-12-26
+
+- Phones stay cool
+- Links open in the app
+- Your own look for captions and titles
+
+## 4.6.0 · 2026-12-26
+
+- Sound and picture where only web pages get through
+- History of people and meetings
+- Real visitor addresses behind a WAF
+
+## 4.5.0 · 2026-12-26
+
+- Calendar and invitations
+- Voice messages become text
+- Photos and films in the chat
+
+## 4.4.0 · 2026-12-26
+
+- Indoors, outdoors and crowds are noticed
+- Roles of your own
+- Updates in three steps, never during a meeting
+
+## 4.3.0 · 2026-12-25
+
+- Weak lines carry one picture that fits
+- The server uses its whole disk on one press
+
+## 4.2.0 · 2026-12-25
+
+- The line is measured before the meeting
+- Devices with different formats understand each other
+- Program for Windows
+
+## 4.1.3 · 2026-12-25
+
+- Corrections
+
+## 4.1.2 · 2026-12-25
+
+- Corrections
+
+## 4.1.1 · 2026-12-25
+
+- Corrections
+
+## 4.1.0 · 2026-12-25
+
+- Messenger with groups and files
+- Groups, rights and two-step sign-in
+- Films and minutes of recordings
+- Up to 1440p on good lines
+
+## 4.0.0 · 2026-12-24
+
+- Voices around the speaker turned down
+- Reading version of a meeting's text
+
+## 3.12.0 · 2026-12-24
+
+- Text and summary of recordings
+- Small pictures made larger with clear edges
+
+## 3.11.0 · 2026-12-23
+
+- Live captions in Persian
+- Recording and archive
+- Android app with calls on the lock screen
+
+## 3.10.0 · 2026-12-23
+
+- The server helps weak devices
+
+## 3.9.0 · 2026-12-23
+
+- Noise removal, background and light
+- A hand raised by gesture
+
+## 3.8.0 · 2026-12-23
+
+- One upload budget for the organization
+- More economical video formats
+
+## 3.7.0 · 2026-12-23
+
+- Troubleshooter that names the cause
+- Quick setup from the hardware found
+
+## 3.6.0 · 2026-12-23
+
+- New panel with search
+- English and Persian
+- History charts
+
+## 3.5.0 · 2026-12-23
+
+- Email and password reset
+
+## 3.4.0 · 2026-12-23
+
+- Registering a new server and entering a license online
+
+## 3.3.0 · 2026-12-23
+
+- Live page for the owner, control of running meetings, observation with a notice and a record of every use
+
+## 3.2.0 · 2026-12-23
+
+- 30-day free trial with every feature, the license in the panel, user and license guides
+
+## 3.1.0 · 2026-12-23
+
+- Meetings, calls, accounts and roles on your own server
+
+## 3.0.0 · 2026-12-19
+
+- The first version with one-command installation and the Android app
+
+
+---
+FUBS Meet 5.3.5

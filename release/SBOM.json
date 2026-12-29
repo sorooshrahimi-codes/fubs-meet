@@ -1,0 +1,7748 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "serialNumber": "urn:uuid:d52fabe2-a172-4256-b7a9-b40681a3f503",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-12-29T18:03:09.083Z",
+  "component": {
+   "type": "application",
+   "name": "FUBS Meet",
+   "version": "5.3.5",
+   "bom-ref": "fubs-meet"
+  }
+ },
+ "components": [
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40jitsi/rnnoise-wasm@0.2.1",
+   "name": "@jitsi/rnnoise-wasm",
+   "version": "0.2.1",
+   "purl": "pkg:npm/%40jitsi/rnnoise-wasm@0.2.1",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "in",
+     "value": "page"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40mediapipe/tasks-vision@1.5.0",
+   "name": "@mediapipe/tasks-vision",
+   "version": "1.5.0",
+   "purl": "pkg:npm/%40mediapipe/tasks-vision@1.5.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "in",
+     "value": "page"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40xterm/addon-fit@0.11.0",
+   "name": "@xterm/addon-fit",
+   "version": "0.11.0",
+   "purl": "pkg:npm/%40xterm/addon-fit@0.11.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "in",
+     "value": "page"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40xterm/xterm@6.0.0",
+   "name": "@xterm/xterm",
+   "version": "6.0.0",
+   "purl": "pkg:npm/%40xterm/xterm@6.0.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "in",
+     "value": "page"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/adduser@3.134?distro=debian-12",
+   "name": "adduser",
+   "version": "3.134",
+   "purl": "pkg:deb/debian/adduser@3.134?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "adduser"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "3.134"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "app/dist/fx/face.tflite@5.3.5",
+   "name": "app/dist/fx/face.tflite",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "app/dist/fx/gesture.task.br@5.3.5",
+   "name": "app/dist/fx/gesture.task.br",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "591add7d866f1b93a58e3598274f13da5e9c2556940850f0145bd4bbbd68df55"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "app/dist/fx/person.tflite@5.3.5",
+   "name": "app/dist/fx/person.tflite",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "490e9ea734313e0de10fa0cd9e3c6133e36ea4db2b7a49bde9ef019f72796b8e"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "app/dist/fx/scene.bin@5.3.5",
+   "name": "app/dist/fx/scene.bin",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5a800f4c2f2ed9ed65909f022c993f5d4447e432b584e2daf3dfa0d8a68f2f7d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/apt@2.6.2?distro=debian-12",
+   "name": "apt",
+   "version": "2.6.2",
+   "purl": "pkg:deb/debian/apt@2.6.2?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "apt"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "2.6.2"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/base-files@12.4%2Bdeb12u15?distro=debian-12",
+   "name": "base-files",
+   "version": "12.4+deb12u15",
+   "purl": "pkg:deb/debian/base-files@12.4%2Bdeb12u15?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "base-files"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "12.4+deb12u15"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/base-passwd@3.6.1?distro=debian-12",
+   "name": "base-passwd",
+   "version": "3.6.1",
+   "purl": "pkg:deb/debian/base-passwd@3.6.1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "base-passwd"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "3.6.1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/bash@5.2.15-2%2Bb13?distro=debian-12",
+   "name": "bash",
+   "version": "5.2.15-2+b13",
+   "purl": "pkg:deb/debian/bash@5.2.15-2%2Bb13?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "bash"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "5.2.15-2"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:generic/brotli@1.2.1",
+   "name": "brotli",
+   "version": "1.2.1",
+   "purl": "pkg:generic/brotli@1.2.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "node"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?distro=debian-12",
+   "name": "bsdutils",
+   "version": "1:2.38.1-5+deb12u4",
+   "purl": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u4?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "util-linux"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "2.38.1-5+deb12u4"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go@v1.36.11-20260415201107-50325440f8f2.1",
+   "name": "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go",
+   "version": "v1.36.11-20260415201107-50325440f8f2.1",
+   "purl": "pkg:golang/buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go@v1.36.11-20260415201107-50325440f8f2.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go@v1.36.12-20260825204119-511051f7f437.2",
+   "name": "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go",
+   "version": "v1.36.12-20260825204119-511051f7f437.2",
+   "purl": "pkg:golang/buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go@v1.36.12-20260825204119-511051f7f437.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/buf.build/go/protovalidate@v1.2.0",
+   "name": "buf.build/go/protovalidate",
+   "version": "v1.2.0",
+   "purl": "pkg:golang/buf.build/go/protovalidate@v1.2.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/buf.build/go/protovalidate@v1.4.0",
+   "name": "buf.build/go/protovalidate",
+   "version": "v1.4.0",
+   "purl": "pkg:golang/buf.build/go/protovalidate@v1.4.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/buf.build/go/protoyaml@v0.7.0",
+   "name": "buf.build/go/protoyaml",
+   "version": "v0.7.0",
+   "purl": "pkg:golang/buf.build/go/protoyaml@v0.7.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/buf.build/go/protoyaml@v0.8.0",
+   "name": "buf.build/go/protoyaml",
+   "version": "v0.8.0",
+   "purl": "pkg:golang/buf.build/go/protoyaml@v0.8.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "captions-second/model.int8.onnx@5.3.5",
+   "name": "captions-second/model.int8.onnx",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "db769c68e070631fe1db0587a28b2f604c682d2de96764ea6f31e64de9d757fa"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "captions-west/en/live/decoder.int8.onnx@5.3.5",
+   "name": "captions-west/en/live/decoder.int8.onnx",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "056efdbbecc0fae86baaa523e213fa68fa219175fe7782d11e1c4375de286966"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "captions-west/en/live/encoder.int8.onnx@5.3.5",
+   "name": "captions-west/en/live/encoder.int8.onnx",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c239237939177bd6863321493511bb82262b75ef7551818fdec82c44d8d10197"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "captions-west/en/live/joiner.int8.onnx@5.3.5",
+   "name": "captions-west/en/live/joiner.int8.onnx",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "34640d9f02ebc4365116b64cbd673f6705f087052fce6efbb51ecb8a8eb7d504"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "captions-west/fr/live/decoder.int8.onnx@5.3.5",
+   "name": "captions-west/fr/live/decoder.int8.onnx",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e72b2b9ed36355bd0dd43433f7dd258e7226ab54c9ef42b28c73ebb785805623"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "captions-west/fr/live/encoder.int8.onnx@5.3.5",
+   "name": "captions-west/fr/live/encoder.int8.onnx",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "47a94a7fdc8dff63d708be4ea0535747640224467f91e238311f1ddbdd09327e"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "captions-west/fr/live/joiner.int8.onnx@5.3.5",
+   "name": "captions-west/fr/live/joiner.int8.onnx",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "fc2f3bb851a15a532c6f2422d53eecd1ca949f12b0897e07a852021c30481711"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "captions-west/west/decoder.int8.onnx@5.3.5",
+   "name": "captions-west/west/decoder.int8.onnx",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e41a2ab9c0c2fe81a1e8ade5a45fb02a74bc4db7d1f91b89a54a25e2cf79cba2"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "captions-west/west/encoder.int8.onnx@5.3.5",
+   "name": "captions-west/west/encoder.int8.onnx",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7a75b4e2a5857a6dcc0819503bbe3fad66943db4a3ccf21d3f27c633667d303f"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "captions/fa/decoder.int8.onnx@5.3.5",
+   "name": "captions/fa/decoder.int8.onnx",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b3f387465eb5ee9ba4439154e18b7e9b791c80a27f4045b9d2f2fffa7ebca8a4"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "captions/fa/encoder.int8.onnx@5.3.5",
+   "name": "captions/fa/encoder.int8.onnx",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "0d2e36475b49528b0e3244d0895e9db96bc7b6b7bb116beb828fb30a430d0b5c"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "captions/fa/joiner.int8.onnx@5.3.5",
+   "name": "captions/fa/joiner.int8.onnx",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b5d9666767861168751c69bce154f4f345f221bc8b34d80100ff0d10ade2ad8b"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "captions/fa/streaming/encoder.int8.onnx@5.3.5",
+   "name": "captions/fa/streaming/encoder.int8.onnx",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "dce59a623719814c0ff4caedff072e05fe1f74819ee0f54a1e70046d58c04e02"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "captions/vad.onnx@5.3.5",
+   "name": "captions/vad.onnx",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/cel.dev/cel-go@v0.32.0",
+   "name": "cel.dev/cel-go",
+   "version": "v0.32.0",
+   "purl": "pkg:golang/cel.dev/cel-go@v0.32.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/cel.dev/cel-go@v0.33.2",
+   "name": "cel.dev/cel-go",
+   "version": "v0.33.2",
+   "purl": "pkg:golang/cel.dev/cel-go@v0.33.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/cel.dev/expr@v0.25.2",
+   "name": "cel.dev/expr",
+   "version": "v0.25.2",
+   "purl": "pkg:golang/cel.dev/expr@v0.25.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/cel.dev/expr@v0.25.3",
+   "name": "cel.dev/expr",
+   "version": "v0.25.3",
+   "purl": "pkg:golang/cel.dev/expr@v0.25.3",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/cel.dev/expr@v0.26.0",
+   "name": "cel.dev/expr",
+   "version": "v0.26.0",
+   "purl": "pkg:golang/cel.dev/expr@v0.26.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/cloud.google.com/go/auth@v0.23.3",
+   "name": "cloud.google.com/go/auth",
+   "version": "v0.23.3",
+   "purl": "pkg:golang/cloud.google.com/go/auth@v0.23.3",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/cloud.google.com/go/auth/oauth2adapt@v0.2.8",
+   "name": "cloud.google.com/go/auth/oauth2adapt",
+   "version": "v0.2.8",
+   "purl": "pkg:golang/cloud.google.com/go/auth/oauth2adapt@v0.2.8",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/cloud.google.com/go/compute/metadata@v0.9.1",
+   "name": "cloud.google.com/go/compute/metadata",
+   "version": "v0.9.1",
+   "purl": "pkg:golang/cloud.google.com/go/compute/metadata@v0.9.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/coreutils@9.1-1?distro=debian-12",
+   "name": "coreutils",
+   "version": "9.1-1",
+   "purl": "pkg:deb/debian/coreutils@9.1-1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "coreutils"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "9.1-1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/dario.cat/mergo@v1.0.2",
+   "name": "dario.cat/mergo",
+   "version": "v1.0.2",
+   "purl": "pkg:golang/dario.cat/mergo@v1.0.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/dash@0.5.12-2?distro=debian-12",
+   "name": "dash",
+   "version": "0.5.12-2",
+   "purl": "pkg:deb/debian/dash@0.5.12-2?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "dash"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "0.5.12-2"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:generic/dav1d@1.0.0",
+   "name": "dav1d",
+   "version": "1.0.0",
+   "purl": "pkg:generic/dav1d@1.0.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-2-Clause"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:generic/dav1d@1.5.1?download_url=https%3A%2F%2Fcode.videolan.org%2Fvideolan%2Fdav1d%2F-%2Farchive%2F1.5.1%2Fdav1d-1.5.1.tar.gz",
+   "name": "dav1d",
+   "version": "1.5.1",
+   "purl": "pkg:generic/dav1d@1.5.1?download_url=https%3A%2F%2Fcode.videolan.org%2Fvideolan%2Fdav1d%2F-%2Farchive%2F1.5.1%2Fdav1d-1.5.1.tar.gz",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-2-Clause"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "fa635e2bdb25147b1384007c83e15de44c589582bb3b9a53fc1579cb9d74b695"
+    }
+   ],
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-film"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/debconf@1.5.82?distro=debian-12",
+   "name": "debconf",
+   "version": "1.5.82",
+   "purl": "pkg:deb/debian/debconf@1.5.82?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "debconf"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.5.82"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/debian-archive-keyring@2023.3%2Bdeb12u2?distro=debian-12",
+   "name": "debian-archive-keyring",
+   "version": "2023.3+deb12u2",
+   "purl": "pkg:deb/debian/debian-archive-keyring@2023.3%2Bdeb12u2?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "debian-archive-keyring"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "2023.3+deb12u2"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/debianutils@5.7-0.5~deb12u1?distro=debian-12",
+   "name": "debianutils",
+   "version": "5.7-0.5~deb12u1",
+   "purl": "pkg:deb/debian/debianutils@5.7-0.5~deb12u1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "debianutils"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "5.7-0.5~deb12u1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/diffutils@1%3A3.8-4?distro=debian-12",
+   "name": "diffutils",
+   "version": "1:3.8-4",
+   "purl": "pkg:deb/debian/diffutils@1%3A3.8-4?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "diffutils"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1:3.8-4"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/dpkg@1.21.23?distro=debian-12",
+   "name": "dpkg",
+   "version": "1.21.23",
+   "purl": "pkg:deb/debian/dpkg@1.21.23?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "dpkg"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.21.23"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/e2fsprogs@1.47.0-2%2Bb2?distro=debian-12",
+   "name": "e2fsprogs",
+   "version": "1.47.0-2+b2",
+   "purl": "pkg:deb/debian/e2fsprogs@1.47.0-2%2Bb2?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "e2fsprogs"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.47.0-2"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:generic/ffmpeg@8.0.1?download_url=https%3A%2F%2Fffmpeg.org%2Freleases%2Fffmpeg-8.0.1.tar.xz",
+   "name": "ffmpeg",
+   "version": "8.0.1",
+   "purl": "pkg:generic/ffmpeg@8.0.1?download_url=https%3A%2F%2Fffmpeg.org%2Freleases%2Fffmpeg-8.0.1.tar.xz",
+   "licenses": [
+    {
+     "license": {
+      "id": "LGPL-2.1-or-later"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "05ee0b03119b45c0bdb4df654b96802e909e0a752f72e4fe3794f487229e5a41"
+    }
+   ],
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-film"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/filippo.io/bigmod@v0.1.0",
+   "name": "filippo.io/bigmod",
+   "version": "v0.1.0",
+   "purl": "pkg:golang/filippo.io/bigmod@v0.1.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/filippo.io/edwards25519@v1.2.0",
+   "name": "filippo.io/edwards25519",
+   "version": "v1.2.0",
+   "purl": "pkg:golang/filippo.io/edwards25519@v1.2.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/findutils@4.9.0-4?distro=debian-12",
+   "name": "findutils",
+   "version": "4.9.0-4",
+   "purl": "pkg:deb/debian/findutils@4.9.0-4?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "findutils"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "4.9.0-4"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:generic/freetype@2.13.3?download_url=https%3A%2F%2Fdownload.savannah.gnu.org%2Freleases%2Ffreetype%2Ffreetype-2.13.3.tar.xz",
+   "name": "freetype",
+   "version": "2.13.3",
+   "purl": "pkg:generic/freetype@2.13.3?download_url=https%3A%2F%2Fdownload.savannah.gnu.org%2Freleases%2Ffreetype%2Ffreetype-2.13.3.tar.xz",
+   "licenses": [
+    {
+     "license": {
+      "id": "FTL"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "0550350666d427c74daeb85d5ac7bb353acba5f76956395995311a9c6f063289"
+    }
+   ],
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-film"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:generic/fribidi@1.0.16?download_url=https%3A%2F%2Fgithub.com%2Ffribidi%2Ffribidi%2Freleases%2Fdownload%2Fv1.0.16%2Ffribidi-1.0.16.tar.xz",
+   "name": "fribidi",
+   "version": "1.0.16",
+   "purl": "pkg:generic/fribidi@1.0.16?download_url=https%3A%2F%2Fgithub.com%2Ffribidi%2Ffribidi%2Freleases%2Fdownload%2Fv1.0.16%2Ffribidi-1.0.16.tar.xz",
+   "licenses": [
+    {
+     "license": {
+      "id": "LGPL-2.1-or-later"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "1b1cde5b235d40479e91be2f0e88a309e3214c8ab470ec8a2744d82a5a9ea05c"
+    }
+   ],
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-film"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/gcc-12-base@12.2.0-14%2Bdeb12u1?distro=debian-12",
+   "name": "gcc-12-base",
+   "version": "12.2.0-14+deb12u1",
+   "purl": "pkg:deb/debian/gcc-12-base@12.2.0-14%2Bdeb12u1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "gcc-12"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "12.2.0-14+deb12u1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/alecthomas/chroma/v2@v2.27.0",
+   "name": "github.com/alecthomas/chroma/v2",
+   "version": "v2.27.0",
+   "purl": "pkg:golang/github.com/alecthomas/chroma/v2@v2.27.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/AndreasBriese/bbloom@v0.0.0-20190825152654-46b345b51c96",
+   "name": "github.com/AndreasBriese/bbloom",
+   "version": "v0.0.0-20190825152654-46b345b51c96",
+   "purl": "pkg:golang/github.com/AndreasBriese/bbloom@v0.0.0-20190825152654-46b345b51c96",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/antlr4-go/antlr/v4@v4.13.1",
+   "name": "github.com/antlr4-go/antlr/v4",
+   "version": "v4.13.1",
+   "purl": "pkg:golang/github.com/antlr4-go/antlr/v4@v4.13.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/aryann/difflib@v0.0.0-20210328193216-ff5ff6dc229b",
+   "name": "github.com/aryann/difflib",
+   "version": "v0.0.0-20210328193216-ff5ff6dc229b",
+   "purl": "pkg:golang/github.com/aryann/difflib@v0.0.0-20210328193216-ff5ff6dc229b",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/benbjohnson/clock@v1.3.5",
+   "name": "github.com/benbjohnson/clock",
+   "version": "v1.3.5",
+   "purl": "pkg:golang/github.com/benbjohnson/clock@v1.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/beorn7/perks@v1.0.1",
+   "name": "github.com/beorn7/perks",
+   "version": "v1.0.1",
+   "purl": "pkg:golang/github.com/beorn7/perks@v1.0.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/bep/debounce@v1.2.1",
+   "name": "github.com/bep/debounce",
+   "version": "v1.2.1",
+   "purl": "pkg:golang/github.com/bep/debounce@v1.2.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/bits-and-blooms/bitset@v1.25.0",
+   "name": "github.com/bits-and-blooms/bitset",
+   "version": "v1.25.0",
+   "purl": "pkg:golang/github.com/bits-and-blooms/bitset@v1.25.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/BurntSushi/toml@v1.6.0",
+   "name": "github.com/BurntSushi/toml",
+   "version": "v1.6.0",
+   "purl": "pkg:golang/github.com/BurntSushi/toml@v1.6.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/caddyserver/caddy/v2@v2.11.9",
+   "name": "github.com/caddyserver/caddy/v2",
+   "version": "v2.11.9",
+   "purl": "pkg:golang/github.com/caddyserver/caddy/v2@v2.11.9",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/caddyserver/certmagic@v0.25.6",
+   "name": "github.com/caddyserver/certmagic",
+   "version": "v0.25.6",
+   "purl": "pkg:golang/github.com/caddyserver/certmagic@v0.25.6",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/caddyserver/zerossl@v0.1.6",
+   "name": "github.com/caddyserver/zerossl",
+   "version": "v0.1.6",
+   "purl": "pkg:golang/github.com/caddyserver/zerossl@v0.1.6",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/ccoveille/go-safecast/v2@v2.0.1",
+   "name": "github.com/ccoveille/go-safecast/v2",
+   "version": "v2.0.1",
+   "purl": "pkg:golang/github.com/ccoveille/go-safecast/v2@v2.0.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/cenkalti/backoff/v5@v5.0.3",
+   "name": "github.com/cenkalti/backoff/v5",
+   "version": "v5.0.3",
+   "purl": "pkg:golang/github.com/cenkalti/backoff/v5@v5.0.3",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/cespare/xxhash@v1.1.0",
+   "name": "github.com/cespare/xxhash",
+   "version": "v1.1.0",
+   "purl": "pkg:golang/github.com/cespare/xxhash@v1.1.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/cespare/xxhash/v2@v2.3.0",
+   "name": "github.com/cespare/xxhash/v2",
+   "version": "v2.3.0",
+   "purl": "pkg:golang/github.com/cespare/xxhash/v2@v2.3.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/chzyer/readline@v1.5.1",
+   "name": "github.com/chzyer/readline",
+   "version": "v1.5.1",
+   "purl": "pkg:golang/github.com/chzyer/readline@v1.5.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/clipperhouse/displaywidth@v0.11.0",
+   "name": "github.com/clipperhouse/displaywidth",
+   "version": "v0.11.0",
+   "purl": "pkg:golang/github.com/clipperhouse/displaywidth@v0.11.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0",
+   "name": "github.com/clipperhouse/uax29/v2",
+   "version": "v2.7.0",
+   "purl": "pkg:golang/github.com/clipperhouse/uax29/v2@v2.7.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/cloudflare/circl@v1.6.5",
+   "name": "github.com/cloudflare/circl",
+   "version": "v1.6.5",
+   "purl": "pkg:golang/github.com/cloudflare/circl@v1.6.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/coreos/go-oidc/v3@v3.21.0",
+   "name": "github.com/coreos/go-oidc/v3",
+   "version": "v3.21.0",
+   "purl": "pkg:golang/github.com/coreos/go-oidc/v3@v3.21.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/cpuguy83/go-md2man/v2@v2.0.7",
+   "name": "github.com/cpuguy83/go-md2man/v2",
+   "version": "v2.0.7",
+   "purl": "pkg:golang/github.com/cpuguy83/go-md2man/v2@v2.0.7",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/d5/tengo/v2@v2.17.0",
+   "name": "github.com/d5/tengo/v2",
+   "version": "v2.17.0",
+   "purl": "pkg:golang/github.com/d5/tengo/v2@v2.17.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/dennwc/iters@v1.2.2",
+   "name": "github.com/dennwc/iters",
+   "version": "v1.2.2",
+   "purl": "pkg:golang/github.com/dennwc/iters@v1.2.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/DeRuina/timberjack@v1.4.8",
+   "name": "github.com/DeRuina/timberjack",
+   "version": "v1.4.8",
+   "purl": "pkg:golang/github.com/DeRuina/timberjack@v1.4.8",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/dgraph-io/badger@v1.6.2",
+   "name": "github.com/dgraph-io/badger",
+   "version": "v1.6.2",
+   "purl": "pkg:golang/github.com/dgraph-io/badger@v1.6.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/dgraph-io/badger/v2@v2.2007.4",
+   "name": "github.com/dgraph-io/badger/v2",
+   "version": "v2.2007.4",
+   "purl": "pkg:golang/github.com/dgraph-io/badger/v2@v2.2007.4",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/dgraph-io/ristretto@v0.2.0",
+   "name": "github.com/dgraph-io/ristretto",
+   "version": "v0.2.0",
+   "purl": "pkg:golang/github.com/dgraph-io/ristretto@v0.2.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/dgryski/go-farm@v0.0.0-20240924180020-3414d57e47da",
+   "name": "github.com/dgryski/go-farm",
+   "version": "v0.0.0-20240924180020-3414d57e47da",
+   "purl": "pkg:golang/github.com/dgryski/go-farm@v0.0.0-20240924180020-3414d57e47da",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/dlclark/regexp2/v2@v2.8.0",
+   "name": "github.com/dlclark/regexp2/v2",
+   "version": "v2.8.0",
+   "purl": "pkg:golang/github.com/dlclark/regexp2/v2@v2.8.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/dunglas/go-urlpattern@v1.0.0",
+   "name": "github.com/dunglas/go-urlpattern",
+   "version": "v1.0.0",
+   "purl": "pkg:golang/github.com/dunglas/go-urlpattern@v1.0.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/dunglas/httpsfv@v1.1.1",
+   "name": "github.com/dunglas/httpsfv",
+   "version": "v1.1.1",
+   "purl": "pkg:golang/github.com/dunglas/httpsfv@v1.1.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/dustin/go-humanize@v1.1.0",
+   "name": "github.com/dustin/go-humanize",
+   "version": "v1.1.0",
+   "purl": "pkg:golang/github.com/dustin/go-humanize@v1.1.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/elliotchance/orderedmap/v3@v3.1.1",
+   "name": "github.com/elliotchance/orderedmap/v3",
+   "version": "v3.1.1",
+   "purl": "pkg:golang/github.com/elliotchance/orderedmap/v3@v3.1.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/fatih/color@v1.19.0",
+   "name": "github.com/fatih/color",
+   "version": "v1.19.0",
+   "purl": "pkg:golang/github.com/fatih/color@v1.19.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/felixge/httpsnoop@v1.1.0",
+   "name": "github.com/felixge/httpsnoop",
+   "version": "v1.1.0",
+   "purl": "pkg:golang/github.com/felixge/httpsnoop@v1.1.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/florianl/go-tc@v0.4.8",
+   "name": "github.com/florianl/go-tc",
+   "version": "v0.4.8",
+   "purl": "pkg:golang/github.com/florianl/go-tc@v0.4.8",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/frostbyte73/core@v0.1.1",
+   "name": "github.com/frostbyte73/core",
+   "version": "v0.1.1",
+   "purl": "pkg:golang/github.com/frostbyte73/core@v0.1.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/fsnotify/fsnotify@v1.10.1",
+   "name": "github.com/fsnotify/fsnotify",
+   "version": "v1.10.1",
+   "purl": "pkg:golang/github.com/fsnotify/fsnotify@v1.10.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/fxamacker/cbor/v2@v2.9.4",
+   "name": "github.com/fxamacker/cbor/v2",
+   "version": "v2.9.4",
+   "purl": "pkg:golang/github.com/fxamacker/cbor/v2@v2.9.4",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/gammazero/deque@v1.2.2",
+   "name": "github.com/gammazero/deque",
+   "version": "v1.2.2",
+   "purl": "pkg:golang/github.com/gammazero/deque@v1.2.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/gammazero/deque@v1.2.3",
+   "name": "github.com/gammazero/deque",
+   "version": "v1.2.3",
+   "purl": "pkg:golang/github.com/gammazero/deque@v1.2.3",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/gammazero/workerpool@v1.3.0",
+   "name": "github.com/gammazero/workerpool",
+   "version": "v1.3.0",
+   "purl": "pkg:golang/github.com/gammazero/workerpool@v1.3.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/go-chi/chi/v5@v5.5.0",
+   "name": "github.com/go-chi/chi/v5",
+   "version": "v5.5.0",
+   "purl": "pkg:golang/github.com/go-chi/chi/v5@v5.5.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/go-jose/go-jose/v3@v3.0.5",
+   "name": "github.com/go-jose/go-jose/v3",
+   "version": "v3.0.5",
+   "purl": "pkg:golang/github.com/go-jose/go-jose/v3@v3.0.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/go-jose/go-jose/v4@v4.1.6",
+   "name": "github.com/go-jose/go-jose/v4",
+   "version": "v4.1.6",
+   "purl": "pkg:golang/github.com/go-jose/go-jose/v4@v4.1.6",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/go-logr/logr@v1.4.4",
+   "name": "github.com/go-logr/logr",
+   "version": "v1.4.4",
+   "purl": "pkg:golang/github.com/go-logr/logr@v1.4.4",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/go-logr/stdr@v1.2.2",
+   "name": "github.com/go-logr/stdr",
+   "version": "v1.2.2",
+   "purl": "pkg:golang/github.com/go-logr/stdr@v1.2.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/go-sql-driver/mysql@v1.10.1",
+   "name": "github.com/go-sql-driver/mysql",
+   "version": "v1.10.1",
+   "purl": "pkg:golang/github.com/go-sql-driver/mysql@v1.10.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/goccy/go-json@v0.10.6",
+   "name": "github.com/goccy/go-json",
+   "version": "v0.10.6",
+   "purl": "pkg:golang/github.com/goccy/go-json@v0.10.6",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/golang-jwt/jwt/v5@v5.3.1",
+   "name": "github.com/golang-jwt/jwt/v5",
+   "version": "v5.3.1",
+   "purl": "pkg:golang/github.com/golang-jwt/jwt/v5@v5.3.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/golang/protobuf@v1.5.4",
+   "name": "github.com/golang/protobuf",
+   "version": "v1.5.4",
+   "purl": "pkg:golang/github.com/golang/protobuf@v1.5.4",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/golang/snappy@v1.0.0",
+   "name": "github.com/golang/snappy",
+   "version": "v1.0.0",
+   "purl": "pkg:golang/github.com/golang/snappy@v1.0.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/google/cel-go@v0.29.0",
+   "name": "github.com/google/cel-go",
+   "version": "v0.29.0",
+   "purl": "pkg:golang/github.com/google/cel-go@v0.29.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/google/certificate-transparency-go@v1.3.3",
+   "name": "github.com/google/certificate-transparency-go",
+   "version": "v1.3.3",
+   "purl": "pkg:golang/github.com/google/certificate-transparency-go@v1.3.3",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/google/go-tpm@v0.9.8",
+   "name": "github.com/google/go-tpm",
+   "version": "v0.9.8",
+   "purl": "pkg:golang/github.com/google/go-tpm@v0.9.8",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/google/go-tspi@v0.3.0",
+   "name": "github.com/google/go-tspi",
+   "version": "v0.3.0",
+   "purl": "pkg:golang/github.com/google/go-tspi@v0.3.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/google/s2a-go@v0.1.10",
+   "name": "github.com/google/s2a-go",
+   "version": "v0.1.10",
+   "purl": "pkg:golang/github.com/google/s2a-go@v0.1.10",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/google/uuid@v1.6.0",
+   "name": "github.com/google/uuid",
+   "version": "v1.6.0",
+   "purl": "pkg:golang/github.com/google/uuid@v1.6.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/googleapis/enterprise-certificate-proxy@v0.3.22",
+   "name": "github.com/googleapis/enterprise-certificate-proxy",
+   "version": "v0.3.22",
+   "purl": "pkg:golang/github.com/googleapis/enterprise-certificate-proxy@v0.3.22",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/googleapis/gax-go/v2@v2.25.0",
+   "name": "github.com/googleapis/gax-go/v2",
+   "version": "v2.25.0",
+   "purl": "pkg:golang/github.com/googleapis/gax-go/v2@v2.25.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/gorilla/websocket@v1.5.3",
+   "name": "github.com/gorilla/websocket",
+   "version": "v1.5.3",
+   "purl": "pkg:golang/github.com/gorilla/websocket@v1.5.3",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/gorilla/websocket@v1.5.4-0.20250319132907-e064f32e3674",
+   "name": "github.com/gorilla/websocket",
+   "version": "v1.5.4-0.20250319132907-e064f32e3674",
+   "purl": "pkg:golang/github.com/gorilla/websocket@v1.5.4-0.20250319132907-e064f32e3674",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@v2.30.0",
+   "name": "github.com/grpc-ecosystem/grpc-gateway/v2",
+   "version": "v2.30.0",
+   "purl": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@v2.30.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@v2.31.0",
+   "name": "github.com/grpc-ecosystem/grpc-gateway/v2",
+   "version": "v2.31.0",
+   "purl": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@v2.31.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/hashicorp/go-cleanhttp@v0.5.2",
+   "name": "github.com/hashicorp/go-cleanhttp",
+   "version": "v0.5.2",
+   "purl": "pkg:golang/github.com/hashicorp/go-cleanhttp@v0.5.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/hashicorp/go-retryablehttp@v0.7.8",
+   "name": "github.com/hashicorp/go-retryablehttp",
+   "version": "v0.7.8",
+   "purl": "pkg:golang/github.com/hashicorp/go-retryablehttp@v0.7.8",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/hashicorp/go-version@v1.9.0",
+   "name": "github.com/hashicorp/go-version",
+   "version": "v1.9.0",
+   "purl": "pkg:golang/github.com/hashicorp/go-version@v1.9.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/hashicorp/golang-lru@v1.0.2",
+   "name": "github.com/hashicorp/golang-lru",
+   "version": "v1.0.2",
+   "purl": "pkg:golang/github.com/hashicorp/golang-lru@v1.0.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/hashicorp/golang-lru/v2@v2.0.7",
+   "name": "github.com/hashicorp/golang-lru/v2",
+   "version": "v2.0.7",
+   "purl": "pkg:golang/github.com/hashicorp/golang-lru/v2@v2.0.7",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/huandu/xstrings@v1.6.1",
+   "name": "github.com/huandu/xstrings",
+   "version": "v1.6.1",
+   "purl": "pkg:golang/github.com/huandu/xstrings@v1.6.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/jackc/pgpassfile@v1.0.0",
+   "name": "github.com/jackc/pgpassfile",
+   "version": "v1.0.0",
+   "purl": "pkg:golang/github.com/jackc/pgpassfile@v1.0.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761",
+   "name": "github.com/jackc/pgservicefile",
+   "version": "v0.0.0-20240606120523-5a60cdf6a761",
+   "purl": "pkg:golang/github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/jackc/pgx/v5@v5.11.0",
+   "name": "github.com/jackc/pgx/v5",
+   "version": "v5.11.0",
+   "purl": "pkg:golang/github.com/jackc/pgx/v5@v5.11.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/jackc/puddle/v2@v2.2.2",
+   "name": "github.com/jackc/puddle/v2",
+   "version": "v2.2.2",
+   "purl": "pkg:golang/github.com/jackc/puddle/v2@v2.2.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/jellydator/ttlcache/v3@v3.4.1",
+   "name": "github.com/jellydator/ttlcache/v3",
+   "version": "v3.4.1",
+   "purl": "pkg:golang/github.com/jellydator/ttlcache/v3@v3.4.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/josharian/native@v1.1.0",
+   "name": "github.com/josharian/native",
+   "version": "v1.1.0",
+   "purl": "pkg:golang/github.com/josharian/native@v1.1.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/jxskiss/base62@v1.1.0",
+   "name": "github.com/jxskiss/base62",
+   "version": "v1.1.0",
+   "purl": "pkg:golang/github.com/jxskiss/base62@v1.1.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/KimMachineGun/automemlimit@v1.0.0",
+   "name": "github.com/KimMachineGun/automemlimit",
+   "version": "v1.0.0",
+   "purl": "pkg:golang/github.com/KimMachineGun/automemlimit@v1.0.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/klauspost/compress@v1.20.4",
+   "name": "github.com/klauspost/compress",
+   "version": "v1.20.4",
+   "purl": "pkg:golang/github.com/klauspost/compress@v1.20.4",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/klauspost/compress@v1.21.0",
+   "name": "github.com/klauspost/compress",
+   "version": "v1.21.0",
+   "purl": "pkg:golang/github.com/klauspost/compress@v1.21.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/klauspost/cpuid/v2@v2.3.0",
+   "name": "github.com/klauspost/cpuid/v2",
+   "version": "v2.3.0",
+   "purl": "pkg:golang/github.com/klauspost/cpuid/v2@v2.3.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/klauspost/cpuid/v2@v2.4.0",
+   "name": "github.com/klauspost/cpuid/v2",
+   "version": "v2.4.0",
+   "purl": "pkg:golang/github.com/klauspost/cpuid/v2@v2.4.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/klauspost/cpuid/v2@v2.4.2",
+   "name": "github.com/klauspost/cpuid/v2",
+   "version": "v2.4.2",
+   "purl": "pkg:golang/github.com/klauspost/cpuid/v2@v2.4.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/libdns/libdns@v1.1.1",
+   "name": "github.com/libdns/libdns",
+   "version": "v1.1.1",
+   "purl": "pkg:golang/github.com/libdns/libdns@v1.1.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/lithammer/shortuuid/v4@v4.3.0",
+   "name": "github.com/lithammer/shortuuid/v4",
+   "version": "v4.3.0",
+   "purl": "pkg:golang/github.com/lithammer/shortuuid/v4@v4.3.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/livekit/ice/v4@v4.4.8-warp.4",
+   "name": "github.com/livekit/ice/v4",
+   "version": "v4.4.8-warp.4",
+   "purl": "pkg:golang/github.com/livekit/ice/v4@v4.4.8-warp.4",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/livekit/ice/v4@v4.4.8-warp.5",
+   "name": "github.com/livekit/ice/v4",
+   "version": "v4.4.8-warp.5",
+   "purl": "pkg:golang/github.com/livekit/ice/v4@v4.4.8-warp.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/livekit/livekit-server@v1.14.1+dirty",
+   "name": "github.com/livekit/livekit-server",
+   "version": "v1.14.1+dirty",
+   "purl": "pkg:golang/github.com/livekit/livekit-server@v1.14.1+dirty",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/livekit/mediatransportutil@v0.0.0-20261014192331-dd8e31a0adc0",
+   "name": "github.com/livekit/mediatransportutil",
+   "version": "v0.0.0-20261014192331-dd8e31a0adc0",
+   "purl": "pkg:golang/github.com/livekit/mediatransportutil@v0.0.0-20261014192331-dd8e31a0adc0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/livekit/mediatransportutil@v0.0.0-20261116220501-6af81419a977",
+   "name": "github.com/livekit/mediatransportutil",
+   "version": "v0.0.0-20261116220501-6af81419a977",
+   "purl": "pkg:golang/github.com/livekit/mediatransportutil@v0.0.0-20261116220501-6af81419a977",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/livekit/protocol@v1.54.1",
+   "name": "github.com/livekit/protocol",
+   "version": "v1.54.1",
+   "purl": "pkg:golang/github.com/livekit/protocol@v1.54.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/livekit/protocol@v1.56.1-0.20261215180639-74479d5d92ba",
+   "name": "github.com/livekit/protocol",
+   "version": "v1.56.1-0.20261215180639-74479d5d92ba",
+   "purl": "pkg:golang/github.com/livekit/protocol@v1.56.1-0.20261215180639-74479d5d92ba",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/livekit/psrpc@v0.8.2",
+   "name": "github.com/livekit/psrpc",
+   "version": "v0.8.2",
+   "purl": "pkg:golang/github.com/livekit/psrpc@v0.8.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/livekit/psrpc@v0.8.3-0.20261130174834-3a5e18b97e27",
+   "name": "github.com/livekit/psrpc",
+   "version": "v0.8.3-0.20261130174834-3a5e18b97e27",
+   "purl": "pkg:golang/github.com/livekit/psrpc@v0.8.3-0.20261130174834-3a5e18b97e27",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/livekit/server-sdk-go/v2@v2.20.0",
+   "name": "github.com/livekit/server-sdk-go/v2",
+   "version": "v2.20.0",
+   "purl": "pkg:golang/github.com/livekit/server-sdk-go/v2@v2.20.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/livekit/webrtc-pion/v4@v4.2.25-warp.3",
+   "name": "github.com/livekit/webrtc-pion/v4",
+   "version": "v4.2.25-warp.3",
+   "purl": "pkg:golang/github.com/livekit/webrtc-pion/v4@v4.2.25-warp.3",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/livekit/webrtc-pion/v4@v4.2.25-warp.5",
+   "name": "github.com/livekit/webrtc-pion/v4",
+   "version": "v4.2.25-warp.5",
+   "purl": "pkg:golang/github.com/livekit/webrtc-pion/v4@v4.2.25-warp.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/mackerelio/go-osstat@v0.2.8",
+   "name": "github.com/mackerelio/go-osstat",
+   "version": "v0.2.8",
+   "purl": "pkg:golang/github.com/mackerelio/go-osstat@v0.2.8",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/manifoldco/promptui@v0.9.0",
+   "name": "github.com/manifoldco/promptui",
+   "version": "v0.9.0",
+   "purl": "pkg:golang/github.com/manifoldco/promptui@v0.9.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/Masterminds/goutils@v1.1.1",
+   "name": "github.com/Masterminds/goutils",
+   "version": "v1.1.1",
+   "purl": "pkg:golang/github.com/Masterminds/goutils@v1.1.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/Masterminds/semver/v3@v3.5.0",
+   "name": "github.com/Masterminds/semver/v3",
+   "version": "v3.5.0",
+   "purl": "pkg:golang/github.com/Masterminds/semver/v3@v3.5.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/Masterminds/sprig/v3@v3.3.0",
+   "name": "github.com/Masterminds/sprig/v3",
+   "version": "v3.3.0",
+   "purl": "pkg:golang/github.com/Masterminds/sprig/v3@v3.3.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/mattn/go-colorable@v0.1.15",
+   "name": "github.com/mattn/go-colorable",
+   "version": "v0.1.15",
+   "purl": "pkg:golang/github.com/mattn/go-colorable@v0.1.15",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/mattn/go-isatty@v0.0.22",
+   "name": "github.com/mattn/go-isatty",
+   "version": "v0.0.22",
+   "purl": "pkg:golang/github.com/mattn/go-isatty@v0.0.22",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/mattn/go-isatty@v0.0.24",
+   "name": "github.com/mattn/go-isatty",
+   "version": "v0.0.24",
+   "purl": "pkg:golang/github.com/mattn/go-isatty@v0.0.24",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/mattn/go-runewidth@v0.0.31",
+   "name": "github.com/mattn/go-runewidth",
+   "version": "v0.0.31",
+   "purl": "pkg:golang/github.com/mattn/go-runewidth@v0.0.31",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/mdlayher/netlink@v1.11.2",
+   "name": "github.com/mdlayher/netlink",
+   "version": "v1.11.2",
+   "purl": "pkg:golang/github.com/mdlayher/netlink@v1.11.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/mdlayher/socket@v0.6.1",
+   "name": "github.com/mdlayher/socket",
+   "version": "v0.6.1",
+   "purl": "pkg:golang/github.com/mdlayher/socket@v0.6.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/mgutz/ansi@v0.0.0-20200706080929-d51e80ef957d",
+   "name": "github.com/mgutz/ansi",
+   "version": "v0.0.0-20200706080929-d51e80ef957d",
+   "purl": "pkg:golang/github.com/mgutz/ansi@v0.0.0-20200706080929-d51e80ef957d",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/mholt/acmez/v3@v3.1.7",
+   "name": "github.com/mholt/acmez/v3",
+   "version": "v3.1.7",
+   "purl": "pkg:golang/github.com/mholt/acmez/v3@v3.1.7",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/miekg/dns@v1.1.73",
+   "name": "github.com/miekg/dns",
+   "version": "v1.1.73",
+   "purl": "pkg:golang/github.com/miekg/dns@v1.1.73",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/mitchellh/copystructure@v1.2.0",
+   "name": "github.com/mitchellh/copystructure",
+   "version": "v1.2.0",
+   "purl": "pkg:golang/github.com/mitchellh/copystructure@v1.2.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/mitchellh/go-homedir@v1.1.0",
+   "name": "github.com/mitchellh/go-homedir",
+   "version": "v1.1.0",
+   "purl": "pkg:golang/github.com/mitchellh/go-homedir@v1.1.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/mitchellh/go-ps@v1.0.0",
+   "name": "github.com/mitchellh/go-ps",
+   "version": "v1.0.0",
+   "purl": "pkg:golang/github.com/mitchellh/go-ps@v1.0.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/mitchellh/reflectwalk@v1.0.2",
+   "name": "github.com/mitchellh/reflectwalk",
+   "version": "v1.0.2",
+   "purl": "pkg:golang/github.com/mitchellh/reflectwalk@v1.0.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/munnerz/goautoneg@v0.0.0-20191010083416-a7dc8b61c822",
+   "name": "github.com/munnerz/goautoneg",
+   "version": "v0.0.0-20191010083416-a7dc8b61c822",
+   "purl": "pkg:golang/github.com/munnerz/goautoneg@v0.0.0-20191010083416-a7dc8b61c822",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/nlnwa/whatwg-url@v0.6.2",
+   "name": "github.com/nlnwa/whatwg-url",
+   "version": "v0.6.2",
+   "purl": "pkg:golang/github.com/nlnwa/whatwg-url@v0.6.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/nyaruka/phonenumbers@v1.8.1",
+   "name": "github.com/nyaruka/phonenumbers",
+   "version": "v1.8.1",
+   "purl": "pkg:golang/github.com/nyaruka/phonenumbers@v1.8.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/olekukonko/cat@v0.0.0-20250911104152-50322a0618f6",
+   "name": "github.com/olekukonko/cat",
+   "version": "v0.0.0-20250911104152-50322a0618f6",
+   "purl": "pkg:golang/github.com/olekukonko/cat@v0.0.0-20250911104152-50322a0618f6",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/olekukonko/errors@v1.3.0",
+   "name": "github.com/olekukonko/errors",
+   "version": "v1.3.0",
+   "purl": "pkg:golang/github.com/olekukonko/errors@v1.3.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/olekukonko/ll@v0.1.8",
+   "name": "github.com/olekukonko/ll",
+   "version": "v0.1.8",
+   "purl": "pkg:golang/github.com/olekukonko/ll@v0.1.8",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/olekukonko/tablewriter@v1.1.5",
+   "name": "github.com/olekukonko/tablewriter",
+   "version": "v1.1.5",
+   "purl": "pkg:golang/github.com/olekukonko/tablewriter@v1.1.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pandatix/go-abnf@v0.5.5",
+   "name": "github.com/pandatix/go-abnf",
+   "version": "v0.5.5",
+   "purl": "pkg:golang/github.com/pandatix/go-abnf@v0.5.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pbnjay/memory@v0.0.0-20210728143218-7b4eea64cf58",
+   "name": "github.com/pbnjay/memory",
+   "version": "v0.0.0-20210728143218-7b4eea64cf58",
+   "purl": "pkg:golang/github.com/pbnjay/memory@v0.0.0-20210728143218-7b4eea64cf58",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/petermattis/goid@v0.0.0-20260918085751-abfca077860b",
+   "name": "github.com/petermattis/goid",
+   "version": "v0.0.0-20260918085751-abfca077860b",
+   "purl": "pkg:golang/github.com/petermattis/goid@v0.0.0-20260918085751-abfca077860b",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/petermattis/goid@v0.0.0-20261109124353-7cfa343ad0ab",
+   "name": "github.com/petermattis/goid",
+   "version": "v0.0.0-20261109124353-7cfa343ad0ab",
+   "purl": "pkg:golang/github.com/petermattis/goid@v0.0.0-20261109124353-7cfa343ad0ab",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/datachannel@v1.6.3",
+   "name": "github.com/pion/datachannel",
+   "version": "v1.6.3",
+   "purl": "pkg:golang/github.com/pion/datachannel@v1.6.3",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/datachannel@v1.6.4",
+   "name": "github.com/pion/datachannel",
+   "version": "v1.6.4",
+   "purl": "pkg:golang/github.com/pion/datachannel@v1.6.4",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/dtls/v3@v3.1.15",
+   "name": "github.com/pion/dtls/v3",
+   "version": "v3.1.15",
+   "purl": "pkg:golang/github.com/pion/dtls/v3@v3.1.15",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/dtls/v4@v4.0.0-rc.8",
+   "name": "github.com/pion/dtls/v4",
+   "version": "v4.0.0-rc.8",
+   "purl": "pkg:golang/github.com/pion/dtls/v4@v4.0.0-rc.8",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/dtls/v4@v4.0.2",
+   "name": "github.com/pion/dtls/v4",
+   "version": "v4.0.2",
+   "purl": "pkg:golang/github.com/pion/dtls/v4@v4.0.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/ice/v4@v4.4.8",
+   "name": "github.com/pion/ice/v4",
+   "version": "v4.4.8",
+   "purl": "pkg:golang/github.com/pion/ice/v4@v4.4.8",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/interceptor@v0.1.49",
+   "name": "github.com/pion/interceptor",
+   "version": "v0.1.49",
+   "purl": "pkg:golang/github.com/pion/interceptor@v0.1.49",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/interceptor@v0.1.51",
+   "name": "github.com/pion/interceptor",
+   "version": "v0.1.51",
+   "purl": "pkg:golang/github.com/pion/interceptor@v0.1.51",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/logging@v0.2.4",
+   "name": "github.com/pion/logging",
+   "version": "v0.2.4",
+   "purl": "pkg:golang/github.com/pion/logging@v0.2.4",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/mdns/v2@v2.2.2",
+   "name": "github.com/pion/mdns/v2",
+   "version": "v2.2.2",
+   "purl": "pkg:golang/github.com/pion/mdns/v2@v2.2.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/randutil@v0.1.0",
+   "name": "github.com/pion/randutil",
+   "version": "v0.1.0",
+   "purl": "pkg:golang/github.com/pion/randutil@v0.1.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/rtcp@v1.2.20",
+   "name": "github.com/pion/rtcp",
+   "version": "v1.2.20",
+   "purl": "pkg:golang/github.com/pion/rtcp@v1.2.20",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/rtp@v1.10.6",
+   "name": "github.com/pion/rtp",
+   "version": "v1.10.6",
+   "purl": "pkg:golang/github.com/pion/rtp@v1.10.6",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/sctp@v1.12.0",
+   "name": "github.com/pion/sctp",
+   "version": "v1.12.0",
+   "purl": "pkg:golang/github.com/pion/sctp@v1.12.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/sctp@v1.12.1",
+   "name": "github.com/pion/sctp",
+   "version": "v1.12.1",
+   "purl": "pkg:golang/github.com/pion/sctp@v1.12.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/sdp/v3@v3.0.20",
+   "name": "github.com/pion/sdp/v3",
+   "version": "v3.0.20",
+   "purl": "pkg:golang/github.com/pion/sdp/v3@v3.0.20",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/srtp/v3@v3.1.3",
+   "name": "github.com/pion/srtp/v3",
+   "version": "v3.1.3",
+   "purl": "pkg:golang/github.com/pion/srtp/v3@v3.1.3",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/stun/v3@v3.1.7",
+   "name": "github.com/pion/stun/v3",
+   "version": "v3.1.7",
+   "purl": "pkg:golang/github.com/pion/stun/v3@v3.1.7",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/stun/v4@v4.0.1",
+   "name": "github.com/pion/stun/v4",
+   "version": "v4.0.1",
+   "purl": "pkg:golang/github.com/pion/stun/v4@v4.0.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/transport/v4@v4.1.3",
+   "name": "github.com/pion/transport/v4",
+   "version": "v4.1.3",
+   "purl": "pkg:golang/github.com/pion/transport/v4@v4.1.3",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/transport/v5@v5.1.4",
+   "name": "github.com/pion/transport/v5",
+   "version": "v5.1.4",
+   "purl": "pkg:golang/github.com/pion/transport/v5@v5.1.4",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/transport/v5@v5.1.5",
+   "name": "github.com/pion/transport/v5",
+   "version": "v5.1.5",
+   "purl": "pkg:golang/github.com/pion/transport/v5@v5.1.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/turn/v5@v5.1.2",
+   "name": "github.com/pion/turn/v5",
+   "version": "v5.1.2",
+   "purl": "pkg:golang/github.com/pion/turn/v5@v5.1.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/turn/v5@v5.1.3",
+   "name": "github.com/pion/turn/v5",
+   "version": "v5.1.3",
+   "purl": "pkg:golang/github.com/pion/turn/v5@v5.1.3",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/webrtc/v4@v4.2.24",
+   "name": "github.com/pion/webrtc/v4",
+   "version": "v4.2.24",
+   "purl": "pkg:golang/github.com/pion/webrtc/v4@v4.2.24",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pion/webrtc/v4@v4.2.26",
+   "name": "github.com/pion/webrtc/v4",
+   "version": "v4.2.26",
+   "purl": "pkg:golang/github.com/pion/webrtc/v4@v4.2.26",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pires/go-proxyproto@v0.15.0",
+   "name": "github.com/pires/go-proxyproto",
+   "version": "v0.15.0",
+   "purl": "pkg:golang/github.com/pires/go-proxyproto@v0.15.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pires/go-proxyproto@v0.16.0",
+   "name": "github.com/pires/go-proxyproto",
+   "version": "v0.16.0",
+   "purl": "pkg:golang/github.com/pires/go-proxyproto@v0.16.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/pkg/errors@v0.9.1",
+   "name": "github.com/pkg/errors",
+   "version": "v0.9.1",
+   "purl": "pkg:golang/github.com/pkg/errors@v0.9.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/prometheus/client_golang@v1.24.1",
+   "name": "github.com/prometheus/client_golang",
+   "version": "v1.24.1",
+   "purl": "pkg:golang/github.com/prometheus/client_golang@v1.24.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/prometheus/client_golang@v1.25.0",
+   "name": "github.com/prometheus/client_golang",
+   "version": "v1.25.0",
+   "purl": "pkg:golang/github.com/prometheus/client_golang@v1.25.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/prometheus/client_model@v0.6.3",
+   "name": "github.com/prometheus/client_model",
+   "version": "v0.6.3",
+   "purl": "pkg:golang/github.com/prometheus/client_model@v0.6.3",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/prometheus/common@v0.71.0",
+   "name": "github.com/prometheus/common",
+   "version": "v0.71.0",
+   "purl": "pkg:golang/github.com/prometheus/common@v0.71.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/prometheus/common@v0.72.0",
+   "name": "github.com/prometheus/common",
+   "version": "v0.72.0",
+   "purl": "pkg:golang/github.com/prometheus/common@v0.72.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/prometheus/common@v0.73.1",
+   "name": "github.com/prometheus/common",
+   "version": "v0.73.1",
+   "purl": "pkg:golang/github.com/prometheus/common@v0.73.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/prometheus/otlptranslator@v1.0.0",
+   "name": "github.com/prometheus/otlptranslator",
+   "version": "v1.0.0",
+   "purl": "pkg:golang/github.com/prometheus/otlptranslator@v1.0.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/prometheus/procfs@v0.22.0",
+   "name": "github.com/prometheus/procfs",
+   "version": "v0.22.0",
+   "purl": "pkg:golang/github.com/prometheus/procfs@v0.22.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/prometheus/procfs@v0.23.0",
+   "name": "github.com/prometheus/procfs",
+   "version": "v0.23.0",
+   "purl": "pkg:golang/github.com/prometheus/procfs@v0.23.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/puzpuzpuz/xsync/v4@v4.5.0",
+   "name": "github.com/puzpuzpuz/xsync/v4",
+   "version": "v4.5.0",
+   "purl": "pkg:golang/github.com/puzpuzpuz/xsync/v4@v4.5.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/quic-go/qpack@v0.6.0",
+   "name": "github.com/quic-go/qpack",
+   "version": "v0.6.0",
+   "purl": "pkg:golang/github.com/quic-go/qpack@v0.6.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/quic-go/quic-go@v0.63.0",
+   "name": "github.com/quic-go/quic-go",
+   "version": "v0.63.0",
+   "purl": "pkg:golang/github.com/quic-go/quic-go@v0.63.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/quic-go/quic-go@v0.64.1",
+   "name": "github.com/quic-go/quic-go",
+   "version": "v0.64.1",
+   "purl": "pkg:golang/github.com/quic-go/quic-go@v0.64.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/quic-go/webtransport-go@v0.13.0",
+   "name": "github.com/quic-go/webtransport-go",
+   "version": "v0.13.0",
+   "purl": "pkg:golang/github.com/quic-go/webtransport-go@v0.13.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/redis/go-redis/v9@v9.23.0",
+   "name": "github.com/redis/go-redis/v9",
+   "version": "v9.23.0",
+   "purl": "pkg:golang/github.com/redis/go-redis/v9@v9.23.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/rs/cors@v1.11.1",
+   "name": "github.com/rs/cors",
+   "version": "v1.11.1",
+   "purl": "pkg:golang/github.com/rs/cors@v1.11.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/rs/xid@v1.6.0",
+   "name": "github.com/rs/xid",
+   "version": "v1.6.0",
+   "purl": "pkg:golang/github.com/rs/xid@v1.6.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/russross/blackfriday/v2@v2.1.0",
+   "name": "github.com/russross/blackfriday/v2",
+   "version": "v2.1.0",
+   "purl": "pkg:golang/github.com/russross/blackfriday/v2@v2.1.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/shopspring/decimal@v1.4.0",
+   "name": "github.com/shopspring/decimal",
+   "version": "v1.4.0",
+   "purl": "pkg:golang/github.com/shopspring/decimal@v1.4.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/shurcooL/sanitized_anchor_name@v1.0.0",
+   "name": "github.com/shurcooL/sanitized_anchor_name",
+   "version": "v1.0.0",
+   "purl": "pkg:golang/github.com/shurcooL/sanitized_anchor_name@v1.0.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/sirupsen/logrus@v1.10.2",
+   "name": "github.com/sirupsen/logrus",
+   "version": "v1.10.2",
+   "purl": "pkg:golang/github.com/sirupsen/logrus@v1.10.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/slackhq/nebula@v1.11.2",
+   "name": "github.com/slackhq/nebula",
+   "version": "v1.11.2",
+   "purl": "pkg:golang/github.com/slackhq/nebula@v1.11.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/smallstep/certificates@v0.30.2",
+   "name": "github.com/smallstep/certificates",
+   "version": "v0.30.2",
+   "purl": "pkg:golang/github.com/smallstep/certificates@v0.30.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/smallstep/cli-utils@v0.12.2",
+   "name": "github.com/smallstep/cli-utils",
+   "version": "v0.12.2",
+   "purl": "pkg:golang/github.com/smallstep/cli-utils@v0.12.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/smallstep/go-attestation@v0.4.4-0.20260814222900-a849f4e2cd68",
+   "name": "github.com/smallstep/go-attestation",
+   "version": "v0.4.4-0.20260814222900-a849f4e2cd68",
+   "purl": "pkg:golang/github.com/smallstep/go-attestation@v0.4.4-0.20260814222900-a849f4e2cd68",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/smallstep/linkedca@v0.26.0",
+   "name": "github.com/smallstep/linkedca",
+   "version": "v0.26.0",
+   "purl": "pkg:golang/github.com/smallstep/linkedca@v0.26.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/smallstep/nosql@v0.8.0",
+   "name": "github.com/smallstep/nosql",
+   "version": "v0.8.0",
+   "purl": "pkg:golang/github.com/smallstep/nosql@v0.8.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/smallstep/pkcs7@v0.2.3",
+   "name": "github.com/smallstep/pkcs7",
+   "version": "v0.2.3",
+   "purl": "pkg:golang/github.com/smallstep/pkcs7@v0.2.3",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/smallstep/scep@v0.0.0-20260331191114-261f960a40d1",
+   "name": "github.com/smallstep/scep",
+   "version": "v0.0.0-20260331191114-261f960a40d1",
+   "purl": "pkg:golang/github.com/smallstep/scep@v0.0.0-20260331191114-261f960a40d1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/smallstep/truststore@v0.13.0",
+   "name": "github.com/smallstep/truststore",
+   "version": "v0.13.0",
+   "purl": "pkg:golang/github.com/smallstep/truststore@v0.13.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/spf13/cast@v1.10.0",
+   "name": "github.com/spf13/cast",
+   "version": "v1.10.0",
+   "purl": "pkg:golang/github.com/spf13/cast@v1.10.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/spf13/cobra@v1.10.2",
+   "name": "github.com/spf13/cobra",
+   "version": "v1.10.2",
+   "purl": "pkg:golang/github.com/spf13/cobra@v1.10.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/spf13/pflag@v1.0.10",
+   "name": "github.com/spf13/pflag",
+   "version": "v1.0.10",
+   "purl": "pkg:golang/github.com/spf13/pflag@v1.0.10",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/tailscale/tscert@v0.0.0-20251216020129-aea342f6d747",
+   "name": "github.com/tailscale/tscert",
+   "version": "v0.0.0-20251216020129-aea342f6d747",
+   "purl": "pkg:golang/github.com/tailscale/tscert@v0.0.0-20251216020129-aea342f6d747",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/tetratelabs/wazero@v1.12.0",
+   "name": "github.com/tetratelabs/wazero",
+   "version": "v1.12.0",
+   "purl": "pkg:golang/github.com/tetratelabs/wazero@v1.12.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/thoas/go-funk@v0.9.3",
+   "name": "github.com/thoas/go-funk",
+   "version": "v0.9.3",
+   "purl": "pkg:golang/github.com/thoas/go-funk@v0.9.3",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/tomnomnom/linkheader@v0.0.0-20250811210735-e5fe3b51442e",
+   "name": "github.com/tomnomnom/linkheader",
+   "version": "v0.0.0-20250811210735-e5fe3b51442e",
+   "purl": "pkg:golang/github.com/tomnomnom/linkheader@v0.0.0-20250811210735-e5fe3b51442e",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/twitchtv/twirp@v8.1.3+incompatible",
+   "name": "github.com/twitchtv/twirp",
+   "version": "v8.1.3+incompatible",
+   "purl": "pkg:golang/github.com/twitchtv/twirp@v8.1.3+incompatible",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/ua-parser/uap-go@v0.0.0-20261028195011-4cb30e998c4c",
+   "name": "github.com/ua-parser/uap-go",
+   "version": "v0.0.0-20261028195011-4cb30e998c4c",
+   "purl": "pkg:golang/github.com/ua-parser/uap-go@v0.0.0-20261028195011-4cb30e998c4c",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/urfave/cli@v1.22.17",
+   "name": "github.com/urfave/cli",
+   "version": "v1.22.17",
+   "purl": "pkg:golang/github.com/urfave/cli@v1.22.17",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/urfave/cli/v3@v3.14.0",
+   "name": "github.com/urfave/cli/v3",
+   "version": "v3.14.0",
+   "purl": "pkg:golang/github.com/urfave/cli/v3@v3.14.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/urfave/negroni/v3@v3.1.2",
+   "name": "github.com/urfave/negroni/v3",
+   "version": "v3.1.2",
+   "purl": "pkg:golang/github.com/urfave/negroni/v3@v3.1.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/wlynxg/anet@v0.0.5",
+   "name": "github.com/wlynxg/anet",
+   "version": "v0.0.5",
+   "purl": "pkg:golang/github.com/wlynxg/anet@v0.0.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/x448/float16@v0.8.4",
+   "name": "github.com/x448/float16",
+   "version": "v0.8.4",
+   "purl": "pkg:golang/github.com/x448/float16@v0.8.4",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/yuin/goldmark@v1.8.6",
+   "name": "github.com/yuin/goldmark",
+   "version": "v1.8.6",
+   "purl": "pkg:golang/github.com/yuin/goldmark@v1.8.6",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/yuin/goldmark-highlighting/v2@v2.0.0-20230729083705-37449abec8cc",
+   "name": "github.com/yuin/goldmark-highlighting/v2",
+   "version": "v2.0.0-20230729083705-37449abec8cc",
+   "purl": "pkg:golang/github.com/yuin/goldmark-highlighting/v2@v2.0.0-20230729083705-37449abec8cc",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/zeebo/blake3@v0.2.4",
+   "name": "github.com/zeebo/blake3",
+   "version": "v0.2.4",
+   "purl": "pkg:golang/github.com/zeebo/blake3@v0.2.4",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/github.com/zeebo/xxh3@v1.1.0",
+   "name": "github.com/zeebo/xxh3",
+   "version": "v1.1.0",
+   "purl": "pkg:golang/github.com/zeebo/xxh3@v1.1.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.etcd.io/bbolt@v1.5.0",
+   "name": "go.etcd.io/bbolt",
+   "version": "v1.5.0",
+   "purl": "pkg:golang/go.etcd.io/bbolt@v1.5.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/auto/sdk@v1.2.1",
+   "name": "go.opentelemetry.io/auto/sdk",
+   "version": "v1.2.1",
+   "purl": "pkg:golang/go.opentelemetry.io/auto/sdk@v1.2.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/auto/sdk@v1.2.2",
+   "name": "go.opentelemetry.io/auto/sdk",
+   "version": "v1.2.2",
+   "purl": "pkg:golang/go.opentelemetry.io/auto/sdk@v1.2.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/contrib/bridges/prometheus@v0.71.0",
+   "name": "go.opentelemetry.io/contrib/bridges/prometheus",
+   "version": "v0.71.0",
+   "purl": "pkg:golang/go.opentelemetry.io/contrib/bridges/prometheus@v0.71.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/contrib/exporters/autoexport@v0.71.0",
+   "name": "go.opentelemetry.io/contrib/exporters/autoexport",
+   "version": "v0.71.0",
+   "purl": "pkg:golang/go.opentelemetry.io/contrib/exporters/autoexport@v0.71.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@v0.71.0",
+   "name": "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
+   "version": "v0.71.0",
+   "purl": "pkg:golang/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@v0.71.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/contrib/propagators/autoprop@v0.71.0",
+   "name": "go.opentelemetry.io/contrib/propagators/autoprop",
+   "version": "v0.71.0",
+   "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/autoprop@v0.71.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/contrib/propagators/aws@v1.46.0",
+   "name": "go.opentelemetry.io/contrib/propagators/aws",
+   "version": "v1.46.0",
+   "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/aws@v1.46.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/contrib/propagators/b3@v1.46.0",
+   "name": "go.opentelemetry.io/contrib/propagators/b3",
+   "version": "v1.46.0",
+   "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/b3@v1.46.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/contrib/propagators/jaeger@v1.46.0",
+   "name": "go.opentelemetry.io/contrib/propagators/jaeger",
+   "version": "v1.46.0",
+   "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/jaeger@v1.46.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/contrib/propagators/ot@v1.46.0",
+   "name": "go.opentelemetry.io/contrib/propagators/ot",
+   "version": "v1.46.0",
+   "purl": "pkg:golang/go.opentelemetry.io/contrib/propagators/ot@v1.46.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel@v1.47.0",
+   "name": "go.opentelemetry.io/otel",
+   "version": "v1.47.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel@v1.47.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel@v1.48.0",
+   "name": "go.opentelemetry.io/otel",
+   "version": "v1.48.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel@v1.48.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc@v0.22.0",
+   "name": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc",
+   "version": "v0.22.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc@v0.22.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp@v0.22.0",
+   "name": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp",
+   "version": "v0.22.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp@v0.22.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc@v1.46.0",
+   "name": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+   "version": "v1.46.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc@v1.46.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp@v1.46.0",
+   "name": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+   "version": "v1.46.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp@v1.46.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.46.0",
+   "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+   "version": "v1.46.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.46.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.47.0",
+   "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+   "version": "v1.47.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.47.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@v1.46.0",
+   "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+   "version": "v1.46.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@v1.46.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@v1.46.0",
+   "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+   "version": "v1.46.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@v1.46.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@v1.47.0",
+   "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+   "version": "v1.47.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@v1.47.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/prometheus@v0.68.0",
+   "name": "go.opentelemetry.io/otel/exporters/prometheus",
+   "version": "v0.68.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/prometheus@v0.68.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdoutlog@v0.22.0",
+   "name": "go.opentelemetry.io/otel/exporters/stdout/stdoutlog",
+   "version": "v0.22.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdoutlog@v0.22.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdoutmetric@v1.46.0",
+   "name": "go.opentelemetry.io/otel/exporters/stdout/stdoutmetric",
+   "version": "v1.46.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdoutmetric@v1.46.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdouttrace@v1.46.0",
+   "name": "go.opentelemetry.io/otel/exporters/stdout/stdouttrace",
+   "version": "v1.46.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdouttrace@v1.46.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/log@v1.47.0",
+   "name": "go.opentelemetry.io/otel/log",
+   "version": "v1.47.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/log@v1.47.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/log@v1.48.0",
+   "name": "go.opentelemetry.io/otel/log",
+   "version": "v1.48.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/log@v1.48.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/metric@v1.47.0",
+   "name": "go.opentelemetry.io/otel/metric",
+   "version": "v1.47.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/metric@v1.47.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/metric@v1.48.0",
+   "name": "go.opentelemetry.io/otel/metric",
+   "version": "v1.48.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/metric@v1.48.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/sdk@v1.47.0",
+   "name": "go.opentelemetry.io/otel/sdk",
+   "version": "v1.47.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/sdk@v1.47.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/sdk@v1.48.0",
+   "name": "go.opentelemetry.io/otel/sdk",
+   "version": "v1.48.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/sdk@v1.48.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/sdk/log@v1.48.0",
+   "name": "go.opentelemetry.io/otel/sdk/log",
+   "version": "v1.48.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/sdk/log@v1.48.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/sdk/metric@v1.48.0",
+   "name": "go.opentelemetry.io/otel/sdk/metric",
+   "version": "v1.48.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/sdk/metric@v1.48.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/trace@v1.47.0",
+   "name": "go.opentelemetry.io/otel/trace",
+   "version": "v1.47.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/trace@v1.47.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/otel/trace@v1.48.0",
+   "name": "go.opentelemetry.io/otel/trace",
+   "version": "v1.48.0",
+   "purl": "pkg:golang/go.opentelemetry.io/otel/trace@v1.48.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/proto/otlp@v1.11.0",
+   "name": "go.opentelemetry.io/proto/otlp",
+   "version": "v1.11.0",
+   "purl": "pkg:golang/go.opentelemetry.io/proto/otlp@v1.11.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.opentelemetry.io/proto/otlp@v1.11.1",
+   "name": "go.opentelemetry.io/proto/otlp",
+   "version": "v1.11.1",
+   "purl": "pkg:golang/go.opentelemetry.io/proto/otlp@v1.11.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.step.sm/crypto@v0.91.0",
+   "name": "go.step.sm/crypto",
+   "version": "v0.91.0",
+   "purl": "pkg:golang/go.step.sm/crypto@v0.91.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.uber.org/atomic@v1.12.0",
+   "name": "go.uber.org/atomic",
+   "version": "v1.12.0",
+   "purl": "pkg:golang/go.uber.org/atomic@v1.12.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.uber.org/automaxprocs@v1.6.0",
+   "name": "go.uber.org/automaxprocs",
+   "version": "v1.6.0",
+   "purl": "pkg:golang/go.uber.org/automaxprocs@v1.6.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.uber.org/multierr@v1.11.0",
+   "name": "go.uber.org/multierr",
+   "version": "v1.11.0",
+   "purl": "pkg:golang/go.uber.org/multierr@v1.11.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.uber.org/zap@v1.28.0",
+   "name": "go.uber.org/zap",
+   "version": "v1.28.0",
+   "purl": "pkg:golang/go.uber.org/zap@v1.28.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.uber.org/zap/exp@v0.3.0",
+   "name": "go.uber.org/zap/exp",
+   "version": "v0.3.0",
+   "purl": "pkg:golang/go.uber.org/zap/exp@v0.3.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.yaml.in/yaml/v3@v3.0.5",
+   "name": "go.yaml.in/yaml/v3",
+   "version": "v3.0.5",
+   "purl": "pkg:golang/go.yaml.in/yaml/v3@v3.0.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/go.yaml.in/yaml/v3@v3.0.6",
+   "name": "go.yaml.in/yaml/v3",
+   "version": "v3.0.6",
+   "purl": "pkg:golang/go.yaml.in/yaml/v3@v3.0.6",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/golang.org/x/crypto@v0.59.0",
+   "name": "golang.org/x/crypto",
+   "version": "v0.59.0",
+   "purl": "pkg:golang/golang.org/x/crypto@v0.59.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/golang.org/x/crypto@v0.62.0",
+   "name": "golang.org/x/crypto",
+   "version": "v0.62.0",
+   "purl": "pkg:golang/golang.org/x/crypto@v0.62.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/golang.org/x/crypto/x509roots/fallback@v0.0.0-20261030153154-30a33513ff6d",
+   "name": "golang.org/x/crypto/x509roots/fallback",
+   "version": "v0.0.0-20261030153154-30a33513ff6d",
+   "purl": "pkg:golang/golang.org/x/crypto/x509roots/fallback@v0.0.0-20261030153154-30a33513ff6d",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/golang.org/x/exp@v0.0.0-20260908205506-85c1c2202aba",
+   "name": "golang.org/x/exp",
+   "version": "v0.0.0-20260908205506-85c1c2202aba",
+   "purl": "pkg:golang/golang.org/x/exp@v0.0.0-20260908205506-85c1c2202aba",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/golang.org/x/exp@v0.0.0-20261014143641-f0251eb4aa3e",
+   "name": "golang.org/x/exp",
+   "version": "v0.0.0-20261014143641-f0251eb4aa3e",
+   "purl": "pkg:golang/golang.org/x/exp@v0.0.0-20261014143641-f0251eb4aa3e",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/golang.org/x/exp@v0.0.0-20261109185158-a52e3aef5920",
+   "name": "golang.org/x/exp",
+   "version": "v0.0.0-20261109185158-a52e3aef5920",
+   "purl": "pkg:golang/golang.org/x/exp@v0.0.0-20261109185158-a52e3aef5920",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/golang.org/x/mod@v0.43.0",
+   "name": "golang.org/x/mod",
+   "version": "v0.43.0",
+   "purl": "pkg:golang/golang.org/x/mod@v0.43.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/golang.org/x/net@v0.63.0",
+   "name": "golang.org/x/net",
+   "version": "v0.63.0",
+   "purl": "pkg:golang/golang.org/x/net@v0.63.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/golang.org/x/net@v0.65.0",
+   "name": "golang.org/x/net",
+   "version": "v0.65.0",
+   "purl": "pkg:golang/golang.org/x/net@v0.65.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/golang.org/x/oauth2@v0.37.0",
+   "name": "golang.org/x/oauth2",
+   "version": "v0.37.0",
+   "purl": "pkg:golang/golang.org/x/oauth2@v0.37.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/golang.org/x/sync@v0.25.0",
+   "name": "golang.org/x/sync",
+   "version": "v0.25.0",
+   "purl": "pkg:golang/golang.org/x/sync@v0.25.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/golang.org/x/sys@v0.50.0",
+   "name": "golang.org/x/sys",
+   "version": "v0.50.0",
+   "purl": "pkg:golang/golang.org/x/sys@v0.50.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/golang.org/x/sys@v0.51.0",
+   "name": "golang.org/x/sys",
+   "version": "v0.51.0",
+   "purl": "pkg:golang/golang.org/x/sys@v0.51.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/golang.org/x/term@v0.49.0",
+   "name": "golang.org/x/term",
+   "version": "v0.49.0",
+   "purl": "pkg:golang/golang.org/x/term@v0.49.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/golang.org/x/text@v0.44.0",
+   "name": "golang.org/x/text",
+   "version": "v0.44.0",
+   "purl": "pkg:golang/golang.org/x/text@v0.44.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/golang.org/x/text@v0.45.0",
+   "name": "golang.org/x/text",
+   "version": "v0.45.0",
+   "purl": "pkg:golang/golang.org/x/text@v0.45.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/golang.org/x/time@v0.15.0",
+   "name": "golang.org/x/time",
+   "version": "v0.15.0",
+   "purl": "pkg:golang/golang.org/x/time@v0.15.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/golang.org/x/time@v0.16.0",
+   "name": "golang.org/x/time",
+   "version": "v0.16.0",
+   "purl": "pkg:golang/golang.org/x/time@v0.16.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/google.golang.org/api@v0.298.0",
+   "name": "google.golang.org/api",
+   "version": "v0.298.0",
+   "purl": "pkg:golang/google.golang.org/api@v0.298.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/api@v0.0.0-20260803160001-6ac0973c030d",
+   "name": "google.golang.org/genproto/googleapis/api",
+   "version": "v0.0.0-20260803160001-6ac0973c030d",
+   "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@v0.0.0-20260803160001-6ac0973c030d",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/api@v0.0.0-20260921155816-b14227669459",
+   "name": "google.golang.org/genproto/googleapis/api",
+   "version": "v0.0.0-20260921155816-b14227669459",
+   "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@v0.0.0-20260921155816-b14227669459",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/api@v0.0.0-20261110000943-09e21b237f2c",
+   "name": "google.golang.org/genproto/googleapis/api",
+   "version": "v0.0.0-20261110000943-09e21b237f2c",
+   "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@v0.0.0-20261110000943-09e21b237f2c",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@v0.0.0-20260921155816-b14227669459",
+   "name": "google.golang.org/genproto/googleapis/rpc",
+   "version": "v0.0.0-20260921155816-b14227669459",
+   "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@v0.0.0-20260921155816-b14227669459",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@v0.0.0-20261005182115-fad411399dd8",
+   "name": "google.golang.org/genproto/googleapis/rpc",
+   "version": "v0.0.0-20261005182115-fad411399dd8",
+   "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@v0.0.0-20261005182115-fad411399dd8",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@v0.0.0-20261110000943-09e21b237f2c",
+   "name": "google.golang.org/genproto/googleapis/rpc",
+   "version": "v0.0.0-20261110000943-09e21b237f2c",
+   "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@v0.0.0-20261110000943-09e21b237f2c",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/google.golang.org/grpc@v1.83.2",
+   "name": "google.golang.org/grpc",
+   "version": "v1.83.2",
+   "purl": "pkg:golang/google.golang.org/grpc@v1.83.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/google.golang.org/grpc@v1.84.0",
+   "name": "google.golang.org/grpc",
+   "version": "v1.84.0",
+   "purl": "pkg:golang/google.golang.org/grpc@v1.84.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/google.golang.org/grpc@v1.85.0",
+   "name": "google.golang.org/grpc",
+   "version": "v1.85.0",
+   "purl": "pkg:golang/google.golang.org/grpc@v1.85.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/google.golang.org/protobuf@v1.36.12",
+   "name": "google.golang.org/protobuf",
+   "version": "v1.36.12",
+   "purl": "pkg:golang/google.golang.org/protobuf@v1.36.12",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/gopkg.in/yaml.v3@v3.0.1",
+   "name": "gopkg.in/yaml.v3",
+   "version": "v3.0.1",
+   "purl": "pkg:golang/gopkg.in/yaml.v3@v3.0.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "livekit-server"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/gpgv@2.2.40-1.1%2Bdeb12u2?distro=debian-12",
+   "name": "gpgv",
+   "version": "2.2.40-1.1+deb12u2",
+   "purl": "pkg:deb/debian/gpgv@2.2.40-1.1%2Bdeb12u2?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "gnupg2"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "2.2.40-1.1+deb12u2"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/grep@3.8-5?distro=debian-12",
+   "name": "grep",
+   "version": "3.8-5",
+   "purl": "pkg:deb/debian/grep@3.8-5?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "grep"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "3.8-5"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/gzip@1.12-1?distro=debian-12",
+   "name": "gzip",
+   "version": "1.12-1",
+   "purl": "pkg:deb/debian/gzip@1.12-1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "gzip"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.12-1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:generic/harfbuzz@11.4.5?download_url=https%3A%2F%2Fgithub.com%2Fharfbuzz%2Fharfbuzz%2Freleases%2Fdownload%2F11.4.5%2Fharfbuzz-11.4.5.tar.xz",
+   "name": "harfbuzz",
+   "version": "11.4.5",
+   "purl": "pkg:generic/harfbuzz@11.4.5?download_url=https%3A%2F%2Fgithub.com%2Fharfbuzz%2Fharfbuzz%2Freleases%2Fdownload%2F11.4.5%2Fharfbuzz-11.4.5.tar.xz",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT-Modern-Variant"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "0f052eb4ab01d8bae98ba971c954becb32be57d7250f18af343b1d27892e03fa"
+    }
+   ],
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-film"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/hostname@3.23%2Bnmu1?distro=debian-12",
+   "name": "hostname",
+   "version": "3.23+nmu1",
+   "purl": "pkg:deb/debian/hostname@3.23%2Bnmu1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "hostname"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "3.23+nmu1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/init-system-helpers@1.65.2%2Bdeb12u1?distro=debian-12",
+   "name": "init-system-helpers",
+   "version": "1.65.2+deb12u1",
+   "purl": "pkg:deb/debian/init-system-helpers@1.65.2%2Bdeb12u1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "init-system-helpers"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.65.2+deb12u1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.10.2",
+   "group": "org.jetbrains.kotlinx",
+   "name": "kotlinx-coroutines-android",
+   "version": "1.10.2",
+   "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.10.2",
+   "properties": [
+    {
+     "name": "in",
+     "value": "Android program"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libacl1@2.3.1-3?distro=debian-12",
+   "name": "libacl1",
+   "version": "2.3.1-3",
+   "purl": "pkg:deb/debian/libacl1@2.3.1-3?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "acl"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "2.3.1-3"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:generic/libaom@3.13.1",
+   "name": "libaom",
+   "version": "3.13.1",
+   "purl": "pkg:generic/libaom@3.13.1",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-2-Clause"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libapt-pkg6.0@2.6.2?distro=debian-12",
+   "name": "libapt-pkg6.0",
+   "version": "2.6.2",
+   "purl": "pkg:deb/debian/libapt-pkg6.0@2.6.2?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "apt"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "2.6.2"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:generic/libass@0.17.4?download_url=https%3A%2F%2Fgithub.com%2Flibass%2Flibass%2Freleases%2Fdownload%2F0.17.4%2Flibass-0.17.4.tar.gz",
+   "name": "libass",
+   "version": "0.17.4",
+   "purl": "pkg:generic/libass@0.17.4?download_url=https%3A%2F%2Fgithub.com%2Flibass%2Flibass%2Freleases%2Fdownload%2F0.17.4%2Flibass-0.17.4.tar.gz",
+   "licenses": [
+    {
+     "license": {
+      "id": "ISC"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a886b3b80867f437bc55cff3280a652bfa0d37b43d2aff39ddf3c4f288b8c5a8"
+    }
+   ],
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-film"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libattr1@1%3A2.5.1-4?distro=debian-12",
+   "name": "libattr1",
+   "version": "1:2.5.1-4",
+   "purl": "pkg:deb/debian/libattr1@1%3A2.5.1-4?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "attr"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1:2.5.1-4"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libaudit-common@1%3A3.0.9-1?distro=debian-12",
+   "name": "libaudit-common",
+   "version": "1:3.0.9-1",
+   "purl": "pkg:deb/debian/libaudit-common@1%3A3.0.9-1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "audit"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1:3.0.9-1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libaudit1@1%3A3.0.9-1?distro=debian-12",
+   "name": "libaudit1",
+   "version": "1:3.0.9-1",
+   "purl": "pkg:deb/debian/libaudit1@1%3A3.0.9-1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "audit"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1:3.0.9-1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?distro=debian-12",
+   "name": "libblkid1",
+   "version": "2.38.1-5+deb12u4",
+   "purl": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u4?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "util-linux"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "2.38.1-5+deb12u4"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libbz2-1.0@1.0.8-5%2Bb1?distro=debian-12",
+   "name": "libbz2-1.0",
+   "version": "1.0.8-5+b1",
+   "purl": "pkg:deb/debian/libbz2-1.0@1.0.8-5%2Bb1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "bzip2"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.0.8-5"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libc-bin@2.36-9%2Bdeb12u15?distro=debian-12",
+   "name": "libc-bin",
+   "version": "2.36-9+deb12u15",
+   "purl": "pkg:deb/debian/libc-bin@2.36-9%2Bdeb12u15?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "glibc"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "2.36-9+deb12u15"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u15?distro=debian-12",
+   "name": "libc6",
+   "version": "2.36-9+deb12u15",
+   "purl": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u15?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "glibc"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "2.36-9+deb12u15"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libcap-ng0@0.8.3-1%2Bb3?distro=debian-12",
+   "name": "libcap-ng0",
+   "version": "0.8.3-1+b3",
+   "purl": "pkg:deb/debian/libcap-ng0@0.8.3-1%2Bb3?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "libcap-ng"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "0.8.3-1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libcap2@1%3A2.66-4%2Bdeb12u3%2Bb1?distro=debian-12",
+   "name": "libcap2",
+   "version": "1:2.66-4+deb12u3+b1",
+   "purl": "pkg:deb/debian/libcap2@1%3A2.66-4%2Bdeb12u3%2Bb1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "libcap2"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1:2.66-4+deb12u3"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libcom-err2@1.47.0-2%2Bb2?distro=debian-12",
+   "name": "libcom-err2",
+   "version": "1.47.0-2+b2",
+   "purl": "pkg:deb/debian/libcom-err2@1.47.0-2%2Bb2?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "e2fsprogs"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.47.0-2"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libcrypt1@1%3A4.4.33-2?distro=debian-12",
+   "name": "libcrypt1",
+   "version": "1:4.4.33-2",
+   "purl": "pkg:deb/debian/libcrypt1@1%3A4.4.33-2?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "libxcrypt"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1:4.4.33-2"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libdb5.3@5.3.28%2Bdfsg2-1?distro=debian-12",
+   "name": "libdb5.3",
+   "version": "5.3.28+dfsg2-1",
+   "purl": "pkg:deb/debian/libdb5.3@5.3.28%2Bdfsg2-1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "db5.3"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "5.3.28+dfsg2-1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libdebconfclient0@0.270?distro=debian-12",
+   "name": "libdebconfclient0",
+   "version": "0.270",
+   "purl": "pkg:deb/debian/libdebconfclient0@0.270?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "cdebconf"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "0.270"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libext2fs2@1.47.0-2%2Bb2?distro=debian-12",
+   "name": "libext2fs2",
+   "version": "1.47.0-2+b2",
+   "purl": "pkg:deb/debian/libext2fs2@1.47.0-2%2Bb2?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "e2fsprogs"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.47.0-2"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libffi8@3.4.4-1?distro=debian-12",
+   "name": "libffi8",
+   "version": "3.4.4-1",
+   "purl": "pkg:deb/debian/libffi8@3.4.4-1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "libffi"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "3.4.4-1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libgcc-s1@12.2.0-14%2Bdeb12u1?distro=debian-12",
+   "name": "libgcc-s1",
+   "version": "12.2.0-14+deb12u1",
+   "purl": "pkg:deb/debian/libgcc-s1@12.2.0-14%2Bdeb12u1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "gcc-12"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "12.2.0-14+deb12u1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libgcrypt20@1.10.1-3%2Bdeb12u1?distro=debian-12",
+   "name": "libgcrypt20",
+   "version": "1.10.1-3+deb12u1",
+   "purl": "pkg:deb/debian/libgcrypt20@1.10.1-3%2Bdeb12u1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "libgcrypt20"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.10.1-3+deb12u1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libgmp10@2%3A6.2.1%2Bdfsg1-1.1?distro=debian-12",
+   "name": "libgmp10",
+   "version": "2:6.2.1+dfsg1-1.1",
+   "purl": "pkg:deb/debian/libgmp10@2%3A6.2.1%2Bdfsg1-1.1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "gmp"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "2:6.2.1+dfsg1-1.1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libgnutls30@3.7.9-2%2Bdeb12u7?distro=debian-12",
+   "name": "libgnutls30",
+   "version": "3.7.9-2+deb12u7",
+   "purl": "pkg:deb/debian/libgnutls30@3.7.9-2%2Bdeb12u7?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "gnutls28"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "3.7.9-2+deb12u7"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libgpg-error0@1.46-1?distro=debian-12",
+   "name": "libgpg-error0",
+   "version": "1.46-1",
+   "purl": "pkg:deb/debian/libgpg-error0@1.46-1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "libgpg-error"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.46-1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libhogweed6@3.8.1-2?distro=debian-12",
+   "name": "libhogweed6",
+   "version": "3.8.1-2",
+   "purl": "pkg:deb/debian/libhogweed6@3.8.1-2?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "nettle"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "3.8.1-2"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libidn2-0@2.3.3-1%2Bb1?distro=debian-12",
+   "name": "libidn2-0",
+   "version": "2.3.3-1+b1",
+   "purl": "pkg:deb/debian/libidn2-0@2.3.3-1%2Bb1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "libidn2"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "2.3.3-1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/liblz4-1@1.9.4-1?distro=debian-12",
+   "name": "liblz4-1",
+   "version": "1.9.4-1",
+   "purl": "pkg:deb/debian/liblz4-1@1.9.4-1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "lz4"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.9.4-1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/liblzma5@5.4.1-1%2Bdeb12u2?distro=debian-12",
+   "name": "liblzma5",
+   "version": "5.4.1-1+deb12u2",
+   "purl": "pkg:deb/debian/liblzma5@5.4.1-1%2Bdeb12u2?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "xz-utils"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "5.4.1-1+deb12u2"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libmd0@1.0.4-2?distro=debian-12",
+   "name": "libmd0",
+   "version": "1.0.4-2",
+   "purl": "pkg:deb/debian/libmd0@1.0.4-2?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "libmd"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.0.4-2"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?distro=debian-12",
+   "name": "libmount1",
+   "version": "2.38.1-5+deb12u4",
+   "purl": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u4?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "util-linux"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "2.38.1-5+deb12u4"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libnettle8@3.8.1-2?distro=debian-12",
+   "name": "libnettle8",
+   "version": "3.8.1-2",
+   "purl": "pkg:deb/debian/libnettle8@3.8.1-2?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "nettle"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "3.8.1-2"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libopus-dev@1.3.1-3?distro=debian-12",
+   "name": "libopus-dev",
+   "version": "1.3.1-3",
+   "purl": "pkg:deb/debian/libopus-dev@1.3.1-3?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "opus"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.3.1-3"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-film"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libp11-kit0@0.24.1-2?distro=debian-12",
+   "name": "libp11-kit0",
+   "version": "0.24.1-2",
+   "purl": "pkg:deb/debian/libp11-kit0@0.24.1-2?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "p11-kit"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "0.24.1-2"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libpam-modules@1.5.2-6%2Bdeb12u3?distro=debian-12",
+   "name": "libpam-modules",
+   "version": "1.5.2-6+deb12u3",
+   "purl": "pkg:deb/debian/libpam-modules@1.5.2-6%2Bdeb12u3?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "pam"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.5.2-6+deb12u3"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libpam-modules-bin@1.5.2-6%2Bdeb12u3?distro=debian-12",
+   "name": "libpam-modules-bin",
+   "version": "1.5.2-6+deb12u3",
+   "purl": "pkg:deb/debian/libpam-modules-bin@1.5.2-6%2Bdeb12u3?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "pam"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.5.2-6+deb12u3"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libpam-runtime@1.5.2-6%2Bdeb12u3?distro=debian-12",
+   "name": "libpam-runtime",
+   "version": "1.5.2-6+deb12u3",
+   "purl": "pkg:deb/debian/libpam-runtime@1.5.2-6%2Bdeb12u3?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "pam"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.5.2-6+deb12u3"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libpam0g@1.5.2-6%2Bdeb12u3?distro=debian-12",
+   "name": "libpam0g",
+   "version": "1.5.2-6+deb12u3",
+   "purl": "pkg:deb/debian/libpam0g@1.5.2-6%2Bdeb12u3?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "pam"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.5.2-6+deb12u3"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libpcre2-8-0@10.42-1%2Bdeb12u2?distro=debian-12",
+   "name": "libpcre2-8-0",
+   "version": "10.42-1+deb12u2",
+   "purl": "pkg:deb/debian/libpcre2-8-0@10.42-1%2Bdeb12u2?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "pcre2"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "10.42-1+deb12u2"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libseccomp2@2.5.4-1%2Bdeb12u1?distro=debian-12",
+   "name": "libseccomp2",
+   "version": "2.5.4-1+deb12u1",
+   "purl": "pkg:deb/debian/libseccomp2@2.5.4-1%2Bdeb12u1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "libseccomp"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "2.5.4-1+deb12u1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libselinux1@3.4-1%2Bb6?distro=debian-12",
+   "name": "libselinux1",
+   "version": "3.4-1+b6",
+   "purl": "pkg:deb/debian/libselinux1@3.4-1%2Bb6?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "libselinux"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "3.4-1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libsemanage-common@3.4-1?distro=debian-12",
+   "name": "libsemanage-common",
+   "version": "3.4-1",
+   "purl": "pkg:deb/debian/libsemanage-common@3.4-1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "libsemanage"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "3.4-1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libsemanage2@3.4-1%2Bb5?distro=debian-12",
+   "name": "libsemanage2",
+   "version": "3.4-1+b5",
+   "purl": "pkg:deb/debian/libsemanage2@3.4-1%2Bb5?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "libsemanage"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "3.4-1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libsepol2@3.4-2.1?distro=debian-12",
+   "name": "libsepol2",
+   "version": "3.4-2.1",
+   "purl": "pkg:deb/debian/libsepol2@3.4-2.1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "libsepol"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "3.4-2.1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?distro=debian-12",
+   "name": "libsmartcols1",
+   "version": "2.38.1-5+deb12u4",
+   "purl": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u4?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "util-linux"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "2.38.1-5+deb12u4"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libss2@1.47.0-2%2Bb2?distro=debian-12",
+   "name": "libss2",
+   "version": "1.47.0-2+b2",
+   "purl": "pkg:deb/debian/libss2@1.47.0-2%2Bb2?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "e2fsprogs"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.47.0-2"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libstdc++6@12.2.0-14%2Bdeb12u1?distro=debian-12",
+   "name": "libstdc++6",
+   "version": "12.2.0-14+deb12u1",
+   "purl": "pkg:deb/debian/libstdc++6@12.2.0-14%2Bdeb12u1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "gcc-12"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "12.2.0-14+deb12u1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libsystemd0@252.39-1~deb12u2?distro=debian-12",
+   "name": "libsystemd0",
+   "version": "252.39-1~deb12u2",
+   "purl": "pkg:deb/debian/libsystemd0@252.39-1~deb12u2?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "systemd"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "252.39-1~deb12u2"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libtasn1-6@4.19.0-2%2Bdeb12u1?distro=debian-12",
+   "name": "libtasn1-6",
+   "version": "4.19.0-2+deb12u1",
+   "purl": "pkg:deb/debian/libtasn1-6@4.19.0-2%2Bdeb12u1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "libtasn1-6"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "4.19.0-2+deb12u1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libtinfo6@6.4-4?distro=debian-12",
+   "name": "libtinfo6",
+   "version": "6.4-4",
+   "purl": "pkg:deb/debian/libtinfo6@6.4-4?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "ncurses"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "6.4-4"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libudev1@252.39-1~deb12u2?distro=debian-12",
+   "name": "libudev1",
+   "version": "252.39-1~deb12u2",
+   "purl": "pkg:deb/debian/libudev1@252.39-1~deb12u2?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "systemd"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "252.39-1~deb12u2"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libunistring2@1.0-2?distro=debian-12",
+   "name": "libunistring2",
+   "version": "1.0-2",
+   "purl": "pkg:deb/debian/libunistring2@1.0-2?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "libunistring"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.0-2"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?distro=debian-12",
+   "name": "libuuid1",
+   "version": "2.38.1-5+deb12u4",
+   "purl": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u4?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "util-linux"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "2.38.1-5+deb12u4"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libvpx-dev@1.12.0-1%2Bdeb12u5?distro=debian-12",
+   "name": "libvpx-dev",
+   "version": "1.12.0-1+deb12u5",
+   "purl": "pkg:deb/debian/libvpx-dev@1.12.0-1%2Bdeb12u5?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "libvpx"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.12.0-1+deb12u5"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-film"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libxxhash0@0.8.1-1?distro=debian-12",
+   "name": "libxxhash0",
+   "version": "0.8.1-1",
+   "purl": "pkg:deb/debian/libxxhash0@0.8.1-1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "xxhash"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "0.8.1-1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libyuv-dev@0.0~git20230123.b2528b0-1?distro=debian-12",
+   "name": "libyuv-dev",
+   "version": "0.0~git20230123.b2528b0-1",
+   "purl": "pkg:deb/debian/libyuv-dev@0.0~git20230123.b2528b0-1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "libyuv"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "0.0~git20230123.b2528b0-1"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/libzstd1@1.5.4%2Bdfsg2-5%2Bdeb12u1?distro=debian-12",
+   "name": "libzstd1",
+   "version": "1.5.4+dfsg2-5+deb12u1",
+   "purl": "pkg:deb/debian/libzstd1@1.5.4%2Bdfsg2-5%2Bdeb12u1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "libzstd"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.5.4+dfsg2-5+deb12u1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/io.livekit/livekit-android@2.32.0",
+   "group": "io.livekit",
+   "name": "livekit-android",
+   "version": "2.32.0",
+   "purl": "pkg:maven/io.livekit/livekit-android@2.32.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "Android program"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/livekit-client@2.26.3",
+   "name": "livekit-client",
+   "version": "2.26.3",
+   "purl": "pkg:npm/livekit-client@2.26.3",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "in",
+     "value": "page"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:github/ggml-org/llama.cpp@7b923e60af99239b876f33c192b736623ab573cf",
+   "name": "llama.cpp",
+   "version": "v1.2.0",
+   "purl": "pkg:github/ggml-org/llama.cpp@7b923e60af99239b876f33c192b736623ab573cf",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-write"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:generic/llhttp@9.5.0",
+   "name": "llhttp",
+   "version": "9.5.0",
+   "purl": "pkg:generic/llhttp@9.5.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "node"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/login@1%3A4.13.1%2Bdfsg1-0%2Bdeb12u1?distro=debian-12",
+   "name": "login",
+   "version": "1:4.13.1+dfsg1-0+deb12u1",
+   "purl": "pkg:deb/debian/login@1%3A4.13.1%2Bdfsg1-0%2Bdeb12u1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "shadow"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1:4.13.1+dfsg1-0+deb12u1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/logsave@1.47.0-2%2Bb2?distro=debian-12",
+   "name": "logsave",
+   "version": "1.47.0-2+b2",
+   "purl": "pkg:deb/debian/logsave@1.47.0-2%2Bb2?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "e2fsprogs"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.47.0-2"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/mawk@1.3.4.20200120-3.1?distro=debian-12",
+   "name": "mawk",
+   "version": "1.3.4.20200120-3.1",
+   "purl": "pkg:deb/debian/mawk@1.3.4.20200120-3.1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "mawk"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.3.4.20200120-3.1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "media/exact.onnx@5.3.5",
+   "name": "media/exact.onnx",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "dd92d01d9696352ad5036f7f9a4c8515cb7de552f2580e29b3556cf5b9f04cc5"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "media/faces.onnx@5.3.5",
+   "name": "media/faces.onnx",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2d433923cb185c136ba0d68751b10a2b1df18d5e20f4dadbdf4e3b088838e5b0"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "media/light.onnx@5.3.5",
+   "name": "media/light.onnx",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "8d63627d91024e0d5367171abc243d4d03d3d635f28484c49f9130012e5070e4"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "media/person.onnx@5.3.5",
+   "name": "media/person.onnx",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a87723bd2de8d7f94d95d95d2918b66ed1c52902e7d02dc9b4593f7b91734c36"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "media/portrait.onnx@5.3.5",
+   "name": "media/portrait.onnx",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "07c308cf0fc7e6e8b2065a12ed7fc07e1de8febb7dc7839d7b7f15dd66584df9"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "media/voice.onnx@5.3.5",
+   "name": "media/voice.onnx",
+   "version": "5.3.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "models"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7f0575a5cec0ba4ffd8f8bd657e06d007e4ccdd955d76faab922b9d3291dc14b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:nuget/Microsoft.Web.WebView2@1.0.2903.40",
+   "name": "Microsoft.Web.WebView2",
+   "version": "1.0.2903.40",
+   "purl": "pkg:nuget/Microsoft.Web.WebView2@1.0.2903.40",
+   "properties": [
+    {
+     "name": "in",
+     "value": "Windows program"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?distro=debian-12",
+   "name": "mount",
+   "version": "2.38.1-5+deb12u4",
+   "purl": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u4?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "util-linux"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "2.38.1-5+deb12u4"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/ncurses-base@6.4-4?distro=debian-12",
+   "name": "ncurses-base",
+   "version": "6.4-4",
+   "purl": "pkg:deb/debian/ncurses-base@6.4-4?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "ncurses"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "6.4-4"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/ncurses-bin@6.4-4?distro=debian-12",
+   "name": "ncurses-bin",
+   "version": "6.4-4",
+   "purl": "pkg:deb/debian/ncurses-bin@6.4-4?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "ncurses"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "6.4-4"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:generic/nghttp2@1.71.0",
+   "name": "nghttp2",
+   "version": "1.71.0",
+   "purl": "pkg:generic/nghttp2@1.71.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "node"
+    }
+   ]
+  },
+  {
+   "type": "platform",
+   "bom-ref": "pkg:generic/node@24.24.0",
+   "name": "node",
+   "version": "24.24.0",
+   "purl": "pkg:generic/node@24.24.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "in",
+     "value": "server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.squareup.okhttp3/okhttp@4.12.0",
+   "group": "com.squareup.okhttp3",
+   "name": "okhttp",
+   "version": "4.12.0",
+   "purl": "pkg:maven/com.squareup.okhttp3/okhttp@4.12.0",
+   "properties": [
+    {
+     "name": "in",
+     "value": "Android program"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:github/microsoft/onnxruntime@v1.32.0",
+   "name": "onnxruntime",
+   "version": "1.32.0",
+   "purl": "pkg:github/microsoft/onnxruntime@v1.32.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-media"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:generic/openssl@3.5.10",
+   "name": "openssl",
+   "version": "3.5.10",
+   "purl": "pkg:generic/openssl@3.5.10",
+   "properties": [
+    {
+     "name": "in",
+     "value": "node"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/passwd@1%3A4.13.1%2Bdfsg1-0%2Bdeb12u1?distro=debian-12",
+   "name": "passwd",
+   "version": "1:4.13.1+dfsg1-0+deb12u1",
+   "purl": "pkg:deb/debian/passwd@1%3A4.13.1%2Bdfsg1-0%2Bdeb12u1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "shadow"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1:4.13.1+dfsg1-0+deb12u1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/pdfjs-dist@6.5.438",
+   "name": "pdfjs-dist",
+   "version": "6.5.438",
+   "purl": "pkg:npm/pdfjs-dist@6.5.438",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "in",
+     "value": "page"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/perl-base@5.36.0-7%2Bdeb12u4?distro=debian-12",
+   "name": "perl-base",
+   "version": "5.36.0-7+deb12u4",
+   "purl": "pkg:deb/debian/perl-base@5.36.0-7%2Bdeb12u4?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "perl"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "5.36.0-7+deb12u4"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/sed@4.9-1%2Bdeb12u1?distro=debian-12",
+   "name": "sed",
+   "version": "4.9-1+deb12u1",
+   "purl": "pkg:deb/debian/sed@4.9-1%2Bdeb12u1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "sed"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "4.9-1+deb12u1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/sherpa-onnx-core@2.0.4",
+   "name": "sherpa-onnx",
+   "version": "2.0.4",
+   "purl": "pkg:pypi/sherpa-onnx-core@2.0.4",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "085a997fd0d12f1b0dcc98c72dfeed8127be31d88399fb28122c524cb4585698"
+    }
+   ],
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:generic/sqlite@3.54.1",
+   "name": "sqlite",
+   "version": "3.54.1",
+   "purl": "pkg:generic/sqlite@3.54.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "node"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/stdlib@1.26.12",
+   "name": "stdlib",
+   "version": "1.26.12",
+   "purl": "pkg:golang/stdlib@1.26.12",
+   "properties": [
+    {
+     "name": "in",
+     "value": "caddy"
+    },
+    {
+     "name": "in",
+     "value": "fubs-media"
+    },
+    {
+     "name": "in",
+     "value": "fubs-captions"
+    },
+    {
+     "name": "in",
+     "value": "fubs-record"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/stdlib@1.27.4",
+   "name": "stdlib",
+   "version": "1.27.4",
+   "purl": "pkg:golang/stdlib@1.27.4",
+   "properties": [
+    {
+     "name": "in",
+     "value": "livekit-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:golang/stdlib@1.27.5",
+   "name": "stdlib",
+   "version": "1.27.5",
+   "purl": "pkg:golang/stdlib@1.27.5",
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-core"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:generic/svt-av1@3.1.2?download_url=https%3A%2F%2Fgitlab.com%2FAOMediaCodec%2FSVT-AV1%2F-%2Farchive%2Fv3.1.2%2FSVT-AV1-v3.1.2.tar.gz",
+   "name": "SVT-AV1",
+   "version": "3.1.2",
+   "purl": "pkg:generic/svt-av1@3.1.2?download_url=https%3A%2F%2Fgitlab.com%2FAOMediaCodec%2FSVT-AV1%2F-%2Farchive%2Fv3.1.2%2FSVT-AV1-v3.1.2.tar.gz",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause-Clear"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d0d73bfea42fdcc1222272bf2b0e2319e9df5574721298090c3d28315586ecb1"
+    }
+   ],
+   "properties": [
+    {
+     "name": "in",
+     "value": "fubs-film"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/sysvinit-utils@3.06-4?distro=debian-12",
+   "name": "sysvinit-utils",
+   "version": "3.06-4",
+   "purl": "pkg:deb/debian/sysvinit-utils@3.06-4?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "sysvinit"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "3.06-4"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/tar@1.34%2Bdfsg-1.2%2Bdeb12u1?distro=debian-12",
+   "name": "tar",
+   "version": "1.34+dfsg-1.2+deb12u1",
+   "purl": "pkg:deb/debian/tar@1.34%2Bdfsg-1.2%2Bdeb12u1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "tar"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1.34+dfsg-1.2+deb12u1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/tzdata@2026f-0%2Bdeb12u1?distro=debian-12",
+   "name": "tzdata",
+   "version": "2026f-0+deb12u1",
+   "purl": "pkg:deb/debian/tzdata@2026f-0%2Bdeb12u1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "tzdata"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "2026f-0+deb12u1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/undici@7.30.4",
+   "name": "undici",
+   "version": "7.30.4",
+   "purl": "pkg:npm/undici@7.30.4",
+   "properties": [
+    {
+     "name": "in",
+     "value": "node"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/usr-is-merged@37~deb12u1?distro=debian-12",
+   "name": "usr-is-merged",
+   "version": "37~deb12u1",
+   "purl": "pkg:deb/debian/usr-is-merged@37~deb12u1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "usrmerge"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "37~deb12u1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?distro=debian-12",
+   "name": "util-linux",
+   "version": "2.38.1-5+deb12u4",
+   "purl": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u4?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "util-linux"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "2.38.1-5+deb12u4"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?distro=debian-12",
+   "name": "util-linux-extra",
+   "version": "2.38.1-5+deb12u4",
+   "purl": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u4?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "util-linux"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "2.38.1-5+deb12u4"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:generic/uv@1.52.1",
+   "name": "uv",
+   "version": "1.52.1",
+   "purl": "pkg:generic/uv@1.52.1",
+   "properties": [
+    {
+     "name": "in",
+     "value": "node"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:generic/zlib@1.4-02826db",
+   "name": "zlib",
+   "version": "1.4-02826db",
+   "purl": "pkg:generic/zlib@1.4-02826db",
+   "properties": [
+    {
+     "name": "in",
+     "value": "node"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/zlib1g@1%3A1.2.13.dfsg-1%2Bdeb12u1?distro=debian-12",
+   "name": "zlib1g",
+   "version": "1:1.2.13.dfsg-1+deb12u1",
+   "purl": "pkg:deb/debian/zlib1g@1%3A1.2.13.dfsg-1%2Bdeb12u1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "zlib"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1:1.2.13.dfsg-1+deb12u1"
+    },
+    {
+     "name": "in",
+     "value": "base system"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:deb/debian/zlib1g-dev@1%3A1.2.13.dfsg-1%2Bdeb12u1?distro=debian-12",
+   "name": "zlib1g-dev",
+   "version": "1:1.2.13.dfsg-1+deb12u1",
+   "purl": "pkg:deb/debian/zlib1g-dev@1%3A1.2.13.dfsg-1%2Bdeb12u1?distro=debian-12",
+   "properties": [
+    {
+     "name": "source",
+     "value": "zlib"
+    },
+    {
+     "name": "sourceVersion",
+     "value": "1:1.2.13.dfsg-1+deb12u1"
+    },
+    {
+     "name": "in",
+     "value": "fubs-film"
+    }
+   ]
+  }
+ ]
+}

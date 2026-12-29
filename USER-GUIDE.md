@@ -1,0 +1,266 @@
+# User guide
+
+- [Start](#start)
+- [Calls](#calls)
+- [Chats](#chats)
+- [Join a meeting](#join-a-meeting)
+- [Host a meeting](#host-a-meeting)
+- [Manage people](#manage-people)
+- [For the owner](#for-the-owner)
+- [If something goes wrong](#if-something-goes-wrong)
+
+## Start
+
+Your administrator gives you the address, a user name and a password.
+
+| Device | How |
+|---|---|
+| Computer | Open the address in Chrome, Edge, Firefox or Safari |
+| Android | Open the address on the phone and press **Install the Android app** on the sign-in page. After the installation come back to the page and press **Installed? Open it with this address** |
+| Windows, as a program of its own | Press **Install for Windows** on the sign-in page, open the downloaded file and follow it. It rings while its window is closed and tells you about new versions |
+| Mac and Linux, as a program of its own | Press **Install on this computer**: an own window and icon |
+| iPhone and iPad | Open the address in Safari, tap Share, then Add to Home Screen. From then on open it from that icon |
+
+- Allow the camera, microphone and notifications the first time. Without notifications a phone does not ring.
+- Under **Account**, change your password (at least 12 characters) and confirm your email address, so that you can reset a forgotten password yourself.
+- **Two-step sign-in** under **Account** protects your account even when somebody knows the password. Scan the picture with an authenticator app on your phone; after that, signing in also asks for the six digits the app shows. It needs no internet on the phone and no SMS. Keep the backup codes: each one lets you in once without the phone. On your own devices the code can be skipped for 30 days. Some servers require this step; then the page asks you to set it up after signing in.
+- Choose your language at the top of the page, and a dark or light theme under **Account**. Both follow your account.
+- **Lost a phone?** Use **Sign out everywhere** under **Account**.
+- **Your profile:** under **Account** > **Profile** choose a picture and the name others read, and fill in what your organization asks for. The page says beside each field who sees it. Your username stays the same; you still sign in with it. If something must be filled in, the program asks for it after signing in, never in front of a call or a meeting.
+- **One place for each account:** an account is signed in on one phone and one computer at most. Signing in at another place tells you where the account is in use; sign out there first. If you cannot get to it, an owner signs you out under **People** > **Accounts** > **Where signed in**. A browser that nobody has used for ten minutes does not count. The owner chooses the rule under **People** > **Signing in**: one phone and one computer, one place only, or no limit. When an owner signs in somewhere else, their earlier place is signed out.
+- **Leaving the program without signing out:** in the apps for Android and Windows, **Back** on the first page asks whether to exit, and **Back** once more exits. **Exit** is also offered by the button for signing out and under **Account** > **This phone** (or **This computer**). You stay signed in. On Android calls still ring if that is on; on Windows a program that was exited does not ring.
+- **Stays where you were:** another app in front changes nothing. The program closes only with the cross or by pressing back twice, and comes back to the same page, with what you were typing. If you want it to close by itself after some time in the background, set that at the same place; never during a meeting.
+
+**Find anything:** press Ctrl+K or the search button and type the name of a page, setting, person or meeting.
+
+**Back:** the back button of the browser or phone goes to the page before. In a meeting it asks first.
+
+**Your own layout:** press **Customize** on a page to hide, show or move its panels. **Reset** brings back the standard layout.
+
+## Calls
+
+1. Open **Calls** and find your colleague under **Contacts**.
+2. Press the voice or video button.
+
+A video call can be answered with voice only. Missed calls stay under **Recent**.
+
+### The Android app
+
+- After signing in, open **Account** > **This phone**. It shows everything on the phone that holds back calls or messages (notifications, battery, sleeping apps, data saver, silent mode, “Do not disturb”), with a button beside each point. **Test calls and messages** sends both from the server, so that you can see whether they arrive while the phone is locked. If you want calls to ring on a silent phone too, switch that on there.
+- A message can be answered or marked as read right in the notification. What came while the phone had no connection arrives as soon as it is back, missed calls too.
+- The phone rings when it is locked or the app is closed. Answer or decline on the lock screen.
+- During a meeting the picture goes on in a small window while you use another app. Microphone and hang-up are in the notification.
+- Meetings and video calls are heard from the loudspeaker, also with your camera off. A voice call starts at the ear; the sound button in the bar changes to the loudspeaker and back. A headset is used as soon as it is connected. In meetings the choice is under **More**.
+- Some makers stop apps to save battery. If calls are missed, allow the app to run in the background; **This phone** opens the right page.
+- **New versions:** when the server was updated, an older app cannot be used until it is updated too; a call that rings or runs is finished first. Press **Update now**. On Android the browser downloads the new version: open the file there and confirm. If Google Play Protect wants to check the app first, choose the check; the app does not come from the store. Your account stays signed in. The program installed on a computer comes from the server and loads its new version by itself.
+
+## Chats
+
+Open **Chats**. Press a colleague to write to them, or make a group.
+
+**Who is there:** a small light on the picture of a person: green is online, orange is busy or in a meeting. Say that you are busy with the button above the list of chats or contacts: for an hour, until the end of the day, or until you change it. Calls and messages still arrive. Everybody sees the state of the others, and the history keeps from when to when somebody was there; the owner can switch off both under **Settings** > **Chat and apps**.
+
+- **Send** text, emoji, pictures, files and voice messages. You can answer a message, react to it, correct it or take it back.
+- **At once:** a chat opens without waiting, and your message stands there the moment you send it, with a small clock until the server has it. If it does not get through, it stays and offers **Send again**. What you began to write is kept. The last messages stay on a device on which you stay signed in, until you sign out; the owner can switch this off.
+- **One sound at a time:** a voice message ends the one before, and nothing plays while you record. During a call it waits and then goes on. Press the small number to hear it faster.
+- **Camera button:** take a photo or a film right in the chat and send it with a few words.
+- **Text of a voice message:** press **Text** below it. The server writes down what was said; a long one gets its main points first. Needs the captions of the server.
+- **Files open in the page:** PDF, documents, tables, slides, pictures, sound and video, with larger, smaller and save. Files of other kinds are saved.
+- **Pin** what must stay in sight: it stands above the chat. In groups the people who look after the group do this.
+- **Forward:** open the menu of a message and press **Forward**, or **Choose several** for up to 50 messages. Pick people and groups; files go along without being sent again, and the message says who wrote it first. On a phone, pull a message sideways to answer it.
+- **Call** from the chat with the voice or video button. Missed calls stand in the chat too.
+- **Groups:** give a name, a picture and choose the people. Whoever made the group can add and remove people.
+- **Search** finds chats and words in them.
+- New messages show a notice on all your devices, on phones also when the app is closed.
+
+What is possible, how large files may be and how long messages stay is decided by the owner.
+
+## Join a meeting
+
+1. Open the invitation link, or paste it into the box on the **Calls** page. On an Android phone you are asked once whether meetings open in the app or in the browser; the button **Open in the app** stays below the picture.
+2. Enter your name and check the camera and microphone. You can also join without them and turn them on later. Everybody in a room has a different name: if yours is in use, the page says so while you type.
+3. Enter the meeting's password if it has one, and join.
+
+If a camera or microphone is unplugged during the meeting, the next one takes over. On phones one press on the round arrow changes between front and back camera.
+
+Guests need no account. With a waiting room, wait until the host lets you in.
+
+- **Asking:** a closed microphone, camera or screen sharing can be asked for with its own button. The host sees the request at once and allows or declines it. You see that you are waiting.
+- **Time:** the clock at the top shows how long the meeting runs. Before the end everyone gets a notice; the host can add time from it.
+- **Screen sharing:** on computers and in the Android app. iPhone and iPad cannot share the screen. For a browser tab you can also send its sound.
+- **Looking at a shared screen:** zoom with the mouse wheel, two fingers or the buttons above it, and drag to move. Only you see it larger.
+- **Pointing and drawing:** pointer, pen, highlighter, arrow and box above the shared screen. Each person has an own color, and the name stands beside every mark, so that everybody sees who meant what. Marks disappear after 12 seconds. The person who shares can keep them, clear them, or stop the others from drawing, and can open a small window with the marks that stays above other programs (Chrome and Edge).
+- **A question about a place:** press the question mark above the shared screen (on a phone the pen, then the question mark) and then the place. A numbered pin with your name stays there, and the person who shares is told. Pressing the question in the list below the picture takes it away when it is answered.
+- **Two people:** the other person fills the page and your own picture floats in a corner. Press the small one and the two change places; drag it wherever you like.
+- **Meetings:** two layouts under **Layout**. **Everyone the same size** fills the page with equal pictures; a lit frame shows who speaks. **One large picture** puts one person at the top left and the others beside and below; who spoke last stands highest. **Who speaks becomes large** can be switched off there. Press anybody, also yourself, to make that person large; the pin on the picture gives the place free again.
+- **A shared screen** takes the large place by itself, beside the picture of the person who shares it.
+- **Whole pictures:** every picture is shown whole, upright or wide, and nothing is cut off. Where the shapes do not match, a little empty space stays beside it.
+- **One ready picture:** with several people your server puts the pictures together just as you have arranged them and sends you one video. It is clearer, needs no more data, and the phone has less to do. The owner of the server switches it on.
+- **How much is sent and received** stands at the top in megabits per second: **↑** sending, **↓** receiving. The gauge beside it shows the quality.
+- **Full screen** uses the whole display, from the top to the bottom. A touch shows the buttons, another one hides them. **Names and buttons on the pictures** and **My own picture** can be switched off under **Layout**.
+- **Weak internet:** the program saves by itself: first the picture becomes smaller, the sound is sent several times against gaps, and at the worst the others see a photo of you every few seconds and hear you. Quality is always automatic; there is nothing to set.
+- **The internet breaks:** you stay in the meeting. The page keeps the last pictures, says what happened and since when, and brings you back by itself, without waiting again. The others see your place with a note that you lost the connection; it is kept for five minutes. **Do not wait** removes it from one's own page only.
+- **Everybody in the same moment:** on a tight line, movement on a shared screen is sent small and at once, and as soon as it stands still it becomes sharp again. When a device falls behind, the top of the page says by how many seconds.
+- **A document in front of the camera:** on a weak line choose **More** > **Show a document to the camera**. The picture then has all its lines and fewer pictures a second, so that print can be read. The program also notices a page by itself: when the line has room it sends the page sharp without interrupting the video, otherwise it asks you. It goes back to the smooth picture when the page is gone or the line cannot carry it.
+- **Many people:** up to 16 pictures stand on one page on a computer, 8 on a tablet and 6 on a phone. The arrows below, or a swipe, turn to the next page. The owner can set less.
+- **Speaker:** like microphone and camera, your speaker has a button of its own, before the meeting and in it. Only you stop hearing; nobody else notices. While it is off, a line reminds you when somebody speaks.
+- **Chat:** messages, emoji and files for everyone in the meeting. **Reactions** appear over the picture for everybody. On a phone the hand, reactions, layout, people and chat have a row of their own above the microphone and camera.
+- **Captions** (Persian, English, French): a host switches them on for the whole meeting and chooses the language that is spoken, under **Language of the captions** in the panel. A change takes a few seconds. What is said appears as text over the picture. The panel beside it keeps everything since you joined. A sentence that is put right later changes its color for a moment; the switch above shows what was heard at first. Search the panel, press a name to give that person a name only you see, or save the text. **Show them on my picture** hides them for you only. Everyone sees a notice while captions are on. A computer writes the text, so words can be wrong.
+- **Recording:** while a meeting is recorded, a red bar with a blinking light says so at the top the whole time. It also says when the words are written down as text. You are not asked: by joining you agree, as the page to join says. You are recorded only while your page shows this bar.
+- **Your own small picture:** drag it wherever it is not in the way. The place is remembered. **Layout** > **My own picture** hides it completely; the others go on seeing you.
+- **Effects** (gear button before joining, **Layout** > **Effects** in the meeting): blur or replace the background, remove noise, turn down other voices around you (switch this off when several people share one microphone), softer face, keep your face in the middle, raise your hand with an open palm. A colored dot beside each one shows how much work it is for your device: green little, amber some, red much; the line below says what it does and how strongly. They are only for your own picture and sound. Light, colors and clearness are taken care of by the program. A background is meant for one person at the camera: when more people sit there, the program shows the room again, or asks first if you chose the background yourself. If the background effect fails, your camera turns off, so that your room is not shown. The server can do this work for your device; your own small picture then shows what the others see.
+- **Effects line:** a row at the top of the meeting that shows which effects are on; one touch switches them. It is off at first: **Layout** > **Effects** > **Effects in a line at the top**. **I see myself as in a mirror** turns your own view only.
+- **A calm start:** a phone begins with the plain picture. The server helps first, and effects come by themselves once the device has shown that it carries them.
+- **Studio picture:** where your camera or its light is not good, the server corrects light, colors and clearness before the others see you. You do not have to do anything, and your own small picture stays as your camera takes it. The background is never blurred by this; only you switch that on.
+- **On a site, in the open:** the program notices open air by itself and corrects the light on faces in front of the sky. With a crowd, or when you turn the camera around to show the place, nothing is treated as background and the voices of everybody nearby are heard. A host can set it for a meeting on site.
+
+On iPhone and iPad keep the meeting on the screen. The call pauses while another app is open.
+
+## Host a meeting
+
+Admins and owners create meetings under **Meetings**:
+
+1. Press **New meeting**, or a day in the calendar, and enter a title, day, time and length (24 hours at most).
+2. **Invite** people or whole groups. They hear of it in their programs and by email. **Only invited people may enter** closes the meeting to everybody else.
+3. Under **More options**: password, **waiting room**, extensions, speaking in turns.
+4. Create it. The link is copied, for guests without an account.
+
+### Calendar and invitations
+
+- The calendar shows a month, a week or a list. Everybody sees their own meetings, administrators all of them. Persian, Gregorian or both is your own choice.
+- Press a meeting to see when it is, who comes, and to answer: **I will come**, **Maybe** or **I will not come**. In the email this works without signing in.
+- Invited people are told when the meeting moves or is cancelled, and are reminded before it begins.
+- You may come early: the page waits with a clock, and lets you in by itself when the meeting starts.
+- **Remind who has not answered** sends one more notice. **To my own calendar** saves the meeting for Outlook, Google or the calendar of the phone.
+
+| Action | Result |
+|---|---|
+| Close all microphones | Only people you allow can speak |
+| Speaking in turns | One person has the microphone and is shown large. The others press **Ask for a turn** and stand in a line. Automatic: the next person follows by itself. By the host: you give each turn. A turn can have a time limit |
+| Turn cameras off | For one person or everyone |
+| Lock | Nobody new can join |
+| Sharing and chat | For everyone, or hosts only |
+| Surroundings | For meetings on site: one person or a group, indoors or outdoors. Automatic: each device finds out by itself and shows what it found. Outdoors wind and street are taken out of the sound |
+| Logo of the guests | Under **Layout**: title and logo of the guests at the top right, if the owner allows it |
+| Show to everyone | One person's picture is large for all |
+| Remove | You can also stop the person from coming back |
+| Make host | Useful when you have to leave early. When the last host leaves, the program asks who takes over; without an answer it chooses: owners and admins first, then colleagues, then whoever came first |
+| Extend | The notice before the end has a button. How often and how long is set by the owner |
+| Record | Under **People**, for administrators, if the owner allows recording. A blinking sign shows it to everyone until you stop it |
+| End for everyone | Everyone is disconnected and the link stops working |
+
+## Manage people
+
+| Role | Can do |
+|---|---|
+| User | Call and join meetings |
+| Admin | The same, plus create meetings and user accounts |
+| Owner | Everything: admins, roles, deleting accounts, the system |
+
+- **Groups and rights:** the owner makes groups under **People** > **Groups and rights** and sets for everybody or for a group who may call, write, send files, make groups, share the screen, make meetings and see all accounts. Admins choose the members among ordinary users.
+- **Roles:** under **People** > **Roles** the owner makes roles, for example a help desk that only resets passwords, and gives them in the list of accounts. For each right the owner also sets whether it may be passed on. Nobody can give more than they have, and **Limit** beside an administrator sets a lower limit for that one person. The role Admin is there from the beginning and can be changed too.
+- **Create an account:** under **People** > **Accounts**, with **Add account**. A user name has 3 to 32 English letters or digits.
+- **Profiles:** under **People** > **Profiles** decide which fields the profiles have, for example staff number, national ID, mobile or address, and add your own. For each field choose who sees it, who changes it and whether it must be filled in; beside it you see at once how it looks. **Profile** beside an account opens the profile of that person. Administrators need the right **Profiles** for this. The same page sets whether pictures are shown in meetings while a camera is off, and whether guests see them.
+- **Disable:** the person is signed out everywhere and nothing is deleted.
+- **Delete:** cannot be undone.
+- **Phone with the codes lost:** the person uses a backup code. If none is left, press **Turn two-step sign-in off** beside the account; be sure who is asking.
+- **Who must use two-step sign-in:** the owner decides under **People** > **Signing in**: whoever wants to, administrators and owners, or everybody.
+- **Nothing of this is compulsory.** At first a name and a password are enough; the owner chooses more if wanted.
+- **Allowed addresses:** on the same page the owner can limit owners, administrators or both to certain places: single addresses, networks (`10.0.0.0/24`) and ranges (`10.0.0.5-10.0.0.40`), one per line, as many as needed. From other places the account works like an ordinary one without the panel, or cannot sign in at all, as you choose. Press **Add my address** first. If nobody gets in any more, `sudo fubs-meet address-rules-off` on the server opens it again.
+
+## For the owner
+
+### Running now
+
+All running meetings on one page. People who need attention come first: waiting, weak connection, raised hand.
+
+- **Remote control:** mute, camera off, remove, make host, lock, limits and end, without entering the meeting.
+- **Observe:** see and hear a group meeting without appearing in the list of participants, also several at once.
+- **Notice:** observing is off at first. While it is on, everyone sees a notice at sign-in, before joining and during the meeting. The notice cannot be separated from observing.
+- Direct calls can never be observed.
+- **Record:** each observation and remote action is kept for a year with name, time and length.
+
+Check the law on informing employees before you turn observing on.
+
+### Recordings
+
+Recording is off at first. Turn it on under **Settings** > **Recording** > **Record meetings**. An administrator then starts it inside the meeting. A blinking sign at the top shows it to everyone, and the page to join says that meetings may be recorded. Direct calls are never recorded.
+
+- **Find them:** by name, tag, person or text under **Meetings** > **Recordings**. Give a recording a name and tags. Play it with the text beside it, or download parts of it.
+- **Film:** after the meeting the server makes one small film, about 60 to 140 MB for an hour. The person who speaks is large and the others are small beside, whatever people had on their own screens; a shared screen is shown in its full size, so that small print stays readable. It comes with captions that can be switched on and off. The archive shows what is ready, what is being made and about how long it takes. While people meet, this work waits or takes less of the server. **Settings** > **Recording** > **Work in progress** shows what runs, how far it is, how long it still takes and how fast the last ones were. The separate pictures of each person are deleted 7 days later; sound and text stay. Change this under **Settings** > **Recording** > **Film and place**.
+- **Minutes:** **Minutes** opens a finished sheet with people, subjects, decisions, tasks and open questions. Correct it, save it as a Word file or print it.
+- **Who may open it:** each administrator sees, plays, downloads, keeps and deletes the recordings they started. Owners have all of them and can give one more person access with **Give access**. Each start, stop, view, download and deletion is written to the audit log with the name.
+- **How long:** a recording passes three stages. **Recent**: in the daily list and in every search. **Archive**: after a month out of the daily list, still opened and searched when you choose **Archive** above the list. **Deleted**: after six months. Change the times, what stays in the archive and when the cleanup runs under **Settings** > **Recording** > **How long recordings stay**; the page shows what the next cleanup will do. Press **Keep** and a recording is never deleted.
+- **Text and summary** (Persian, English, French): after the meeting the server writes down what was said, with name and time, and picks out decisions, tasks and open questions. A click plays the place. The text opens as a **Reading version**: paragraphs with subjects, without repeated words, with punctuation and figures; names and terms from the word list are written as in the list. **Exact text** shows every sentence as it was recognised. **Correct the text** lets the administrator of the recording and the owner put sentences right and give a speaker another name; the summary and the search follow, the sound stays as it is. Search inside one recording or over all of them; save the text as a file, as subtitles, or print it.
+- **Who is written down:** the notice in the meeting says that text is made. People who did not see it are left out of the text.
+- **Rate it:** press **Right**, **Incomplete** or **Wrong** under a point of the summary, and give stars to the whole. A second press takes the mark back. Owners see the totals under **Settings** > **Captions and text** > **Learning and effect**, without names. Marks stay on your server.
+- **Check it:** a computer writes both, and words can be wrong. Listen to the place before you act on a decision.
+- **Sooner ready:** on a server with 16 processor cores or more, text and summary are begun while the meeting runs, so that little is left to do afterwards. The switch is in the settings for the text of recordings.
+- **Better summary** (optional): under **Settings** > **Captions and text** > **Models** you can download the **Summary writer** with one press; when the server has no internet, **Bring it through this computer** fetches it with your computer and hands it on (7 GB; the server needs at least 11 GB of memory). It understands everyday words much better than the built-in rules, but takes a while after the meeting and can misunderstand: check decisions before you act on them.
+- **Better text in English and French** (optional): on the same page you can download the **Text reader 1** (672 MB) with one press. It reads the longer sentences of captions and recordings and makes fewer mistakes, above all where there is noise. It needs 8 processor cores and more than 12 GB of memory. Persian does not need it.
+- **Knowledge base:** names, terms and usual sayings of your organization make captions and texts more exact. Add them under **Settings** > **Captions and text** > **Knowledge base**, and let the program collect more from corrections and recordings: it judges by itself what helps, keeps that and drops the rest. Nothing has to be approved. The summary uses the same names and terms: what was misheard is put right in the points, while the exact text stays as it was heard. **Learning and effect** shows what was learned and how much it helps; everything can be saved to a file with its history and brought in again.
+- **Settings:** **Settings** > **Captions and text** > **Text of recordings**. Turn it off, or let only owners read it. All of it runs on your server, after the meetings, unless you set up an online service.
+- **Text without a recording:** only the words are kept, with names and times; no sound and no picture. Allow it under **Settings** > **Recording** > **Record meetings**. A host then presses **Keep the text** in the meeting, or it starts by itself in every meeting; a host can turn it off for one meeting. The sign at the top tells everyone. It needs the live captions, and a sentence that a person did not see announced is not kept.
+- **Online service** (optional, off at first): **Settings** > **Captions and text** > **Online service** lets a service on the internet, or a program of your own, write the summary (it gets the text) or the text (it gets the sound). Enter address and key and press **Save and test**: only what the service can do may be switched on. What is sent leaves your server with the names; the notice in the meeting says so. When the service fails, your server does the work itself. In the archive, one press writes the summary of a single meeting again, there or on your server. How to connect a program of your own: [ONLINE-SERVICE.md](ONLINE-SERVICE.md).
+- **Your own view:** the film does not depend on your screen. In the meeting everybody chooses under **Layout** whether the speaker is large, all are the same size, or somebody stays large.
+- **Space:** a recording stops by itself before the disk is full; the meeting goes on. Recordings are not part of the backups: download what you want to keep.
+
+Check the law on recording people before you turn it on.
+
+### Past meetings and who was here
+
+Two pages answer who was there and when. **People** > **Who was here**: every sign-in and every visit to a meeting, with date and time, how long, address, device and how it ended. **Meetings** > **Past meetings**: title, day, start, end, recording and minutes; press a meeting to see its people from when to when. Search, choose days, export. An address in brackets is the WAF or proxy the person came through. Kept for one year; what was said or written is not in it.
+
+### The server
+
+**Monitoring** shows how things are, **Settings** says how the server works, **Maintenance** looks after it. On a phone the three stand under **Manage**.
+
+| Monitoring | What it is for |
+|---|---|
+| Overview | State of the server at a glance; charts of load, people, network and quality; what most likely lowered quality; values with export; reports by email |
+| Troubleshooter | Problems by importance, with cause and solution; location of the server; ports; **One person**: what went wrong for a single account or guest, step by step; solved problems; repairs done; switches for self-repair and warnings |
+| Events | A summary first, then all events with search, filters and export; addresses people come from; the audit log. Lines that belong together stand together, technical ones only with **Technical lines too**. Recent days are searched at once, older ones go to a small archive, the oldest are deleted: you set the times. **Log system** sends every event to the log system of your organization (syslog, SIEM) as well |
+
+| Settings | What it is for |
+|---|---|
+| Network | Address, certificate, proxy, ports. Usual values are folded under **Customize** |
+| Meeting rules | How many meetings and people, meeting time and extension, invitations and calendar, observation |
+| Picture and sound | **Picture and line:** one page with a switch, the effect and the price of everything that keeps the picture good; pictures per page, effects, what the server takes over, bandwidth, resources, and whether people may switch off their speaker |
+| Studio picture | **Settings** > **Picture and sound** > **Server help**. On at first: for every meeting, and administrators have nothing to choose. When the owner switches it off, each meeting gets its own switch (when planning it, and among the rules in the meeting), which is on until somebody turns it off. For no studio picture anywhere choose **Every device itself** on the same page |
+| Recording | Recording, film and where it is kept, how long recordings stay, work in progress |
+| Captions and text | Live captions, text and summary of recordings, knowledge base, models, online service |
+| Chat and apps | Chats, files and their limits, text of voice messages; installing the apps; settings of the phone app |
+| Appearance | Name, logo and icon of your organization, on the picture in meetings, at the top of the sign-in page and in the tab of the browser: size, height, the web address that a press opens, and where they are shown. **Captions and titles** sets place, size, color, font and background of the captions and of your name and logo, and can make the plain background of a logo transparent. Also: whether administrators may change them; colors; languages; the standard layout and its lock |
+
+| Maintenance | What it is for |
+|---|---|
+| Updates | New versions are found and downloaded by themselves. You are told, and can install at once; otherwise it happens at midnight when nobody is in a meeting. Each of the three steps can be changed |
+| Storage | What uses the disk, when it will be full, a second disk, backups, how long things are kept; **Save and bring in**: settings, people, groups, words, planned meetings and logs in one locked file |
+| Notifications | Email rules, mail server, password reset by email; invitations: notices, emails, reminders, how early the room opens |
+| Quick setup | Hardware found, what was set for it, what you can add; a few questions set up everything |
+| Connection guides | Network setup for each situation, with your server's values |
+| Command line | The Linux command line of the server, for owners: press **Open**, enter your password (and the code of two-step sign-in), and it opens in the page. It stays open, also while you look at other pages or the phone puts the app away, until you press **Close**, sign out, or do not type for 12 hours; keep a lock on the phone. **▲** and **▼** bring back earlier commands. **Safety** sets shorter times, or switches it off ([Installation guide](INSTALL.md#commands)) |
+| License | Days left, key or file ([License guide](LICENSE-GUIDE.md)) |
+
+Each setting shows a suggestion and the risk of another choice.
+
+## If something goes wrong
+
+| Problem | Solution |
+|---|---|
+| "Your browser is too old" | Update Chrome, Edge, Firefox or Safari as the page says. Needed: Windows 10 or later, a Mac or iPhone with Safari 15 or later, Android 10 or later for the app |
+| Others cannot see or hear you | Allow the camera and microphone in the browser, and close other programs that use them |
+| The phone does not ring, or messages come late | Open **Account** > **This phone** and press the button beside each point that is not in order, then **Test calls and messages**. On Samsung, add the app to “Never sleeping apps”. On iPhone open the app from the Home Screen |
+| The Android app says the certificate is not trusted | The app then shows whose certificate it is and asks once. Ask your administrator before you accept. With a certificate of a known authority the question does not appear |
+| The code of the authenticator app is refused | Set the phone's clock to automatic and enter the newest code, or use a backup code |
+| Android does not install the new app version | Apps before 3.11 were signed differently: remove the old app once, then install the new one and sign in again. Nothing is lost on the server |
+| Poor picture | Move closer to the Wi-Fi, or turn your camera off to keep the sound smooth |
+| The connection keeps breaking | Try another network and tell your administrator |
+| "… s behind" at the top | Your line is too full: turn off other downloads, the picture becomes smaller by itself |
+| Somebody has trouble and you do not know why | For owners: **Monitoring** > **Troubleshooter** > **One person** |
+| "Too many attempts" | The password was wrong several times. Try again later |
+| Forgotten password | Press **Forgot password?** on the sign-in page. If it is missing or your address is not confirmed, ask an admin for a new password |
+| "License needed" | The owner has to enter a license |
+
+---
+FUBS Meet 5.3.5

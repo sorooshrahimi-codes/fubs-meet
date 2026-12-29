@@ -1,0 +1,647 @@
+{
+ "5.3.5": {
+  "en": [
+   "Servers without internet: the license is renewed every six months with a code. The license page shows it one month before; you enter it on a phone and bring the file back. The server itself never connects",
+   "The license recognizes the server by several parts, so one replaced part (network card, disk or processor) never matters",
+   "The menu of administrators and the sign-in page show the organization the license was made for; the sign-in page can be switched off under Maintenance → License",
+   "A page with the history of all versions stands beside the program"
+  ],
+  "fr": [
+   "Serveurs sans internet : la licence est renouvelée tous les six mois avec un code. La page de licence l'affiche un mois avant ; vous le saisissez sur un téléphone et rapportez le fichier. Le serveur lui-même ne se connecte jamais",
+   "La licence reconnaît le serveur à plusieurs éléments : une seule pièce remplacée (carte réseau, disque ou processeur) n'a donc aucune conséquence",
+   "Le menu des administrateurs et la page de connexion affichent l'organisation titulaire de la licence ; sur la page de connexion, cela se désactive dans Maintenance → Licence",
+   "Une page avec l'historique de toutes les versions accompagne le programme"
+  ],
+  "fa": [
+   "سرور بدون اینترنت: لایسنس هر شش ماه با یک کد تمدید می‌شود. صفحهٔ لایسنس کد را از یک ماه قبل نشان می‌دهد؛ آن را با گوشی وارد می‌کنید و فایل را به سرور می‌آورید. خود سرور هیچ‌وقت وصل نمی‌شود",
+   "لایسنس سرور را از روی چند قطعه می‌شناسد؛ پس عوض شدن یک قطعه (کارت شبکه، دیسک یا پردازنده) هیچ اثری ندارد",
+   "منوی مدیران و صفحهٔ ورود نام سازمان دارندهٔ لایسنس را نشان می‌دهند؛ نمایش در صفحهٔ ورود از «نگهداری ← لایسنس» خاموش می‌شود",
+   "صفحه‌ای با تاریخچهٔ همهٔ نسخه‌ها کنار برنامه آمده است"
+  ]
+ },
+ "5.3.4": {
+  "en": [
+   "Important for privacy: when a device cannot run the chosen background, the room now stays hidden in every case, also when the effect fails in the middle of a meeting or the camera is switched off and on",
+   "The server takes over a background that fails on your device, within a few seconds and without switching your camera off; if it cannot, the camera goes off and the program says why",
+   "Strong phones that stay cool can now send Full HD when somebody watches them large; when the phone gets warm the picture becomes smaller by itself",
+   "Ending several meetings one after the other no longer makes the server's help pause"
+  ],
+  "fr": [
+   "Important pour la vie privée : quand un appareil ne peut pas exécuter l'arrière-plan choisi, la pièce reste maintenant cachée dans tous les cas, même si l'effet s'arrête en pleine réunion ou si la caméra est coupée puis rallumée",
+   "Le serveur prend en charge un arrière-plan qui échoue sur votre appareil, en quelques secondes et sans couper votre caméra ; s'il ne le peut pas, la caméra s'éteint et le programme dit pourquoi",
+   "Les téléphones puissants qui restent frais peuvent maintenant envoyer du Full HD quand quelqu'un les regarde en grand ; si le téléphone chauffe, l'image devient plus petite d'elle-même",
+   "Terminer plusieurs réunions de suite ne met plus l'aide du serveur en pause"
+  ],
+  "fa": [
+   "مهم برای حریم خصوصی: وقتی دستگاهی نتواند پس‌زمینهٔ انتخاب‌شده را اجرا کند، اتاق حالا در همهٔ حالت‌ها پنهان می‌ماند؛ حتی اگر افکت وسط جلسه از کار بیفتد یا دوربین خاموش و روشن شود",
+   "پس‌زمینه‌ای که روی دستگاه شما اجرا نشود را سرور در چند ثانیه بر عهده می‌گیرد، بی‌آنکه دوربین خاموش شود؛ اگر نتواند، دوربین خاموش می‌شود و برنامه دلیلش را می‌گوید",
+   "گوشی‌های قوی که خنک مانده‌اند، وقتی کسی تصویرشان را بزرگ می‌بیند، حالا می‌توانند Full HD بفرستند؛ اگر گوشی گرم شود تصویر خودش کوچک‌تر می‌شود",
+   "تمام کردن چند جلسه پشت سر هم دیگر کمک سرور را متوقف نمی‌کند"
+  ]
+ },
+ "5.3.3": {
+  "en": [
+   "On a good line, the balanced setting holds the size of the picture longer on strong phones and computers",
+   "If your device cannot run the background effect itself, the server can take it over (completed in 5.3.4)",
+   "When the server has room to spare, it takes the background effect even for strong phones, so your phone stays cooler and everyone's picture looks the same"
+  ],
+  "fr": [
+   "Sur une bonne ligne, le réglage équilibré garde plus longtemps la taille de l'image sur les téléphones et ordinateurs puissants",
+   "Si votre appareil ne peut pas exécuter l'effet d'arrière-plan lui-même, le serveur peut le prendre en charge (complété en 5.3.4)",
+   "Quand le serveur a de la marge, il prend en charge l'effet d'arrière-plan même pour les téléphones puissants, pour que votre téléphone reste plus frais et que chaque image se ressemble"
+  ],
+  "fa": [
+   "روی خط خوب، حالت «متعادل» اندازهٔ تصویر را روی گوشی‌ها و رایانه‌های قوی بیشتر حفظ می‌کند",
+   "اگر دستگاهتان نتواند افکت پس‌زمینه را خودش اجرا کند، سرور می‌تواند آن را بر عهده بگیرد (در ۵.۳.۴ کامل شد)",
+   "وقتی سرور جا دارد، افکت پس‌زمینه را حتی برای گوشی‌های قوی هم بر عهده می‌گیرد تا گوشی خنک‌تر بماند و تصویر همه یک‌جور باشد"
+  ]
+ },
+ "5.3.2": {
+  "en": [
+   "On Android a new version installs with one tap again, from the phone's own download instead of the browser; you stay signed in",
+   "For owners: a new command, sudo fubs-meet repair, puts the program's files back if any are damaged, without touching accounts, data or settings",
+   "Smaller fixes and groundwork for the versions to come"
+  ],
+  "fr": [
+   "Sur Android, une nouvelle version s'installe de nouveau en un seul geste, depuis le téléchargement du téléphone au lieu du navigateur ; vous restez connecté",
+   "Pour les propriétaires : une nouvelle commande, sudo fubs-meet repair, remet en place les fichiers du programme s'ils sont endommagés, sans toucher aux comptes, aux données ni aux réglages",
+   "Petites corrections et préparation des versions à venir"
+  ],
+  "fa": [
+   "روی اندروید نسخهٔ تازه دوباره با یک لمس نصب می‌شود، از دانلودِ خودِ گوشی به‌جای مرورگر؛ وارد مانده‌اید",
+   "برای مالکان: دستور تازهٔ sudo fubs-meet repair فایل‌های برنامه را اگر خراب شده باشند سر جایشان برمی‌گرداند، بی‌آنکه به حساب‌ها، داده‌ها و تنظیمات دست بزند",
+   "اصلاح‌های کوچک و زمینه‌چینی برای نسخه‌های بعد"
+  ]
+ },
+ "5.3.1": {
+  "en": [
+   "In front of a window the picture no longer goes bright and dark when you turn your head; the light of the room stays as it is",
+   "On a good line Full HD comes in the first half minute, and a picture that grows is clear at once",
+   "See at a glance who is there: green is online, orange is busy or in a meeting; say with one press that you are busy",
+   "The command line stays open until you close it, brings back earlier commands, and copies text with a few clear keys",
+   "Every page has been checked from right to left and from left to right, on phones and computers"
+  ],
+  "fr": [
+   "Devant une fenêtre, l’image ne s’éclaircit et ne s’assombrit plus quand vous tournez la tête ; la lumière de la pièce reste stable",
+   "Sur une bonne ligne, le Full HD arrive dans la première demi-minute, et une image qui grandit est nette aussitôt",
+   "Voyez d’un coup d’œil qui est là : vert, en ligne ; orange, occupé ou en réunion ; un geste suffit pour vous dire occupé",
+   "La ligne de commande reste ouverte jusqu’à ce que vous la fermiez, rappelle les commandes précédentes et copie le texte avec quelques touches claires",
+   "Chaque page a été vérifiée de droite à gauche et de gauche à droite, sur téléphone et ordinateur"
+  ],
+  "fa": [
+   "جلوی پنجره، تصویر دیگر با چرخاندن سر روشن و تاریک نمی‌شود و نور اتاق ثابت می‌ماند",
+   "روی خط خوب، Full HD در همان نیم‌دقیقهٔ اول می‌آید و تصویری که بزرگ می‌شود از همان لحظه واضح است",
+   "با یک نگاه می‌بینید چه کسی حاضر است: سبز یعنی آنلاین، نارنجی یعنی مشغول یا در جلسه؛ با یک لمس هم می‌گویید مشغولید",
+   "خط فرمان تا وقتی نبندیدش باز می‌ماند، فرمان‌های قبلی را برمی‌گرداند و با چند دکمهٔ روشن متن را کپی می‌کند",
+   "همهٔ صفحه‌ها در هر دو جهت راست‌به‌چپ و چپ‌به‌راست، روی گوشی و رایانه بررسی شد"
+  ]
+ },
+ "5.3.0": {
+  "en": [
+   "Your picture stays steady: it no longer keeps jumping up and down in quality, and after a weak moment it returns to a clear picture sooner",
+   "When the internet suddenly narrows, your camera steps down one size at a time instead of straight to a tiny picture, so the others keep seeing you",
+   "One set of rules now looks after the picture on every phone, tablet and computer, which makes meetings calmer and prepares the next steps (cooler phones, the server carrying more of the work)"
+  ],
+  "fr": [
+   "La qualité de votre image reste stable : elle ne monte et ne descend plus sans cesse, et après un moment de faiblesse, l'image redevient nette plus vite",
+   "Quand le débit chute d'un coup, l'image de votre caméra diminue d'un cran à la fois au lieu de devenir tout de suite minuscule, et les autres continuent de vous voir",
+   "Un seul jeu de règles gère désormais l'image sur chaque téléphone, tablette et ordinateur, ce qui rend les réunions plus régulières et prépare la suite (téléphones qui chauffent moins, serveur qui prend en charge une plus grande part du travail)"
+  ],
+  "fa": [
+   "کیفیت تصویر شما پایدار می‌ماند: دیگر مدام بالا و پایین نمی‌رود و بعد از یک لحظه افت، زودتر دوباره واضح می‌شود",
+   "وقتی سرعت اینترنت ناگهان کم می‌شود، اندازهٔ تصویر شما پله‌پله کوچک می‌شود، نه یک‌باره خیلی ریز، و دیگران همچنان شما را می‌بینند",
+   "کیفیت تصویر حالا روی همهٔ گوشی‌ها، تبلت‌ها و رایانه‌ها با یک روش مشترک تنظیم می‌شود؛ جلسه‌ها یکنواخت‌ترند و زمینهٔ قدم‌های بعدی فراهم شده است (گوشی خنک‌تر، انجام بخش بیشتری از کار روی سرور)"
+  ]
+ },
+ "5.2.4": {
+  "en": [
+   "Profiles with a picture and a display name, shown in contacts, chats, calls and meetings",
+   "Your organization decides the fields, for example staff number, national ID, mobile or address: who sees each one, who changes it and whether it must be filled in",
+   "Forward one or many messages, with their files, to several people and groups at once; answer by pulling a message sideways"
+  ],
+  "fr": [
+   "Des profils avec photo et nom affiché, visibles dans les contacts, les discussions, les appels et les réunions",
+   "Votre organisation définit les champs, par exemple matricule, numéro d’identité nationale, mobile ou adresse : qui voit chacun, qui le modifie et s’il est obligatoire",
+   "Transférer un ou plusieurs messages, avec leurs fichiers, à plusieurs personnes et groupes à la fois ; répondre en faisant glisser un message de côté"
+  ],
+  "fa": [
+   "پروفایل با عکس و نام نمایشی، که در مخاطبان، چت، تماس و جلسه دیده می‌شود",
+   "سازمان فیلدهای پروفایل را تعیین می‌کند، مثلاً شمارهٔ پرسنلی، کد ملی، موبایل یا نشانی: چه کسی هر کدام را ببیند، چه کسی تغییر دهد و اجباری باشد یا نه",
+   "هدایت یک یا چند پیام، همراه با فایل‌ها، به چند نفر و چند گروه هم‌زمان؛ در گوشی با کشیدن پیام به کنار می‌توانید به آن پاسخ دهید"
+  ]
+ },
+ "5.2.3": {
+  "en": [
+   "Calls and messages surely reach the phone: they wait on the server until the phone has confirmed them, and a dead connection is noticed within seconds",
+   "Account → This phone shows everything that holds back calls and messages, with a button for each, and a real test from the server",
+   "Reply or mark as read in the notification; missed calls are told later; calls can ring on a silent phone too, if you wish"
+  ],
+  "fr": [
+   "Appels et messages arrivent à coup sûr : ils attendent sur le serveur jusqu’à la confirmation du téléphone, et une connexion coupée est détectée en quelques secondes",
+   "Compte → Ce téléphone montre tout ce qui retient appels et messages, avec un bouton pour chaque point, et un vrai test depuis le serveur",
+   "Répondre ou marquer comme lu dans la notification ; appels manqués signalés plus tard ; les appels peuvent aussi sonner sur un téléphone silencieux, si vous le voulez"
+  ],
+  "fa": [
+   "تماس و پیام حتماً به گوشی می‌رسد: تا گوشی دریافت را تأیید نکند روی سرور می‌ماند و دوباره فرستاده می‌شود، و قطع شدن ارتباط ظرف چند ثانیه معلوم می‌شود",
+   "حساب ← این گوشی همهٔ چیزهایی را که جلوی تماس و پیام را می‌گیرد با یک دکمه برای هر کدام نشان می‌دهد، همراه با آزمایش واقعی از سرور",
+   "پاسخ دادن و خوانده‌شده کردن از روی اعلان؛ خبر تماس‌های بی‌پاسخ بعد از وصل شدن؛ و زنگ خوردن روی گوشی بی‌صدا، اگر بخواهید"
+  ]
+ },
+ "5.2.2": {
+  "en": [
+   "Android: the app may no longer install other apps, is called FUBS Meet and is the same file on every server, so that Google Play Protect does not take it for harmful. New versions come through the browser",
+   "A small file for updating without internet: only what changed since your version, beside the whole one",
+   "What is new in every version stands in the program itself, before and after an update",
+   "The security standards the program was checked against stand in the guide, point by point, with what is still open"
+  ],
+  "fr": [
+   "Android : l'application n'a plus le droit d'installer d'autres applications, s'appelle FUBS Meet et reste le même fichier sur chaque serveur, pour que Google Play Protect ne la prenne plus pour nuisible. Les nouvelles versions passent par le navigateur",
+   "Un petit fichier pour mettre à jour sans internet : seulement ce qui a changé depuis votre version, à côté du fichier complet",
+   "Les nouveautés de chaque version figurent dans le programme lui-même, avant et après une mise à jour",
+   "Les normes de sécurité selon lesquelles le programme a été vérifié figurent dans le guide, point par point, avec ce qui reste ouvert"
+  ],
+  "fa": [
+   "اندروید: برنامه دیگر اجازهٔ نصب برنامه‌های دیگر را نمی‌خواهد، نامش FUBS Meet است و روی همهٔ سرورها یک فایل یکسان است تا Google Play Protect آن را مضر نشناسد. نسخهٔ تازه را مرورگر دانلود می‌کند و شما نصب آن را تأیید می‌کنید",
+   "فایل کوچک برای به‌روزرسانی بدون اینترنت: فقط آنچه نسبت به نسخهٔ شما عوض شده، کنار فایل کامل",
+   "تازه‌های هر نسخه داخل خود برنامه دیده می‌شود، پیش از به‌روزرسانی و بعد از آن",
+   "استانداردهای امنیتی‌ای که برنامه با آن‌ها سنجیده شده، بند به بند در راهنما آمده است، همراه با آنچه هنوز باز است"
+  ]
+ },
+ "5.2.1": {
+  "en": [
+   "No domain name needed: one page shows every way to the server, the safest first, with the addresses of your own server",
+   "More names and addresses for a VPN, a second line or the office network",
+   "A new installation finds free ports by itself when another web server is already there",
+   "For closed networks without HTTPS: a way without encryption, off by default, with a clear warning; the programs for Android and Windows work on it too"
+  ],
+  "fr": [
+   "Aucun nom de domaine nécessaire : une page montre tous les accès au serveur, le plus sûr en premier, avec les adresses de votre propre serveur",
+   "D'autres noms et adresses pour un VPN, une seconde ligne ou le réseau du bureau",
+   "Une nouvelle installation trouve d'elle-même des ports libres quand un autre serveur web est déjà là",
+   "Pour les réseaux fermés sans HTTPS : un accès sans chiffrement, désactivé par défaut, avec un avertissement clair ; les programmes Android et Windows y fonctionnent aussi"
+  ],
+  "fa": [
+   "نام دامنه لازم نیست: یک صفحه همهٔ راه‌های رسیدن به سرور را نشان می‌دهد، امن‌ترین اول، با آدرس‌های سرور خودتان",
+   "نام‌ها و آدرس‌های بیشتر برای VPN، خط دوم یا شبکهٔ دفتر",
+   "نصب تازه وقتی وب‌سرور دیگری هست خودش پورت آزاد پیدا می‌کند",
+   "برای شبکه‌های بستهٔ بدون HTTPS: راهی بدون رمزنگاری، در حالت عادی خاموش و با هشدار واضح؛ برنامه‌های اندروید و ویندوز هم روی آن کار می‌کنند"
+  ]
+ },
+ "5.2.0": {
+  "en": [
+   "Everything has one place and one name: a short menu, long boxes became pages, and \"back\" is always where you look for it",
+   "Chats open and send at once, in a calm new look; what does not get through stays and can be sent again",
+   "One voice message at a time, and nothing plays while you record",
+   "Your own speaker can be switched off in the meeting, like microphone and camera",
+   "Signing in fits the smallest phone"
+  ],
+  "fr": [
+   "Chaque chose a une place et un nom : un menu court, les longues fenêtres sont devenues des pages, et « retour » est toujours là où on le cherche",
+   "Les discussions s'ouvrent et les messages partent aussitôt, dans une nouvelle présentation plus sobre ; ce qui ne passe pas reste et peut être renvoyé",
+   "Un message vocal à la fois, et rien n'est lu pendant l'enregistrement",
+   "Votre haut-parleur se coupe pendant la réunion, comme le micro et la caméra",
+   "La page de connexion tient sur le plus petit téléphone"
+  ],
+  "fa": [
+   "هر چیز یک جا و یک نام دارد: منو کوتاه شد، پنجره‌های بلند به صفحه تبدیل شدند و «برگشت» همان‌جاست که انتظارش را دارید",
+   "چت‌ها فوری باز می‌شوند و پیام‌ها فوری فرستاده می‌شوند، با ظاهری تازه و ساده؛ پیامی که نرسد می‌ماند و می‌توان آن را دوباره فرستاد",
+   "هر بار یک پیام صوتی، و هنگام ضبط چیزی پخش نمی‌شود",
+   "بلندگوی خودتان در جلسه مثل میکروفون و دوربین خاموش می‌شود",
+   "صفحهٔ ورود در کوچک‌ترین گوشی جا می‌شود"
+  ]
+ },
+ "5.1.0": {
+  "en": [
+   "Muted before the meeting stays muted inside, for microphone and camera",
+   "On phones the panel is laid out like an app, and coming back leads to the same place with what you had begun",
+   "On Windows a slow camera no longer holds up the entry, and \"back\" is always in sight",
+   "Update from a file with one press: it goes on by itself, also after the page was closed",
+   "The number of people in the room counts everybody once"
+  ],
+  "fr": [
+   "Coupés avant la réunion, le micro et la caméra le restent une fois dans la réunion",
+   "Sur téléphone, le panneau est disposé comme une application, et l'on revient au même endroit avec ce qui était commencé",
+   "Sous Windows, une caméra lente ne retarde plus l'entrée, et « retour » est toujours visible",
+   "Mise à jour depuis un fichier en un clic : elle continue d'elle-même, même si la page est fermée",
+   "Le nombre de personnes dans la salle compte chacun une seule fois"
+  ],
+  "fa": [
+   "میکروفون و دوربینی که پیش از جلسه خاموش شود، داخل جلسه هم خاموش می‌ماند",
+   "پنل روی گوشی مثل یک اپ چیده شده و با برگشتن به برنامه، همان‌جا و همان کار نیمه‌تمام سر جایش است",
+   "در ویندوز دوربین کند دیگر ورود را معطل نمی‌کند و دکمهٔ برگشت همیشه جلوی چشم است",
+   "به‌روزرسانی از فایل با یک دکمه: خودش ادامه می‌دهد، حتی بعد از بستن صفحه",
+   "در شمارش افراد اتاق، هر نفر فقط یک بار حساب می‌شود"
+  ]
+ },
+ "5.0.5": {
+  "en": [
+   "Names and terms of your organization are put right in the summary where they were misheard; one switch turns it off"
+  ],
+  "fr": [
+   "Les noms et les termes de votre organisation sont rectifiés dans le résumé là où ils ont été mal entendus ; un interrupteur permet de le désactiver"
+  ],
+  "fa": [
+   "نام‌ها و اصطلاح‌های سازمان شما که اشتباه شنیده شده‌اند، در خلاصه درست می‌شوند؛ این کار را می‌توان با یک کلید خاموش کرد"
+  ]
+ },
+ "5.0.4": {
+  "en": [
+   "A larger reader for English and French can be added with one press: fewer mistakes in captions and in the text of recordings, above all where there is noise"
+  ],
+  "fr": [
+   "Un modèle de reconnaissance vocale plus grand pour l'anglais et le français s'ajoute d'un clic : moins d'erreurs dans les sous-titres et le texte des enregistrements, surtout en présence de bruit"
+  ],
+  "fa": [
+   "مدل بزرگ‌تر تبدیل گفتار انگلیسی و فرانسه به متن با یک دکمه اضافه می‌شود: اشتباه کمتر در زیرنویس و متن ضبط‌ها، به‌ویژه جایی که سروصدا هست"
+  ]
+ },
+ "5.0.3": {
+  "en": [
+   "Live captions are put right while somebody is still speaking: far fewer wrong words on the picture, in Persian, English and French"
+  ],
+  "fr": [
+   "Les sous-titres en direct sont corrigés pendant que la personne parle encore : bien moins de mots faux sur l'image, en persan, en anglais et en français"
+  ],
+  "fa": [
+   "زیرنویس زنده همان موقع که گوینده حرف می‌زند اصلاح می‌شود: کلمه‌های اشتباه روی تصویر خیلی کمتر شده است، در فارسی، انگلیسی و فرانسه"
+  ]
+ },
+ "5.0.2": {
+  "en": [
+   "Events also go to the log system of your organization (syslog), if you wish",
+   "Sign-ins of your organization can be limited to those with a second step",
+   "Switched off for a meeting, the studio picture stops for every device",
+   "Security: the server now trusts only the well-known certificate authorities"
+  ],
+  "fr": [
+   "Les événements vont aussi vers le système de journaux de votre organisation (syslog), si vous le souhaitez",
+   "Les connexions avec les comptes de votre organisation peuvent être limitées aux personnes qui ont une seconde étape",
+   "Désactivée pour une réunion, l'image studio s'arrête pour tous les appareils",
+   "Sécurité : le serveur ne fait plus confiance qu'aux autorités de certification reconnues"
+  ],
+  "fa": [
+   "رویدادها، اگر بخواهید، به سامانهٔ لاگ سازمان شما (syslog) هم می‌روند",
+   "ورود با حساب سازمان را می‌توان به کسانی محدود کرد که ورود دومرحله‌ای دارند",
+   "وقتی تصویر استودیویی برای یک جلسه خاموش شود، روی همهٔ دستگاه‌ها خاموش می‌شود",
+   "امنیت: سرور فقط به مراجع گواهی شناخته‌شده اعتماد می‌کند"
+  ]
+ },
+ "5.0.1": {
+  "en": [
+   "Summaries in English and French find far more of what was decided",
+   "Persian stays as it was"
+  ],
+  "fr": [
+   "Les résumés en anglais et en français retrouvent bien plus de ce qui a été décidé",
+   "Le persan reste inchangé"
+  ],
+  "fa": [
+   "خلاصه‌های انگلیسی و فرانسه تصمیم‌های خیلی بیشتری را پیدا می‌کنند",
+   "فارسی تغییری نکرده است"
+  ]
+ },
+ "5.0.0": {
+  "en": [
+   "Live captions, text, summary and minutes in English and French as well",
+   "The whole program in French, for screens, emails and apps",
+   "One place for each account, sign-in with the accounts of your organization, updates from a file"
+  ],
+  "fr": [
+   "Sous-titres en direct, texte, résumé et compte rendu aussi en anglais et en français",
+   "Tout le programme en français : écrans, e-mails et applications",
+   "Un seul endroit par compte, connexion avec les comptes de votre organisation, mises à jour depuis un fichier"
+  ],
+  "fa": [
+   "زیرنویس زنده، متن، خلاصه و صورت‌جلسه، حالا به انگلیسی و فرانسه هم",
+   "کل برنامه به فرانسه: صفحه‌ها، ایمیل‌ها و برنامه‌ها",
+   "هر حساب در یک جا، ورود با حساب‌های سازمان، به‌روزرسانی از فایل"
+  ]
+ },
+ "4.9.2": {
+  "en": [
+   "Exit the apps for Android and Windows without signing out",
+   "A cross on every box on phones, and a raised hand everybody sees",
+   "Logo and icon without their plain white surround"
+  ],
+  "fr": [
+   "Quitter les applications Android et Windows sans se déconnecter",
+   "Une croix sur chaque fenêtre des téléphones, et une main levée que tout le monde voit",
+   "Logo et icône sans leur fond blanc"
+  ],
+  "fa": [
+   "خروج از برنامهٔ اندروید و ویندوز بدون خروج از حساب",
+   "دکمهٔ بستن روی همهٔ پنجره‌ها در گوشی، و دست بلندشده‌ای که همه می‌بینند",
+   "لوگو و آیکون بدون زمینهٔ سفید دورشان"
+  ]
+ },
+ "4.9.1": {
+  "en": [
+   "The voices never stop: each one is looked after every second",
+   "Camera and microphone come back after another app was in front",
+   "A line that breaks twice is back in seconds"
+  ],
+  "fr": [
+   "Les voix ne s'arrêtent plus : chacune est surveillée chaque seconde",
+   "Caméra et micro reviennent après une autre application",
+   "Une ligne coupée deux fois revient en quelques secondes"
+  ],
+  "fa": [
+   "صدا قطع نمی‌ماند: صدای هر نفر در هر ثانیه بررسی می‌شود",
+   "دوربین و میکروفون بعد از باز شدن برنامهٔ دیگر برمی‌گردند",
+   "اگر اینترنت دو بار پشت سر هم قطع شود، ارتباط ظرف چند ثانیه برمی‌گردد"
+  ]
+ },
+ "4.9.0": {
+  "en": [
+   "One finished picture for each viewer",
+   "Every camera shown whole",
+   "Updates only with the maker's signature",
+   "A question before ending, removing or leaving"
+  ],
+  "fr": [
+   "Une seule image prête pour chaque spectateur",
+   "Chaque caméra montrée en entier",
+   "Mises à jour seulement avec la signature de l'éditeur",
+   "Une question avant de terminer, d'exclure ou de quitter"
+  ],
+  "fa": [
+   "یک تصویر آماده برای هر بیننده",
+   "تصویر هر دوربین کامل",
+   "به‌روزرسانی فقط با امضای سازنده",
+   "پرسش پیش از پایان جلسه، بیرون کردن افراد و خروج"
+  ]
+ },
+ "4.8.0": {
+  "en": [
+   "Studio picture on the server",
+   "Two simple layouts that fill the page",
+   "Names at marks and question pins on shared screens"
+  ],
+  "fr": [
+   "Image de studio sur le serveur",
+   "Deux dispositions simples qui remplissent la page",
+   "Noms à côté des marques et questions épinglées sur les écrans partagés"
+  ],
+  "fa": [
+   "تصویر استودیویی روی سرور",
+   "دو چیدمان ساده که صفحه را پر می‌کنند",
+   "نام کنار نشانه‌ها و سؤال سنجاق‌شده در اشتراک صفحه"
+  ]
+ },
+ "4.7.0": {
+  "en": [
+   "Phones stay cool",
+   "Links open in the app",
+   "Your own look for captions and titles"
+  ],
+  "fr": [
+   "Les téléphones chauffent moins",
+   "Les liens s'ouvrent dans l'application",
+   "Vos propres styles pour les sous-titres et les titres"
+  ],
+  "fa": [
+   "گوشی خنک می‌ماند",
+   "لینک در برنامه باز می‌شود",
+   "ظاهر دلخواه زیرنویس و عنوان"
+  ]
+ },
+ "4.6.0": {
+  "en": [
+   "Sound and picture where only web pages get through",
+   "History of people and meetings",
+   "Real visitor addresses behind a WAF"
+  ],
+  "fr": [
+   "Son et image là où seules les pages web passent",
+   "Historique des personnes et des réunions",
+   "Adresses réelles des visiteurs derrière un WAF"
+  ],
+  "fa": [
+   "صدا و تصویر در شبکه‌ای که فقط صفحه‌های وب در آن باز می‌شود",
+   "تاریخچهٔ افراد و جلسه‌ها",
+   "آدرس واقعی بازدیدکننده پشت WAF"
+  ]
+ },
+ "4.5.0": {
+  "en": [
+   "Calendar and invitations",
+   "Voice messages become text",
+   "Photos and films in the chat"
+  ],
+  "fr": [
+   "Calendrier et invitations",
+   "Les messages vocaux deviennent du texte",
+   "Photos et films dans la messagerie"
+  ],
+  "fa": [
+   "تقویم و دعوت",
+   "تبدیل پیام صوتی به متن",
+   "عکس و فیلم در چت"
+  ]
+ },
+ "4.4.0": {
+  "en": [
+   "Indoors, outdoors and crowds are noticed",
+   "Roles of your own",
+   "Updates in three steps, never during a meeting"
+  ],
+  "fr": [
+   "Intérieur, extérieur et foule reconnus",
+   "Vos propres rôles",
+   "Mises à jour en trois étapes, jamais pendant une réunion"
+  ],
+  "fa": [
+   "تشخیص فضای بسته، باز و شلوغ",
+   "نقش‌های دلخواه",
+   "به‌روزرسانی در سه مرحله، هرگز وسط جلسه"
+  ]
+ },
+ "4.3.0": {
+  "en": [
+   "Weak lines carry one picture that fits",
+   "The server uses its whole disk on one press"
+  ],
+  "fr": [
+   "Une ligne faible porte une seule image à sa taille",
+   "Le serveur utilise tout son disque en un clic"
+  ],
+  "fa": [
+   "با اینترنت ضعیف، یک تصویر متناسب با سرعت آن فرستاده می‌شود",
+   "سرور با یک دکمه از همهٔ دیسک استفاده می‌کند"
+  ]
+ },
+ "4.2.0": {
+  "en": [
+   "The line is measured before the meeting",
+   "Devices with different formats understand each other",
+   "Program for Windows"
+  ],
+  "fr": [
+   "La ligne est mesurée avant la réunion",
+   "Les appareils aux formats différents se comprennent",
+   "Programme pour Windows"
+  ],
+  "fa": [
+   "سرعت اینترنت پیش از جلسه اندازه گرفته می‌شود",
+   "دستگاه‌ها با فرمت‌های مختلف با هم کار می‌کنند",
+   "برنامهٔ ویندوز"
+  ]
+ },
+ "4.1.0": {
+  "en": [
+   "Messenger with groups and files",
+   "Groups, rights and two-step sign-in",
+   "Films and minutes of recordings",
+   "Up to 1440p on good lines"
+  ],
+  "fr": [
+   "Messagerie avec groupes et fichiers",
+   "Groupes, droits et connexion en deux étapes",
+   "Films et comptes rendus des enregistrements",
+   "Jusqu'à 1440p sur de bonnes lignes"
+  ],
+  "fa": [
+   "پیام‌رسان با گروه و فایل",
+   "گروه‌ها، دسترسی‌ها و ورود دومرحله‌ای",
+   "فیلم و صورت‌جلسهٔ ضبط‌ها",
+   "تا 1440p با اینترنت خوب"
+  ]
+ },
+ "4.0.0": {
+  "en": [
+   "Voices around the speaker turned down",
+   "Reading version of a meeting's text"
+  ],
+  "fr": [
+   "Voix autour de l'orateur atténuées",
+   "Version de lecture du texte d'une réunion"
+  ],
+  "fa": [
+   "کم شدن صداهای اطراف گوینده",
+   "نسخهٔ خواندنی متن جلسه"
+  ]
+ },
+ "3.12.0": {
+  "en": [
+   "Text and summary of recordings",
+   "Small pictures made larger with clear edges"
+  ],
+  "fr": [
+   "Texte et résumé des enregistrements",
+   "Petites images agrandies avec des contours nets"
+  ],
+  "fa": [
+   "متن و خلاصهٔ ضبط‌ها",
+   "بزرگ کردن تصویر کوچک با لبه‌های واضح"
+  ]
+ },
+ "3.11.0": {
+  "en": [
+   "Live captions in Persian",
+   "Recording and archive",
+   "Android app with calls on the lock screen"
+  ],
+  "fr": [
+   "Sous-titres en direct en persan",
+   "Enregistrement et archives",
+   "Application Android avec appels sur l'écran verrouillé"
+  ],
+  "fa": [
+   "زیرنویس زندهٔ فارسی",
+   "ضبط و بایگانی",
+   "برنامهٔ اندروید با تماس روی صفحهٔ قفل"
+  ]
+ },
+ "3.10.0": {
+  "en": [
+   "The server helps weak devices"
+  ],
+  "fr": [
+   "Le serveur aide les appareils faibles"
+  ],
+  "fa": [
+   "کمک سرور به دستگاه ضعیف"
+  ]
+ },
+ "3.9.0": {
+  "en": [
+   "Noise removal, background and light",
+   "A hand raised by gesture"
+  ],
+  "fr": [
+   "Suppression du bruit, arrière-plan et lumière",
+   "Lever la main par un geste"
+  ],
+  "fa": [
+   "حذف سروصدا، پس‌زمینه و نور",
+   "بالا بردن دست با حرکت"
+  ]
+ },
+ "3.8.0": {
+  "en": [
+   "One upload budget for the organization",
+   "More economical video formats"
+  ],
+  "fr": [
+   "Un budget de débit pour toute l'organisation",
+   "Des formats vidéo plus économes"
+  ],
+  "fa": [
+   "یک سقف آپلود برای کل سازمان",
+   "فرمت‌های کم‌حجم‌تر ویدیو"
+  ]
+ },
+ "3.7.0": {
+  "en": [
+   "Troubleshooter that names the cause",
+   "Quick setup from the hardware found"
+  ],
+  "fr": [
+   "Un dépannage qui nomme la cause",
+   "Réglage rapide selon le matériel trouvé"
+  ],
+  "fa": [
+   "عیب‌یابی که علت را می‌گوید",
+   "راه‌اندازی سریع بر پایهٔ سخت‌افزار"
+  ]
+ },
+ "3.6.0": {
+  "en": [
+   "New panel with search",
+   "English and Persian",
+   "History charts"
+  ],
+  "fr": [
+   "Nouveau panneau avec recherche",
+   "Anglais et persan",
+   "Courbes de l'historique"
+  ],
+  "fa": [
+   "پنل تازه با جستجو",
+   "انگلیسی و فارسی",
+   "نمودارهای تاریخچه"
+  ]
+ },
+ "3.5.0": {
+  "en": [
+   "Email and password reset"
+  ],
+  "fr": [
+   "E-mail et réinitialisation du mot de passe"
+  ],
+  "fa": [
+   "ایمیل و بازیابی رمز"
+  ]
+ },
+ "3.1.0": {
+  "en": [
+   "Meetings, calls, accounts and roles on your own server"
+  ],
+  "fr": [
+   "Réunions, appels, comptes et rôles sur votre propre serveur"
+  ],
+  "fa": [
+   "جلسه، تماس، حساب و نقش روی سرور خودتان"
+  ]
+ }
+}
