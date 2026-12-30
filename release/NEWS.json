@@ -1,4 +1,30 @@
 {
+ "5.5.2": {
+  "en": [
+   "Fubsy knows the whole program now: ask in your own words and get the steps for your role, with the page one press away. What it does not know, the owner can teach it",
+   "Dana, your assistant for contents: ask one question over all your chats, files, recordings, minutes and tasks. The answer comes with the places it rests on, and when nothing is sure, Dana says so",
+   "Summary and Listen stand directly under long messages, documents, scans and pictures with text; guides and What is new can be listened to as well",
+   "Write by speaking: press the microphone in the field and speak Persian, English or French; the words appear while you speak. The sound goes only to your own server and is stored nowhere",
+   "Reading aloud says far more words right: ezafe, dates, times, words with two readings, everyday Persian. A word is read wrongly? Press the pencil while listening; the owner accepts the right way with one press",
+   "The voice sounds cleaner and flows naturally, with breaths in long sentences and the melody of questions; owners can change both and listen before saving"
+  ],
+  "fr": [
+   "Fubsy connaît désormais tout le programme : demandez avec vos mots et recevez les étapes selon votre rôle, la page à un appui. Ce qu’il ne sait pas, le propriétaire peut le lui apprendre",
+   "Dana, votre assistante pour les contenus : une seule question sur toutes vos discussions, vos fichiers, enregistrements, comptes rendus et tâches. La réponse vient avec les endroits sur lesquels elle repose, et quand rien n’est sûr, Dana le dit",
+   "Résumé et Écouter se trouvent directement sous les longs messages, documents, scans et images avec du texte ; les guides et les nouveautés peuvent aussi être écoutés",
+   "Écrire en parlant : appuyez sur le microphone dans le champ et parlez persan, anglais ou français ; les mots apparaissent pendant que vous parlez. Le son ne va qu’à votre propre serveur et n’est enregistré nulle part",
+   "La lecture à voix haute prononce bien plus de mots correctement : liaisons du persan, dates, heures, mots à deux lectures, persan de tous les jours. Un mot est mal lu ? Appuyez sur le crayon pendant l’écoute ; le propriétaire l’accepte d’un appui",
+   "La voix est plus nette et son débit naturel, avec respirations dans les longues phrases et ton de question ; les propriétaires règlent les deux et écoutent avant d’enregistrer"
+  ],
+  "fa": [
+   "فابسی حالا همهٔ برنامه را می‌شناسد: با زبان خودتان بپرسید و مراحل را بر اساس نقش خودتان بگیرید؛ صفحه با یک لمس باز می‌شود. چیزی را که نمی‌داند، مالک می‌تواند یادش بدهد",
+   "دانا، دستیار محتوا: یک سؤال دربارهٔ همهٔ گفتگوها، فایل‌ها، ضبط‌ها، صورت‌جلسه‌ها و کارهایتان بپرسید. جواب همراه جاهایی می‌آید که از آن‌ها گرفته شده، و وقتی جواب مطمئنی نیست، دانا همین را می‌گوید",
+   "خلاصه و گوش دادن مستقیم زیر پیام‌های بلند، سندها، اسکن‌ها و تصویرهای نوشته‌دار؛ به راهنماها و تازه‌ها هم می‌شود گوش داد",
+   "نوشتن با گفتار: میکروفون داخل کادر را بزنید و فارسی، انگلیسی یا فرانسوی صحبت کنید؛ واژه‌ها هم‌زمان ظاهر می‌شوند. صدا فقط به سرور خودتان می‌رود و هیچ‌جا ذخیره نمی‌شود",
+   "خواندن با صدا واژه‌های خیلی بیشتری را درست می‌گوید: کسرهٔ اضافه، تاریخ، ساعت، واژه‌های دوخوانشی و فارسی روزمره. واژه‌ای اشتباه خوانده شد؟ هنگام گوش دادن مداد را بزنید؛ مالک با یک لمس می‌پذیرد",
+   "صدا تمیزتر و روان‌تر شده است، با مکث نفس در جمله‌های بلند و آهنگ پرسش؛ مالک می‌تواند هر دو را تغییر دهد و پیش از ذخیره گوش بدهد"
+  ]
+ },
  "5.5.1": {
   "en": [
    "Repaired: in 5.5.0 the text of a recording could stop while it was being made",

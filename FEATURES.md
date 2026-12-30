@@ -16,7 +16,9 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 
 - **Calendar and invitations:** Persian, Gregorian or both; invite people and whole groups, who hear of it in every program and by email, answer with one press, are reminded, and may wait in the room before the start. Everybody's meetings stand in Google, Outlook or Apple Calendar too, their other calendars here, and who plans sees when the invited are busy, never why
 - **Repeated meetings, agenda and minutes:** every day, week or month with one invitation; an agenda whose subject and time stand at the top; decisions written down in the meeting; minutes that make themselves and are confirmed by who was there; the next meeting begins with what is still open
-- **Reading aloud:** Persian messages, texts of files, summaries, minutes and texts of recordings can be listened to; the server reads by itself with a natural voice, says numbers, dates and amounts in words and stores nothing; a voice as a separate download, speed and a list for names in the panel
+- **Reading aloud:** Persian messages, texts of files, summaries, minutes and texts of recordings can be listened to; the server reads by itself with a natural voice, says numbers, dates and amounts in words and stores nothing; a voice as a separate download, speed, cleaning of the sound, a natural flow with breaths and a list for names in the panel; listeners report a word that is read wrongly, the owner accepts it with one press
+- **Summary on the spot:** long messages, documents, scans and pictures with writing get their main points at one press, written by the language model on the server and kept for the whole chat; each point is compared with the text it comes from
+- **Write by speaking:** in chats, minutes, tasks, the search and questions; Persian, English and French, words while you speak, with the names and terms of the organization; the sound goes to your own server only and is stored nowhere
 - **One search for everything:** messages, texts of files, voice messages, recordings, meetings, minutes and tasks, by words and by meaning, in Persian, English and French and from one to the other; it opens the very place and shows only what a person may open; all on the server itself
 - Scheduled meetings with an invitation link, optional password and waiting room
 - Guests join from the link, without an account
@@ -91,7 +93,8 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 | **Knowledge base** | Names, terms and usual sayings of your organization, learned by itself from corrections and recordings: the program keeps what helps and drops the rest; a page shows the effect, and everything can be saved with its history |
 | **Memory of a running meeting** | Who said what, pages of shared screens and papers held up to a camera with their text, dates, amounts, decisions and tasks, on one line of time while the meeting goes on. Ask by word, name or minute; "What did I miss?". Off at first; a sign tells everybody; to the archive or deleted at the end |
 | **Assistant for contents** | Ask about the running meeting, a recording or a chat in your own words: the places at once, then a short answer with who said it and when. Only from what the asking person may see; on this server alone; nothing is kept. An answer that is not sure says so |
-| **Fubsy, the guide** | Ask how something works, in everyday words; it explains and opens the page |
+| **Fubsy, the guide** | Ask how something works, in everyday words of three languages; it answers in steps for your role, says what is switched off and whom to ask, goes on with "and for a group?", and opens the page. What it does not know is shown to the owner without names, who writes the answer for everybody |
+| **Dana, assistant for contents** | One question in your own words over everything you may open: chats, files, recordings, minutes, meetings and tasks, or over one running meeting, one recording, one chat. An answer with its places at once: who, when, where. It understands people and times, "how many times", "the last time", "what did I promise", and follow-up questions. Only from what the asking person may see; on this server alone; questions are not kept. When nothing answers it for sure, it says so |
 | **Text and summary of recordings** | After the meeting, Persian, English or French speech becomes text with names and times, beside the player: search it, click to hear the place, save or print it. A reading version puts it into tidy paragraphs; the exact text stays one choice away. Decisions, tasks and open questions are picked out, each with a link to what was said. Made on your server at low priority; only people whose notice said so are written down. |
 | **Only what was said, without picture and sound** | Only the words of a meeting are kept, with names and times: no sound, no picture; off at first, announced to everyone |
 | **Rate the summaries** | Right, incomplete or wrong beside each point, stars for the whole; the owner sees how good the summaries are |
@@ -141,4 +144,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 5.5.1
+FUBS Meet 5.5.2

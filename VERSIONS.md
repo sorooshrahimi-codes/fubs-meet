@@ -2,7 +2,16 @@
 
 What each version brought, the newest first. The newest version is the one offered for download; every server updates to it from any earlier one.
 
-## 5.5.1 · 2026-12-31 · newest
+## 5.5.2 · 2026-12-31 · newest
+
+- Fubsy knows the whole program now: ask in your own words and get the steps for your role, with the page one press away. What it does not know, the owner can teach it
+- Dana, your assistant for contents: ask one question over all your chats, files, recordings, minutes and tasks. The answer comes with the places it rests on, and when nothing is sure, Dana says so
+- Summary and Listen stand directly under long messages, documents, scans and pictures with text; guides and What is new can be listened to as well
+- Write by speaking: press the microphone in the field and speak Persian, English or French; the words appear while you speak. The sound goes only to your own server and is stored nowhere
+- Reading aloud says far more words right: ezafe, dates, times, words with two readings, everyday Persian. A word is read wrongly? Press the pencil while listening; the owner accepts the right way with one press
+- The voice sounds cleaner and flows naturally, with breaths in long sentences and the melody of questions; owners can change both and listen before saving
+
+## 5.5.1 · 2026-12-31
 
 - Repaired: in 5.5.0 the text of a recording could stop while it was being made
 - Should the program on the server ever have a fault, the owner updates or goes back right on the page that waits, without the server's command line
@@ -352,4 +361,4 @@ What each version brought, the newest first. The newest version is the one offer
 
 
 ---
-FUBS Meet 5.5.1
+FUBS Meet 5.5.2
