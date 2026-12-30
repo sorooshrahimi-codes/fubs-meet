@@ -2,7 +2,15 @@
 
 What each version brought, the newest first. The newest version is the one offered for download; every server updates to it from any earlier one.
 
-## 5.4.0 · 2026-12-30 · newest
+## 5.4.1 · 2026-12-30 · newest
+
+- Memory of a running meeting: who said what and when, on one line of time, for everybody in it. Off at first
+- Pages of a shared screen and papers held up to a camera are kept as pictures and read, so you find them by their words
+- Whoever was not listening presses "What did I miss?", or asks in their own words, and lands at the right minute
+- Dates, amounts, decisions, tasks and questions are marked by themselves; anybody can mark a moment as important
+- The owner decides whether text and pages go to the archive or are deleted when the meeting ends, and what people who come later see. A sign tells everybody
+
+## 5.4.0 · 2026-12-30
 
 - Writing in pictures, photos, scans and documents of a chat is read on your own server, in Persian, English and French
 - The search of the chats finds words in messages, files and voice messages, shows the place and leads there
@@ -293,4 +301,4 @@ What each version brought, the newest first. The newest version is the one offer
 
 
 ---
-FUBS Meet 5.4.0
+FUBS Meet 5.4.1

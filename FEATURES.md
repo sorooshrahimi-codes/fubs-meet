@@ -83,6 +83,7 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 | **One small film** | After the meeting the server makes one film of about 60 to 140 MB per hour: whoever speaks is large, the others small beside, with captions that can be switched on and off. A page shows the progress, the time left and the speed |
 | **Minutes** | A finished sheet with people, subjects, decisions, tasks and open questions, to correct, save as a Word file or print |
 | **Knowledge base** | Names, terms and usual sayings of your organization, learned by itself from corrections and recordings: the program keeps what helps and drops the rest; a page shows the effect, and everything can be saved with its history |
+| **Memory of a running meeting** | Who said what, pages of shared screens and papers held up to a camera with their text, dates, amounts, decisions and tasks, on one line of time while the meeting goes on. Ask by word, name or minute; "What did I miss?". Off at first; a sign tells everybody; to the archive or deleted at the end |
 | **Text and summary of recordings** | After the meeting, Persian, English or French speech becomes text with names and times, beside the player: search it, click to hear the place, save or print it. A reading version puts it into tidy paragraphs; the exact text stays one choice away. Decisions, tasks and open questions are picked out, each with a link to what was said. Made on your server at low priority; only people whose notice said so are written down. |
 | **Only what was said, without picture and sound** | Only the words of a meeting are kept, with names and times: no sound, no picture; off at first, announced to everyone |
 | **Rate the summaries** | Right, incomplete or wrong beside each point, stars for the whole; the owner sees how good the summaries are |
@@ -132,4 +133,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 5.4.0
+FUBS Meet 5.4.1

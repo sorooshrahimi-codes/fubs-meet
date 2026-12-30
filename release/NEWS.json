@@ -1,4 +1,27 @@
 {
+ "5.4.1": {
+  "en": [
+   "Memory of a running meeting: who said what and when, on one line of time, for everybody in it. Off at first",
+   "Pages of a shared screen and papers held up to a camera are kept as pictures and read, so you find them by their words",
+   "Whoever was not listening presses \"What did I miss?\", or asks in their own words, and lands at the right minute",
+   "Dates, amounts, decisions, tasks and questions are marked by themselves; anybody can mark a moment as important",
+   "The owner decides whether text and pages go to the archive or are deleted when the meeting ends, and what people who come later see. A sign tells everybody"
+  ],
+  "fr": [
+   "Mémoire d'une réunion en cours : qui a dit quoi et quand, sur une ligne du temps, pour tous les participants. Désactivée au départ",
+   "Les pages d'un écran partagé et les papiers montrés à une caméra sont gardés en image et lus : on les retrouve par leurs mots",
+   "Qui n'écoutait pas appuie sur « Qu'ai-je manqué ? », ou demande avec ses propres mots, et arrive à la bonne minute",
+   "Dates, montants, décisions, tâches et questions sont signalés d'eux-mêmes ; chacun peut marquer un moment comme important",
+   "Le propriétaire décide si le texte et les pages vont aux archives ou sont supprimés à la fin, et ce que voient ceux qui arrivent plus tard. Un signe avertit tout le monde"
+  ],
+  "fa": [
+   "حافظهٔ جلسهٔ در حال اجرا: چه کسی چه گفت و کی، روی یک خط زمان، برای همهٔ حاضران. از اول خاموش است",
+   "از صفحه‌های به‌اشتراک‌گذاشته‌شده و برگه‌هایی که جلوی دوربین می‌گیرند عکس می‌ماند و متنشان خوانده می‌شود تا با واژه پیدا شوند",
+   "کسی که حواسش نبود «چه چیزی را از دست دادم؟» را می‌زند یا با زبان خودش می‌پرسد و به همان دقیقه می‌رسد",
+   "تاریخ، مبلغ، تصمیم، کار و پرسش خودکار علامت می‌خورد؛ هر کس هم می‌تواند یک لحظه را مهم علامت بزند",
+   "مالک تعیین می‌کند متن و صفحه‌ها بعد از جلسه به آرشیو بروند یا حذف شوند، و کسی که دیرتر می‌آید چه ببیند. یک علامت به همه خبر می‌دهد"
+  ]
+ },
  "5.4.0": {
   "en": [
    "Writing in pictures, photos, scans and documents of a chat is read on your own server, in Persian, English and French",
