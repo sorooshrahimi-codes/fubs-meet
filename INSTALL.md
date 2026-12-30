@@ -260,11 +260,11 @@ python3 -m zipfile -e main.zip . && cd fubs-meet-main/release
 ```
 
 ```bash
-cat fubs-meet-5.4.4-amd64.tar.gz.part[0-9]* > fubs-meet-5.4.4-amd64.tar.gz
+cat fubs-meet-5.4.5-amd64.tar.gz.part[0-9]* > fubs-meet-5.4.5-amd64.tar.gz
 ```
 
 ```bash
-sudo bash install.sh --image fubs-meet-5.4.4-amd64.tar.gz
+sudo bash install.sh --image fubs-meet-5.4.5-amd64.tar.gz
 ```
 
 Nobody can change the file on the way: the server checks the signature of the maker and every part before it uses anything.
@@ -331,4 +331,4 @@ Send the server's ID to your vendor and import the license file you receive, als
 - [ ] Test meeting held
 
 ---
-FUBS Meet 5.4.4
+FUBS Meet 5.4.5

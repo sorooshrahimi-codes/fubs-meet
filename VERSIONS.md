@@ -2,7 +2,15 @@
 
 What each version brought, the newest first. The newest version is the one offered for download; every server updates to it from any earlier one.
 
-## 5.4.4 · 2026-12-30 · newest
+## 5.4.5 · 2026-12-30 · newest
+
+- Reading aloud in Persian: messages, texts of files, summaries, minutes and texts of recordings get a button Listen
+- The server reads by itself with a natural voice; numbers, dates, amounts and foreign words are said the way people say them
+- Pause, go on, 1.5 and 2 times the speed; the line at the top stays while you do something else
+- The voice is a download of its own (110 MB) that the owner adds with one press, with the speed of the voice and a list of how names are said
+- Nothing that is read is stored or leaves the server, and meetings always come first
+
+## 5.4.4 · 2026-12-30
 
 - Meetings repeat: every day, week or month, on days you choose, by the Persian or the Gregorian calendar, with an end or without one
 - People are invited to a series once and answer once; one day can be changed alone, or that day and all later ones
@@ -327,4 +335,4 @@ What each version brought, the newest first. The newest version is the one offer
 
 
 ---
-FUBS Meet 5.4.4
+FUBS Meet 5.4.5

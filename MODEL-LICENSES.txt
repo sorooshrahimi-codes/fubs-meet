@@ -22,6 +22,31 @@ Text reader 1 (encoder.int8.onnx, decoder.int8.onnx, joiner.int8.onnx, tokens.tx
   Changes: exported to ONNX and stored with 8 bits by the makers of sherpa-onnx; the server fetches these files unchanged from
   https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8
 
+Persian voice 1 (voice.onnx, letters-a.onnx, letters-b.onnx): reads texts aloud, on the server itself.
+
+voice.onnx
+  Persian VITS TTS, created by Ali Fathi (https://github.com/alifthi)
+  https://huggingface.co/alifthi/persian-TTS (revision 6187d7638c4f22ec8b1ab79a07f7f369ffd94661)
+  Licence: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/legalcode
+  Changes: none to the contents, only the name of the file. One of its seven speakers is used.
+  Trained, as its maker states, with: Mana-TTS and GPTInformal-Persian (Mahta Fetrat, CC0 1.0), FLEURS (Conneau et al., Google, CC BY 4.0),
+  Persian-Speech-Dataset (Seyed Ali, MIT); begun from a base model of Piper (Rhasspy, MIT) trained with LibriTTS-R
+  (Zen et al., Koizumi et al., CC BY 4.0).
+
+letters-a.onnx, letters-b.onnx
+  Persian G2P tiny by mehdi-hf, https://huggingface.co/mehdi-hf/persian-g2p-tiny (revision 3f6994c82e52628fe948102a7009d281fc9aa99d)
+  Licence: MIT. Trained with HomoRich-G2P-Persian (Mahta Fetrat).
+  Changes: exported to ONNX in two parts.
+
+  MIT License: Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
+  files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge,
+  publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+  subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial
+  portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+  THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+  HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+  IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
 FUBS Meet is not made or endorsed by the makers of these files. The full text below belongs to the first two of them.
 
 ----------------------------------------------------------------------------------------------------

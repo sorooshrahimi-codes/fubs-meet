@@ -73,6 +73,7 @@ Open **Chats**. Press a colleague to write to them, or make a group.
 - **Call somebody with @:** write `@` and choose the name. The person gets a notice, and the message becomes a **task** for them. A day in the sentence, like "until Thursday", becomes its day; the button above the field sets another one. In a group its administrators may do this; under the name of the group they can allow it to all members. A colleague who is not in the group joins it and sees it from this message on.
 - **Tasks:** the entry **Tasks** in the menu lists what others asked of you, what you asked of them, and what is done. Press a task to go to its message. You can also note something for yourself there.
 - **On the day a task is due** you get one notice in the morning.
+- **Listen to texts:** when the owner has added the voice, open the menu of a Persian message and press **Listen**. The same button stands beside the text of a file, a summary, minutes and the text of a recording. A line at the top shows how far it is; there you pause, change the speed or stop. English and French texts are not read yet. Owners add the voice under **Settings** > **Chat and apps** > **Reading aloud**: one press on **Download to the server**. The same page has the speed of the voice and a list for names that are read wrongly, for example `Razavi = razavi`. Without internet, copy the three files of the voice into the folder `models/voice-fa` of the data folder; the server checks them at its next start.
 - **Somebody without an account:** if the owner has allowed it, administrators of a group choose **Somebody without an account** after `@`. They get a link to pass on. The guest sees this message and what follows, and may answer in words; the link ends after the days you set, or at once under the name of the group.
 - **Search** finds chats and words in them: in messages, in pictures, scans and documents, and in voice messages whose text was made. Below each find stands the place; a press leads there.
 - **Text of a picture or file:** press **Text** below it. Your server reads Persian, English and French, printed or typed; handwriting is not read. Check names and numbers: **(?)** stands after a number that was not sure. If your own files should not be read, switch it off under **Account** > **Profile**.
@@ -289,4 +290,4 @@ Each setting shows a suggestion and the risk of another choice.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 5.4.4
+FUBS Meet 5.4.5

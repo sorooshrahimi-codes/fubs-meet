@@ -1,4 +1,27 @@
 {
+ "5.4.5": {
+  "en": [
+   "Reading aloud in Persian: messages, texts of files, summaries, minutes and texts of recordings get a button Listen",
+   "The server reads by itself with a natural voice; numbers, dates, amounts and foreign words are said the way people say them",
+   "Pause, go on, 1.5 and 2 times the speed; the line at the top stays while you do something else",
+   "The voice is a download of its own (110 MB) that the owner adds with one press, with the speed of the voice and a list of how names are said",
+   "Nothing that is read is stored or leaves the server, and meetings always come first"
+  ],
+  "fr": [
+   "Lecture à voix haute en persan : messages, textes des fichiers, résumés, comptes rendus et textes des enregistrements reçoivent un bouton Écouter",
+   "Le serveur lit lui-même avec une voix naturelle ; nombres, dates, montants et mots étrangers sont dits comme on les dit",
+   "Pause, reprise, vitesse 1,5 et 2 ; la ligne en haut reste pendant que vous faites autre chose",
+   "La voix est un téléchargement à part (110 Mo) que le propriétaire ajoute d’un appui, avec la vitesse de la voix et une liste de prononciation des noms",
+   "Rien de ce qui est lu n’est enregistré ni ne quitte le serveur, et les réunions passent toujours d’abord"
+  ],
+  "fa": [
+   "خواندن با صدا به فارسی: پیام‌ها، متن فایل‌ها، خلاصه‌ها، صورت‌جلسه‌ها و متن ضبط‌ها دکمهٔ «گوش دادن» دارند",
+   "خود سرور با صدایی طبیعی می‌خواند؛ عدد، تاریخ، مبلغ و واژهٔ خارجی همان‌طور گفته می‌شود که مردم می‌گویند",
+   "مکث، ادامه و سرعت ۱٫۵ و ۲ برابر؛ نوار بالای صفحه می‌ماند تا به کار دیگرتان برسید",
+   "صدا دانلود جداگانه‌ای است (۱۱۰ مگابایت) که مالک با یک دکمه اضافه می‌کند؛ سرعت صدا و فهرست تلفظ نام‌ها هم در اختیار اوست",
+   "چیزی که خوانده می‌شود جایی ذخیره نمی‌شود و از سرور بیرون نمی‌رود، و جلسه‌ها همیشه اولویت دارند"
+  ]
+ },
  "5.4.4": {
   "en": [
    "Meetings repeat: every day, week or month, on days you choose, by the Persian or the Gregorian calendar, with an end or without one",
