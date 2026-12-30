@@ -2,7 +2,15 @@
 
 What each version brought, the newest first. The newest version is the one offered for download; every server updates to it from any earlier one.
 
-## 5.4.1 · 2026-12-30 · newest
+## 5.4.2 · 2026-12-30 · newest
+
+- Ask about a meeting while it runs, a recording or a chat, in your own words: the answer names who said it and when, and leads to the place
+- Answers come only from what you may see yourself. Nothing leaves the server, and nothing of questions and answers is kept
+- An answer that is not sure is not sold as one: it is shown as the closest place
+- "Saturday" or "in two weeks" is written out as a date, Persian or Gregorian, counted from the moment it was said
+- Fubsy, the guide of the program: ask how something works, and the right page opens
+
+## 5.4.1 · 2026-12-30
 
 - Memory of a running meeting: who said what and when, on one line of time, for everybody in it. Off at first
 - Pages of a shared screen and papers held up to a camera are kept as pictures and read, so you find them by their words
@@ -301,4 +309,4 @@ What each version brought, the newest first. The newest version is the one offer
 
 
 ---
-FUBS Meet 5.4.1
+FUBS Meet 5.4.2

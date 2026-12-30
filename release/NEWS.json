@@ -1,4 +1,27 @@
 {
+ "5.4.2": {
+  "en": [
+   "Ask about a meeting while it runs, a recording or a chat, in your own words: the answer names who said it and when, and leads to the place",
+   "Answers come only from what you may see yourself. Nothing leaves the server, and nothing of questions and answers is kept",
+   "An answer that is not sure is not sold as one: it is shown as the closest place",
+   "\"Saturday\" or \"in two weeks\" is written out as a date, Persian or Gregorian, counted from the moment it was said",
+   "Fubsy, the guide of the program: ask how something works, and the right page opens"
+  ],
+  "fr": [
+   "Posez vos questions sur une réunion en cours, un enregistrement ou une discussion, avec vos mots : la réponse dit qui l'a dit et quand, et mène à l'endroit",
+   "Les réponses viennent seulement de ce que vous pouvez voir vous-même. Rien ne quitte le serveur, et rien des questions et réponses n'est conservé",
+   "Une réponse incertaine n'est pas donnée pour sûre : elle est montrée comme l'endroit le plus proche",
+   "« Samedi » ou « dans deux semaines » est écrit en date, persane ou grégorienne, comptée depuis le moment où c'était dit",
+   "Fubsy, le guide du programme : demandez comment faire, et la bonne page s'ouvre"
+  ],
+  "fa": [
+   "دربارهٔ جلسهٔ در حال اجرا، یک ضبط یا یک گفتگو با زبان خودتان بپرسید: جواب می‌گوید چه کسی و کی گفته و شما را همان‌جا می‌برد",
+   "جواب فقط از چیزی می‌آید که خودتان حق دیدنش را دارید. چیزی از سرور بیرون نمی‌رود و از پرسش و پاسخ چیزی نگه داشته نمی‌شود",
+   "جواب نامطمئن به‌جای جواب قطعی داده نمی‌شود؛ فقط به‌عنوان نزدیک‌ترین جا می‌آید",
+   "«شنبه» یا «دو هفته دیگر» به تاریخ شمسی یا میلادی نوشته می‌شود، از لحظه‌ای که گفته شده حساب می‌شود",
+   "فابسی، راهنمای برنامه: بپرسید هر چیز چطور کار می‌کند تا همان صفحه باز شود"
+  ]
+ },
  "5.4.1": {
   "en": [
    "Memory of a running meeting: who said what and when, on one line of time, for everybody in it. Off at first",

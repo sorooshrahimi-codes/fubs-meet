@@ -7,6 +7,14 @@ fubs-summary-writer-1.gguf (in parts: part000, part001 and so on)
   Changes: none to the contents. The file has another name and is cut into parts for the download.
   sha256 of the whole file: 93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b
 
+fubs-answer-writer-1.gguf
+  Purpose: writes the answers of the assistant for contents, on the server itself.
+  Made by: Google DeepMind (Gemma 4 E4B, instruction-tuned, quantization-aware training, Q4_0, GGUF).
+  Licence: Apache License 2.0, full text below. https://ai.google.dev/gemma/docs/gemma_4_license
+  Changes: none to the contents. The file has another name. The server fetches it unchanged from
+  https://huggingface.co/google/gemma-4-E4B-it-qat-q4_0-gguf
+  sha256: 676c35070db6dbe52f93e9c864ee0fba4eddea94b9c875d9cb10daff453fbaee
+
 Text reader 1 (encoder.int8.onnx, decoder.int8.onnx, joiner.int8.onnx, tokens.txt)
   Purpose: writes down longer sentences in English and French, on the server itself.
   Made by: NVIDIA (parakeet-tdt-0.6b-v3), https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
@@ -14,7 +22,7 @@ Text reader 1 (encoder.int8.onnx, decoder.int8.onnx, joiner.int8.onnx, tokens.tx
   Changes: exported to ONNX and stored with 8 bits by the makers of sherpa-onnx; the server fetches these files unchanged from
   https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8
 
-FUBS Meet is not made or endorsed by the makers of these files. The full text below belongs to the first of them.
+FUBS Meet is not made or endorsed by the makers of these files. The full text below belongs to the first two of them.
 
 ----------------------------------------------------------------------------------------------------
 
