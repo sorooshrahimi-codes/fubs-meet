@@ -2,7 +2,15 @@
 
 What each version brought, the newest first. The newest version is the one offered for download; every server updates to it from any earlier one.
 
-## 5.3.7 · 2026-12-30 · newest
+## 5.3.8 · 2026-12-30 · newest
+
+- The owner sees up to six running meetings side by side, with the sound of one. The notice to everybody and the audit log stay as they were
+- Quality of devices: which phones and computers do well, which have a weak line and which get warm, without any names
+- The panel says how many people your server carries, and whether processor, memory or line is the limit
+- The virus scanner of your organization can look at every file of a chat before anybody opens it (ClamAV or ICAP)
+- You see where you are signed in and sign out a single place; an organization can let browsers that nobody uses sign out by themselves; the first password of a new server works for seven days
+
+## 5.3.7 · 2026-12-30
 
 - Your meetings stand in Google, Outlook or Apple Calendar too: each person makes a private address, and the other calendar keeps itself up to date
 - Your other calendars stand beside your meetings here, each in its own color; only you see what is in them
@@ -277,4 +285,4 @@ What each version brought, the newest first. The newest version is the one offer
 
 
 ---
-FUBS Meet 5.3.7
+FUBS Meet 5.3.8

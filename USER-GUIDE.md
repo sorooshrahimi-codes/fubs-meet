@@ -186,6 +186,7 @@ All running meetings on one page. People who need attention come first: waiting,
 - **Record:** press **Record** beside a running meeting: everybody in it sees the sign at once, and only people whose page shows it are recorded. A planned meeting can be recorded from its start: with the round button beside it in the list, or in its form. It begins when two people are there, and any host can stop it.
 - **Remote control:** mute, camera off, remove, make host, lock, limits and end, without entering the meeting.
 - **Observe:** see and hear a group meeting without appearing in the list of participants, also several at once.
+- **Several side by side:** choose up to six meetings and see them on one page, with the sound of the one you press. Each one is recorded in the audit log like a single one.
 - **Notice:** observing is off at first. While it is on, everyone sees a notice at sign-in, before joining and during the meeting. The notice cannot be separated from observing.
 - Direct calls can never be observed.
 - **Record:** each observation and remote action is kept for a year with name, time and length.
@@ -235,6 +236,9 @@ Two pages answer who was there and when. **People** > **Who was here**: every si
 |---|---|
 | Network | Address, certificate, proxy, ports. Usual values are folded under **Customize** |
 | Meeting rules | How many meetings and people, meeting time and extension, invitations and calendar, observation |
+| Quality of devices | **Settings** > **Picture and sound** > **Quality of devices**: by kind of phone and computer, how good the connection is, how large the picture goes out and which devices get warm. No names. **Meeting rules** > **Capacity** says how many people your server carries and what sets the limit |
+| Virus scanner | **Settings** > **Chat and apps** > **Chat & files**. If your organization has a scanner (ClamAV or one with ICAP), enter its address and press **Test the scanner**. From then on it looks at every file before anybody can open it |
+| Unused browsers | **People** > **Signing in**: after how long a browser that nobody uses signs out. Off at first |
 | Picture and sound | **Picture and line:** one page with a switch, the effect and the price of everything that keeps the picture good; pictures per page with a living example for computer, tablet and phone, effects, what the server takes over, bandwidth, resources, and whether people may switch off their speaker |
 | Studio picture | **Settings** > **Picture and sound** > **Server help**. On at first: for every meeting, and administrators have nothing to choose. When the owner switches it off, each meeting gets its own switch (when planning it, and among the rules in the meeting), which is on until somebody turns it off. For no studio picture anywhere choose **Every device itself** on the same page |
 | Recording | Recording, film and where it is kept, how long recordings stay, work in progress |
@@ -274,4 +278,4 @@ Each setting shows a suggestion and the risk of another choice.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 5.3.7
+FUBS Meet 5.3.8

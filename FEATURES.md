@@ -76,6 +76,8 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 | **Allowed addresses** | The owner's and administrators' rights only from chosen addresses, networks and ranges; off at first |
 | **Live view** | All running meetings on one page, each person's connection quality, remote control |
 | **Observation** | Group meetings only, always with a notice to everyone, and every use recorded. Off until the owner turns it on |
+| **Quality of devices** | By kind of phone and computer: connection, picture and warmth, without names; and how many people your server carries |
+| **Virus scanner** | The scanner of your organization looks at every file before anybody can open it (ClamAV or ICAP) |
 | **Recording and archive** | Each person's sound in a file of its own, cameras, shared screens, timeline and chat; play or download. Started by administrators, with a blinking sign for everyone; open to the administrator who started it, the owner and people the owner names, every view recorded, recent ones at hand, older ones in the archive, the oldest deleted, on your schedule. Off until the owner turns it on |
 | **One small film** | After the meeting the server makes one film of about 60 to 140 MB per hour: whoever speaks is large, the others small beside, with captions that can be switched on and off. A page shows the progress, the time left and the speed |
 | **Minutes** | A finished sheet with people, subjects, decisions, tasks and open questions, to correct, save as a Word file or print |
@@ -129,4 +131,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 5.3.7
+FUBS Meet 5.3.8

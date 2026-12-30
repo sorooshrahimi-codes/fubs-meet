@@ -1,4 +1,27 @@
 {
+ "5.3.8": {
+  "en": [
+   "The owner sees up to six running meetings side by side, with the sound of one. The notice to everybody and the audit log stay as they were",
+   "Quality of devices: which phones and computers do well, which have a weak line and which get warm, without any names",
+   "The panel says how many people your server carries, and whether processor, memory or line is the limit",
+   "The virus scanner of your organization can look at every file of a chat before anybody opens it (ClamAV or ICAP)",
+   "You see where you are signed in and sign out a single place; an organization can let browsers that nobody uses sign out by themselves; the first password of a new server works for seven days"
+  ],
+  "fr": [
+   "Le propriétaire voit jusqu'à six réunions en cours côte à côte, avec le son d'une seule. L'avis à tous et le journal d'audit restent inchangés",
+   "Qualité des appareils : quels téléphones et ordinateurs vont bien, lesquels ont une ligne faible et lesquels chauffent, sans aucun nom",
+   "Le panneau dit combien de personnes votre serveur supporte, et si c'est le processeur, la mémoire ou la ligne qui limite",
+   "L'antivirus de votre organisation peut examiner chaque fichier d'une discussion avant qu'on l'ouvre (ClamAV ou ICAP)",
+   "Vous voyez où vous êtes connecté et déconnectez un seul endroit ; une organisation peut faire déconnecter d'eux-mêmes les navigateurs inutilisés ; le premier mot de passe d'un nouveau serveur vaut sept jours"
+  ],
+  "fa": [
+   "مالک تا شش جلسهٔ در حال اجرا را کنار هم می‌بیند، با صدای یکی از آن‌ها. اطلاعیه به همه و ثبت در دفتر رویدادها مثل قبل است",
+   "کیفیت دستگاه‌ها: کدام گوشی‌ها و رایانه‌ها خوب کار می‌کنند، کدام اینترنت ضعیف دارند و کدام گرم می‌شوند، بدون نام افراد",
+   "پنل می‌گوید سرور شما چند نفر را می‌کشد و محدودیت از پردازنده است یا حافظه یا اینترنت",
+   "ویروس‌یاب سازمان شما می‌تواند هر فایل چت را پیش از باز شدن بررسی کند (ClamAV یا ICAP)",
+   "می‌بینید کجاها وارد هستید و از یک جا به‌تنهایی خارج می‌شوید؛ سازمان می‌تواند مرورگرهای بی‌استفاده را خودکار خارج کند؛ رمز اولیهٔ سرور تازه هفت روز اعتبار دارد"
+  ]
+ },
  "5.3.7": {
   "en": [
    "Your meetings stand in Google, Outlook or Apple Calendar too: each person makes a private address, and the other calendar keeps itself up to date",
