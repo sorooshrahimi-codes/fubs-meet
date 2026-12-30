@@ -2,7 +2,13 @@
 
 What each version brought, the newest first. The newest version is the one offered for download; every server updates to it from any earlier one.
 
-## 5.5.0 · 2026-12-30 · newest
+## 5.5.1 · 2026-12-31 · newest
+
+- Repaired: in 5.5.0 the text of a recording could stop while it was being made
+- Should the program on the server ever have a fault, the owner updates or goes back right on the page that waits, without the server's command line
+- The Android app did not change: phones have nothing to update
+
+## 5.5.0 · 2026-12-30
 
 - Repaired: after an update to 5.4.3, 5.4.4 or 5.4.5 the page could stay at “One moment…”. This version puts it right by itself, nothing was lost
 - The Android app keeps itself up to date: allow it once, and new versions come from your own server while you are not using the app. This version still comes the old way, one last time
@@ -346,4 +352,4 @@ What each version brought, the newest first. The newest version is the one offer
 
 
 ---
-FUBS Meet 5.5.0
+FUBS Meet 5.5.1

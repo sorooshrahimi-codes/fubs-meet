@@ -1,4 +1,21 @@
 {
+ "5.5.1": {
+  "en": [
+   "Repaired: in 5.5.0 the text of a recording could stop while it was being made",
+   "Should the program on the server ever have a fault, the owner updates or goes back right on the page that waits, without the server's command line",
+   "The Android app did not change: phones have nothing to update"
+  ],
+  "fr": [
+   "Réparé : dans la version 5.5.0, le texte d’un enregistrement pouvait s’arrêter pendant sa création",
+   "Si le programme du serveur a un défaut, le propriétaire met à jour ou revient en arrière directement sur la page d’attente, sans la ligne de commande du serveur",
+   "L’application Android n’a pas changé : les téléphones n’ont rien à mettre à jour"
+  ],
+  "fa": [
+   "رفع شد: در ۵.۵.۰ ساخت متن یک ضبط ممکن بود وسط کار بایستد",
+   "اگر روزی برنامهٔ سرور ایراد پیدا کند، مالک روی همان صفحهٔ انتظار به‌روزرسانی می‌کند یا به نسخهٔ قبلی برمی‌گردد، بدون نیاز به خط فرمان سرور",
+   "برنامهٔ اندروید تغییری نکرده است: گوشی‌ها چیزی برای به‌روزرسانی ندارند"
+  ]
+ },
  "5.5.0": {
   "en": [
    "Repaired: after an update to 5.4.3, 5.4.4 or 5.4.5 the page could stay at “One moment…”. This version puts it right by itself, nothing was lost",

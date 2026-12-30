@@ -292,4 +292,4 @@ Each setting shows a suggestion and the risk of another choice.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 5.5.0
+FUBS Meet 5.5.1

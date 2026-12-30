@@ -1,14 +1,14 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:e24c6665-180b-4ad6-a2da-e3aae38820d7",
+ "serialNumber": "urn:uuid:b8b9e70b-436b-4bbf-99d8-e3fba3f81bf9",
  "version": 1,
  "metadata": {
-  "timestamp": "2026-12-30T19:57:41.588Z",
+  "timestamp": "2026-12-30T20:36:34.044Z",
   "component": {
    "type": "application",
    "name": "FUBS Meet",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "bom-ref": "fubs-meet"
   }
  },
@@ -196,9 +196,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "app/dist/fx/face.tflite@5.5.0",
+   "bom-ref": "app/dist/fx/face.tflite@5.5.1",
    "name": "app/dist/fx/face.tflite",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -214,9 +214,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "app/dist/fx/gesture.task.br@5.5.0",
+   "bom-ref": "app/dist/fx/gesture.task.br@5.5.1",
    "name": "app/dist/fx/gesture.task.br",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -232,9 +232,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "app/dist/fx/person.tflite@5.5.0",
+   "bom-ref": "app/dist/fx/person.tflite@5.5.1",
    "name": "app/dist/fx/person.tflite",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -250,9 +250,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "app/dist/fx/scene.bin@5.5.0",
+   "bom-ref": "app/dist/fx/scene.bin@5.5.1",
    "name": "app/dist/fx/scene.bin",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -488,9 +488,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "captions-second/model.int8.onnx@5.5.0",
+   "bom-ref": "captions-second/model.int8.onnx@5.5.1",
    "name": "captions-second/model.int8.onnx",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -506,9 +506,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "captions-west/en/live/decoder.int8.onnx@5.5.0",
+   "bom-ref": "captions-west/en/live/decoder.int8.onnx@5.5.1",
    "name": "captions-west/en/live/decoder.int8.onnx",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -524,9 +524,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "captions-west/en/live/encoder.int8.onnx@5.5.0",
+   "bom-ref": "captions-west/en/live/encoder.int8.onnx@5.5.1",
    "name": "captions-west/en/live/encoder.int8.onnx",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -542,9 +542,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "captions-west/en/live/joiner.int8.onnx@5.5.0",
+   "bom-ref": "captions-west/en/live/joiner.int8.onnx@5.5.1",
    "name": "captions-west/en/live/joiner.int8.onnx",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -560,9 +560,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "captions-west/fr/live/decoder.int8.onnx@5.5.0",
+   "bom-ref": "captions-west/fr/live/decoder.int8.onnx@5.5.1",
    "name": "captions-west/fr/live/decoder.int8.onnx",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -578,9 +578,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "captions-west/fr/live/encoder.int8.onnx@5.5.0",
+   "bom-ref": "captions-west/fr/live/encoder.int8.onnx@5.5.1",
    "name": "captions-west/fr/live/encoder.int8.onnx",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -596,9 +596,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "captions-west/fr/live/joiner.int8.onnx@5.5.0",
+   "bom-ref": "captions-west/fr/live/joiner.int8.onnx@5.5.1",
    "name": "captions-west/fr/live/joiner.int8.onnx",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -614,9 +614,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "captions-west/west/decoder.int8.onnx@5.5.0",
+   "bom-ref": "captions-west/west/decoder.int8.onnx@5.5.1",
    "name": "captions-west/west/decoder.int8.onnx",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -632,9 +632,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "captions-west/west/encoder.int8.onnx@5.5.0",
+   "bom-ref": "captions-west/west/encoder.int8.onnx@5.5.1",
    "name": "captions-west/west/encoder.int8.onnx",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -650,9 +650,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "captions/fa/decoder.int8.onnx@5.5.0",
+   "bom-ref": "captions/fa/decoder.int8.onnx@5.5.1",
    "name": "captions/fa/decoder.int8.onnx",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -668,9 +668,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "captions/fa/encoder.int8.onnx@5.5.0",
+   "bom-ref": "captions/fa/encoder.int8.onnx@5.5.1",
    "name": "captions/fa/encoder.int8.onnx",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -686,9 +686,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "captions/fa/joiner.int8.onnx@5.5.0",
+   "bom-ref": "captions/fa/joiner.int8.onnx@5.5.1",
    "name": "captions/fa/joiner.int8.onnx",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -704,9 +704,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "captions/fa/streaming/encoder.int8.onnx@5.5.0",
+   "bom-ref": "captions/fa/streaming/encoder.int8.onnx@5.5.1",
    "name": "captions/fa/streaming/encoder.int8.onnx",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -722,9 +722,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "captions/vad.onnx@5.5.0",
+   "bom-ref": "captions/vad.onnx@5.5.1",
    "name": "captions/vad.onnx",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -5838,9 +5838,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "lens/eng.traineddata@5.5.0",
+   "bom-ref": "lens/eng.traineddata@5.5.1",
    "name": "lens/eng.traineddata",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "licenses": [
     {
      "license": {
@@ -5863,9 +5863,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "lens/fas.traineddata@5.5.0",
+   "bom-ref": "lens/fas.traineddata@5.5.1",
    "name": "lens/fas.traineddata",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "licenses": [
     {
      "license": {
@@ -5888,9 +5888,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "lens/fra.traineddata@5.5.0",
+   "bom-ref": "lens/fra.traineddata@5.5.1",
    "name": "lens/fra.traineddata",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "licenses": [
     {
      "license": {
@@ -7231,9 +7231,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "media/exact.onnx@5.5.0",
+   "bom-ref": "media/exact.onnx@5.5.1",
    "name": "media/exact.onnx",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -7249,9 +7249,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "media/faces.onnx@5.5.0",
+   "bom-ref": "media/faces.onnx@5.5.1",
    "name": "media/faces.onnx",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -7267,9 +7267,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "media/light.onnx@5.5.0",
+   "bom-ref": "media/light.onnx@5.5.1",
    "name": "media/light.onnx",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -7285,9 +7285,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "media/person.onnx@5.5.0",
+   "bom-ref": "media/person.onnx@5.5.1",
    "name": "media/person.onnx",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -7303,9 +7303,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "media/portrait.onnx@5.5.0",
+   "bom-ref": "media/portrait.onnx@5.5.1",
    "name": "media/portrait.onnx",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
@@ -7321,9 +7321,9 @@
   },
   {
    "type": "machine-learning-model",
-   "bom-ref": "media/voice.onnx@5.5.0",
+   "bom-ref": "media/voice.onnx@5.5.1",
    "name": "media/voice.onnx",
-   "version": "5.5.0",
+   "version": "5.5.1",
    "properties": [
     {
      "name": "in",
