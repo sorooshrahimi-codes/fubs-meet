@@ -1,4 +1,33 @@
 {
+ "5.3.6": {
+  "en": [
+   "Important for privacy: with the server's picture improvement on, the room could be seen for a few seconds while the background work went from the server back to a device. It now stays hidden, and a busy device no longer gets the work back and forth",
+   "Windows says why the microphone, the headphones or the camera do not work: not plugged in, switched off, no driver, no permission, or which program holds them",
+   "Online is only who uses a page now; a program that waits for calls in the background no longer shows its person as present",
+   "The owner starts and stops a recording from the page of running meetings, and plans a coming meeting to be recorded from its start",
+   "The page of a recording is clearer: summary, decisions and tasks in cards with names and dates; one press in the list leads to the summary, the minutes or the text; Recordings stands in the menu",
+   "A single film can be made with the captions in the picture, for sending it on",
+   "The panel shows instead of asking: a living example of a meeting while you set the pictures, a board of all services, what happened in plain words, and a troubleshooter that asks, tests, repairs and looks whether it helped"
+  ],
+  "fr": [
+   "Important pour la vie privée : avec l'amélioration de l'image par le serveur, la pièce pouvait être visible quelques secondes quand le travail de l'arrière-plan repassait du serveur à un appareil. Elle reste désormais masquée, et le travail ne fait plus d'allers-retours avec un appareil chargé",
+   "Windows indique pourquoi le micro, le casque ou la caméra ne marchent pas : non branché, désactivé, sans pilote, sans autorisation, ou quel programme les occupe",
+   "N'est en ligne que celui qui utilise une page en ce moment ; un programme qui attend des appels en arrière-plan ne fait plus paraître la personne présente",
+   "Le propriétaire lance et arrête un enregistrement depuis la page des réunions en cours, et prévoit l'enregistrement d'une réunion dès son début",
+   "La page d'un enregistrement est plus claire : résumé, décisions et tâches en fiches avec noms et dates ; un clic dans la liste mène au résumé, au compte rendu ou au texte ; Enregistrements figure dans le menu",
+   "Un film peut être créé avec les sous-titres dans l'image, pour l'envoyer",
+   "Le panneau montre au lieu de demander : un exemple vivant de réunion pendant le réglage des images, un tableau de tous les services, ce qui s'est passé en mots simples, et un dépannage qui demande, teste, répare et vérifie le résultat"
+  ],
+  "fa": [
+   "مهم برای حریم خصوصی: وقتی بهبود تصویر روی سرور روشن بود، هنگام برگشتن کار پس‌زمینه از سرور به دستگاه، اتاق ممکن بود چند ثانیه دیده شود. حالا همیشه پنهان می‌ماند، و این کار دیگر میان سرور و دستگاهِ پرکار رفت و برگشت نمی‌کند",
+   "ویندوز می‌نویسد چرا میکروفن، هدفون یا دوربین کار نمی‌کند: وصل نیست، خاموش است، درایور ندارد، دسترسی بسته است یا کدام برنامه آن را گرفته",
+   "آنلاین فقط کسی است که همین حالا از صفحه استفاده می‌کند؛ برنامه‌ای که در پس‌زمینه منتظر تماس است دیگر کسی را حاضر نشان نمی‌دهد",
+   "مالک از صفحهٔ جلسه‌های در حال اجرا ضبط را شروع و متوقف می‌کند و می‌تواند جلسهٔ آینده را طوری تنظیم کند که از شروع ضبط شود",
+   "صفحهٔ ضبط روشن‌تر شد: خلاصه، تصمیم‌ها و کارها در کارت‌هایی با نام و تاریخ؛ یک کلیک در فهرست به خلاصه، صورت‌جلسه یا متن می‌رسد؛ ضبط‌ها در منو آمده است",
+   "هر فیلم را می‌شود جداگانه با زیرنویس روی تصویر ساخت، برای فرستادن به دیگران",
+   "پنل به‌جای پرسیدن نشان می‌دهد: نمونهٔ زندهٔ جلسه هنگام تنظیم تصویرها، تابلوی همهٔ سرویس‌ها، رویدادها به زبان ساده، و عیب‌یابی که می‌پرسد، تست می‌کند، تعمیر می‌کند و نتیجه را می‌سنجد"
+  ]
+ },
  "5.3.5": {
   "en": [
    "Servers without internet: the license is renewed every six months with a code. The license page shows it one month before; you enter it on a phone and bring the file back. The server itself never connects",

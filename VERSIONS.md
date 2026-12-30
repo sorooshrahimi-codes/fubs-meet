@@ -2,7 +2,17 @@
 
 What each version brought, the newest first. The newest version is the one offered for download; every server updates to it from any earlier one.
 
-## 5.3.5 · 2026-12-29 · newest
+## 5.3.6 · 2026-12-30 · newest
+
+- Important for privacy: with the server's picture improvement on, the room could be seen for a few seconds while the background work went from the server back to a device. It now stays hidden, and a busy device no longer gets the work back and forth
+- Windows says why the microphone, the headphones or the camera do not work: not plugged in, switched off, no driver, no permission, or which program holds them
+- Online is only who uses a page now; a program that waits for calls in the background no longer shows its person as present
+- The owner starts and stops a recording from the page of running meetings, and plans a coming meeting to be recorded from its start
+- The page of a recording is clearer: summary, decisions and tasks in cards with names and dates; one press in the list leads to the summary, the minutes or the text; Recordings stands in the menu
+- A single film can be made with the captions in the picture, for sending it on
+- The panel shows instead of asking: a living example of a meeting while you set the pictures, a board of all services, what happened in plain words, and a troubleshooter that asks, tests, repairs and looks whether it helped
+
+## 5.3.5 · 2026-12-29
 
 - Servers without internet: the license is renewed every six months with a code. The license page shows it one month before; you enter it on a phone and bring the file back. The server itself never connects
 - The license recognizes the server by several parts, so one replaced part (network card, disk or processor) never matters
@@ -260,4 +270,4 @@ What each version brought, the newest first. The newest version is the one offer
 
 
 ---
-FUBS Meet 5.3.5
+FUBS Meet 5.3.6
