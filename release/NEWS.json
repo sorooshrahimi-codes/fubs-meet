@@ -1,4 +1,24 @@
 {
+ "5.3.7": {
+  "en": [
+   "Your meetings stand in Google, Outlook or Apple Calendar too: each person makes a private address, and the other calendar keeps itself up to date",
+   "Your other calendars stand beside your meetings here, each in its own color; only you see what is in them",
+   "Who plans a meeting sees which of the invited are busy, never why, and takes the next time free for all with one press",
+   "The owner decides what other calendars may see and which calendar servers inside the network may be read; without internet, a file does it"
+  ],
+  "fr": [
+   "Vos réunions figurent aussi dans Google, Outlook ou Apple : chacun crée une adresse privée, et l'autre calendrier se tient à jour lui-même",
+   "Vos autres calendriers apparaissent ici à côté de vos réunions, chacun dans sa couleur ; vous seul en voyez le contenu",
+   "Qui prévoit une réunion voit quels invités sont occupés, jamais pourquoi, et prend d'un appui le prochain moment libre pour tous",
+   "Le propriétaire décide de ce que voient les autres calendriers et quels serveurs de calendrier du réseau peuvent être lus ; sans internet, un fichier suffit"
+  ],
+  "fa": [
+   "جلسه‌های شما در تقویم گوگل، اوت‌لوک یا اپل هم دیده می‌شوند: هر کس یک آدرس خصوصی می‌سازد و آن تقویم خودش به‌روز می‌ماند",
+   "تقویم‌های دیگرتان کنار جلسه‌ها در همین برنامه می‌آیند، هر کدام با رنگ خودش؛ محتوایشان را فقط خودتان می‌بینید",
+   "برنامه‌ریز جلسه می‌بیند کدام دعوت‌شده‌ها مشغول‌اند، نه اینکه چرا، و با یک کلیک اولین وقتی را که همه آزادند انتخاب می‌کند",
+   "مالک تعیین می‌کند تقویم‌های دیگر چه ببینند و کدام سرورهای تقویم داخل شبکه خوانده شوند؛ بدون اینترنت، فایل کافی است"
+  ]
+ },
  "5.3.6": {
   "en": [
    "Important for privacy: with the server's picture improvement on, the room could be seen for a few seconds while the background work went from the server back to a device. It now stays hidden, and a busy device no longer gets the work back and forth",

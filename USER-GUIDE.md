@@ -133,6 +133,15 @@ Admins and owners create meetings under **Meetings**:
 - You may come early: the page waits with a clock, and lets you in by itself when the meeting starts.
 - **Remind who has not answered** sends one more notice. **To my own calendar** saves the meeting for Outlook, Google or the calendar of the phone.
 
+### Calendars you use elsewhere
+
+The button beside the calendar, or **Account → Calendars**, opens **Set up calendars**.
+
+- **My meetings in another calendar:** **Make my address** gives you a private address. Google, Outlook and Apple read your meetings from it and stay up to date by themselves; how often they look is up to them, often every few hours. The address is shown once and works like a password. **New address** ends the one before.
+- **My other calendars here:** paste the private address of your calendar, or choose a file. Its events stand in your calendar here in a color of your choice, and only you see them. An address is read again regularly; a file stays as it was.
+- **Who plans a meeting with you** sees when you are busy, never why, and with one press the next time that is free for all. You decide for each calendar whether it counts.
+- The other calendar can read your meetings only when it can reach this server. If your server is closed to the internet, take **To my own calendar** for a single meeting.
+
 | Action | Result |
 |---|---|
 | Close all microphones | Only people you allow can speak |
@@ -265,4 +274,4 @@ Each setting shows a suggestion and the risk of another choice.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 5.3.6
+FUBS Meet 5.3.7

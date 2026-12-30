@@ -2,7 +2,14 @@
 
 What each version brought, the newest first. The newest version is the one offered for download; every server updates to it from any earlier one.
 
-## 5.3.6 · 2026-12-30 · newest
+## 5.3.7 · 2026-12-30 · newest
+
+- Your meetings stand in Google, Outlook or Apple Calendar too: each person makes a private address, and the other calendar keeps itself up to date
+- Your other calendars stand beside your meetings here, each in its own color; only you see what is in them
+- Who plans a meeting sees which of the invited are busy, never why, and takes the next time free for all with one press
+- The owner decides what other calendars may see and which calendar servers inside the network may be read; without internet, a file does it
+
+## 5.3.6 · 2026-12-30
 
 - Important for privacy: with the server's picture improvement on, the room could be seen for a few seconds while the background work went from the server back to a device. It now stays hidden, and a busy device no longer gets the work back and forth
 - Windows says why the microphone, the headphones or the camera do not work: not plugged in, switched off, no driver, no permission, or which program holds them
@@ -270,4 +277,4 @@ What each version brought, the newest first. The newest version is the one offer
 
 
 ---
-FUBS Meet 5.3.6
+FUBS Meet 5.3.7
