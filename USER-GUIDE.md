@@ -84,6 +84,13 @@ Open **Chats**. Press a colleague to write to them, or make a group.
   - As soon as you type or send, it stops. After 40 seconds without a word it stops by itself.
   - What you say goes to your organization's server only and is stored nowhere. In a meeting, mute your microphone there first, or everybody hears you.
   - No microphone or no permission? The program says why and what to do. Owners switch it off under **Settings** > **Captions and text** > **Live captions**.
+- **Talk with Dana or Fubsy:** open one of the two assistants and press **Talk**, then speak Persian, English or French. Your words appear in the field. After a short pause the question is asked by itself, the answer appears, is read aloud when it is Persian, and then the assistant listens again. English and French answers are written only for now.
+  - **Say what you want:** “next” for the next step of a guide, “repeat”, “slower” or “faster”, “open that page”, “stop” to silence the voice, “goodbye” to end. The same words work in all three languages. Everything else counts as a question.
+  - **Interrupt or end:** speak, or press **Stop the voice**. **End**, the Esc key or closing the box ends the conversation and closes the microphone. When the voice stops although nobody spoke, use a headset or switch off **Speaking stops the voice** in the menu of the line.
+  - **Write instead:** type into the field at any time; then nothing is asked until you send it. Press one of your questions to correct it and ask again.
+  - The three dots hold how long it waits after your last word (choose **Patient** when you think while you speak), written answers, the language, and **Copy the conversation**.
+  - What Dana reads can be heard by everybody in the room. The first time you are asked whether to read aloud or to write only. In a meeting mute your microphone first. The sound goes only to your own server and nothing of the conversation is kept.
+  - Owners find the switches under **Settings** > **Captions and text** > **Assistants**, **Spoken conversation**. It needs the models for writing by speaking, and the voice for the reading.
 - **Search everything:** press the search at the top of the page, or Ctrl and K. Besides pages and people it finds messages, texts of files, voice messages, recordings, meetings, minutes and tasks. A press opens the very place: the message, the page of the file, the second of the recording. Below the box you choose one kind only. You find only what you may open. When the owner has added the model for the meaning, the search also finds places that say the same in other words or in another language; "Similar meaning" stands beside them. Owners find switch, model and index under **Settings** > **Chat and apps** > **Search in contents**. Without internet, copy the two files of the model into the folder `models/search` of the data folder; the server checks them at its next start.
 - **Somebody without an account:** if the owner has allowed it, administrators of a group choose **Somebody without an account** after `@`. They get a link to pass on. The guest sees this message and what follows, and may answer in words; the link ends after the days you set, or at once under the name of the group.
 - **Search** finds chats and words in them: in messages, in pictures, scans and documents, and in voice messages whose text was made. Below each find stands the place; a press leads there.
@@ -306,4 +313,4 @@ Each setting shows a suggestion and the risk of another choice.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 5.5.2
+FUBS Meet 5.5.3

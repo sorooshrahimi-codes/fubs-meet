@@ -2,7 +2,13 @@
 
 What each version brought, the newest first. The newest version is the one offered for download; every server updates to it from any earlier one.
 
-## 5.5.2 · 2026-12-31 · newest
+## 5.5.3 · 2026-12-31 · newest
+
+- Talk with Dana and Fubsy: press Talk, speak, and the answer is written and, in Persian, read aloud, step by step
+- Say “next”, “repeat” or “stop”, interrupt by speaking, or type at any time; the conversation stays readable and can be copied
+- Nothing you say is stored; owners switch it on or off and choose how patient it listens
+
+## 5.5.2 · 2026-12-31
 
 - Fubsy knows the whole program now: ask in your own words and get the steps for your role, with the page one press away. What it does not know, the owner can teach it
 - Dana, your assistant for contents: ask one question over all your chats, files, recordings, minutes and tasks. The answer comes with the places it rests on, and when nothing is sure, Dana says so
@@ -361,4 +367,4 @@ What each version brought, the newest first. The newest version is the one offer
 
 
 ---
-FUBS Meet 5.5.2
+FUBS Meet 5.5.3

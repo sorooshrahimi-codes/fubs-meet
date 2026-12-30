@@ -1,4 +1,21 @@
 {
+ "5.5.3": {
+  "en": [
+   "Talk with Dana and Fubsy: press Talk, speak, and the answer is written and, in Persian, read aloud, step by step",
+   "Say “next”, “repeat” or “stop”, interrupt by speaking, or type at any time; the conversation stays readable and can be copied",
+   "Nothing you say is stored; owners switch it on or off and choose how patient it listens"
+  ],
+  "fr": [
+   "Parlez avec Dana et Fubsy : appuyez sur Parler et posez votre question ; la réponse est écrite et, en persan, lue à voix haute, étape par étape",
+   "Dites « suivant », « répète » ou « stop », interrompez en parlant, ou écrivez à tout moment ; la conversation reste lisible et peut être copiée",
+   "Rien de ce que vous dites n’est enregistré ; les propriétaires l’activent ou non et choisissent la patience de l’écoute"
+  ],
+  "fa": [
+   "با دانا و فابسی حرف بزنید: «صحبت» را بزنید و بپرسید؛ جواب نوشته و به فارسی با صدا خوانده می‌شود، قدم‌به‌قدم",
+   "بگویید «بعدی»، «تکرار کن» یا «بسه»، با حرف زدن صدا را قطع کنید یا هر لحظه تایپ کنید؛ گفتگو نوشته می‌ماند و می‌شود کپی‌اش کرد",
+   "چیزی از حرف‌هایتان ذخیره نمی‌شود؛ مالک آن را روشن یا خاموش می‌کند و انتخاب می‌کند چقدر صبورانه گوش بدهد"
+  ]
+ },
  "5.5.2": {
   "en": [
    "Fubsy knows the whole program now: ask in your own words and get the steps for your role, with the page one press away. What it does not know, the owner can teach it",

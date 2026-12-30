@@ -19,6 +19,7 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 - **Reading aloud:** Persian messages, texts of files, summaries, minutes and texts of recordings can be listened to; the server reads by itself with a natural voice, says numbers, dates and amounts in words and stores nothing; a voice as a separate download, speed, cleaning of the sound, a natural flow with breaths and a list for names in the panel; listeners report a word that is read wrongly, the owner accepts it with one press
 - **Summary on the spot:** long messages, documents, scans and pictures with writing get their main points at one press, written by the language model on the server and kept for the whole chat; each point is compared with the text it comes from
 - **Write by speaking:** in chats, minutes, tasks, the search and questions; Persian, English and French, words while you speak, with the names and terms of the organization; the sound goes to your own server only and is stored nowhere
+- **Talk with the assistants:** speak with Dana and Fubsy; the question is asked after a pause, the answer is written and read aloud (Persian), steps one by one, with spoken orders in three languages; speaking stops the voice, writing is possible at any time, nothing is stored
 - **One search for everything:** messages, texts of files, voice messages, recordings, meetings, minutes and tasks, by words and by meaning, in Persian, English and French and from one to the other; it opens the very place and shows only what a person may open; all on the server itself
 - Scheduled meetings with an invitation link, optional password and waiting room
 - Guests join from the link, without an account
@@ -144,4 +145,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 5.5.2
+FUBS Meet 5.5.3
