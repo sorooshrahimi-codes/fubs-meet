@@ -67,4 +67,4 @@ While you work: `{"state": "work", "part": 0.4}`. If it cannot be done: `{"state
 `s` names the sentences a point comes from, so that a click in the archive plays the place. Count the sentences from 1 in the order of their start. Every field of `summary` may be missing.
 
 ---
-FUBS Meet 5.4.2
+FUBS Meet 5.4.3

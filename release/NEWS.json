@@ -1,4 +1,30 @@
 {
+ "5.4.3": {
+  "en": [
+   "Call somebody with \"@\" and their name in a group, in a chat of two or in the chat of a meeting: the message becomes a task for them, and they get a notice",
+   "My tasks: one list of what others asked of you, with who asked, where and until when; what you asked of others, and notes of your own, stand beside it",
+   "A day in the sentence, like \"until Thursday\", becomes the day of the task",
+   "Whoever is not in the group sees it from that message on, nothing older. Somebody called into a meeting gets a notice that leads there",
+   "People without an account can be called into a group by a link that ends by itself: they see the message and what follows, and may answer. Off at first; every visit is written down",
+   "At first only administrators of a group and hosts of a meeting call others; one switch lets everybody"
+  ],
+  "fr": [
+   "Appelez quelqu’un avec « @ » et son nom dans un groupe, à deux ou dans la discussion d’une réunion : le message devient une tâche pour lui, et il reçoit une notification",
+   "Mes tâches : une seule liste de ce que les autres vous ont demandé, avec qui, où et pour quand ; à côté, ce que vous avez demandé et vos propres notes",
+   "Un jour dans la phrase, comme « jusqu’à jeudi », devient l’échéance de la tâche",
+   "Qui n’est pas dans le groupe le voit à partir de ce message, rien de plus ancien. Qui est appelé dans une réunion reçoit une notification qui y mène",
+   "Des personnes sans compte peuvent être appelées dans un groupe par un lien qui expire tout seul : elles voient le message et la suite, et peuvent répondre. Désactivé au départ ; chaque visite est consignée",
+   "Au départ, seuls les administrateurs d’un groupe et les hôtes d’une réunion appellent ; un réglage le permet à tous"
+  ],
+  "fa": [
+   "در گروه، گفتگوی دونفره یا گفتگوی جلسه با «@» و نام کسی صدایش بزنید: پیام برای او یک کار می‌شود و اعلان می‌گیرد",
+   "کارهای من: یک فهرست از هرچه از شما خواسته‌اند، با نام خواهنده، جا و مهلت؛ کنارش هرچه شما از دیگران خواسته‌اید و یادداشت‌های خودتان",
+   "روزی که در جمله باشد، مثل «تا پنجشنبه»، مهلت کار می‌شود",
+   "کسی که عضو گروه نیست از همان پیام به بعد را می‌بیند، نه قدیمی‌ترها را. کسی که به جلسه صدا زده شود اعلانی می‌گیرد که او را به آنجا می‌برد",
+   "کسی را که حساب ندارد می‌شود با پیوندی که خودش تمام می‌شود به گروه صدا زد: پیام و ادامه‌اش را می‌بیند و می‌تواند جواب بدهد. از اول خاموش است و هر ورود ثبت می‌شود",
+   "از اول فقط مدیران گروه و میزبان‌های جلسه صدا می‌زنند؛ با یک کلید همه می‌توانند"
+  ]
+ },
  "5.4.2": {
   "en": [
    "Ask about a meeting while it runs, a recording or a chat, in your own words: the answer names who said it and when, and leads to the place",

@@ -55,6 +55,8 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 - Photos and films taken right in the chat; documents, tables, slides and PDF open in the page
 - **Writing in pictures, scans and documents becomes text** on your own server (Persian, English, French), and the search of the chats leads to the place
 - **Voice messages become text** with one press, long ones with their main points, written by your own server
+- **"@" and a name calls somebody** and makes the message a task for them, with a day; **My tasks** is one list of what was asked, by whom, where and until when
+- **Guests in a group without an account**, by a link that ends by itself: they see only from the message they were called to; off at first, every visit written down
 - Calls straight from the chat; notices on every device
 - Forward one or many messages, with their files, to people and groups at once
 - **Profiles:** picture, display name and the fields your organization needs, each with who sees it, who changes it and whether it is required
@@ -135,4 +137,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 5.4.2
+FUBS Meet 5.4.3

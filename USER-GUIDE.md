@@ -70,6 +70,9 @@ Open **Chats**. Press a colleague to write to them, or make a group.
 - **Forward:** open the menu of a message and press **Forward**, or **Choose several** for up to 50 messages. Pick people and groups; files go along without being sent again, and the message says who wrote it first. On a phone, pull a message sideways to answer it.
 - **Call** from the chat with the voice or video button. Missed calls stand in the chat too.
 - **Groups:** give a name, a picture and choose the people. Whoever made the group can add and remove people.
+- **Call somebody with @:** write `@` and choose the name. The person gets a notice, and the message becomes a **task** for them. A day in the sentence, like "until Thursday", becomes its day; the button above the field sets another one. In a group its administrators may do this; under the name of the group they can allow it to all members. A colleague who is not in the group joins it and sees it from this message on.
+- **Tasks:** the entry **Tasks** in the menu lists what others asked of you, what you asked of them, and what is done. Press a task to go to its message. You can also note something for yourself there.
+- **Somebody without an account:** if the owner has allowed it, administrators of a group choose **Somebody without an account** after `@`. They get a link to pass on. The guest sees this message and what follows, and may answer in words; the link ends after the days you set, or at once under the name of the group.
 - **Search** finds chats and words in them: in messages, in pictures, scans and documents, and in voice messages whose text was made. Below each find stands the place; a press leads there.
 - **Text of a picture or file:** press **Text** below it. Your server reads Persian, English and French, printed or typed; handwriting is not read. Check names and numbers: **(?)** stands after a number that was not sure. If your own files should not be read, switch it off under **Account** > **Profile**.
 - New messages show a notice on all your devices, on phones also when the app is closed.
@@ -106,6 +109,7 @@ Guests need no account. With a waiting room, wait until the host lets you in.
 - **Many people:** up to 16 pictures stand on one page on a computer, 8 on a tablet and 6 on a phone. The arrows below, or a swipe, turn to the next page. The owner can set less.
 - **Speaker:** like microphone and camera, your speaker has a button of its own, before the meeting and in it. Only you stop hearing; nobody else notices. While it is off, a line reminds you when somebody speaks.
 - **Chat:** messages, emoji and files for everyone in the meeting. **Reactions** appear over the picture for everybody. On a phone the hand, reactions, layout, people and chat have a row of their own above the microphone and camera.
+- **Call somebody with @** in the chat of the meeting: hosts may, and all others when a host allows it under **People**. Whoever is not in the meeting gets a notice that leads there; it stays in their tasks when the meeting is over.
 - **Captions** (Persian, English, French): a host switches them on for the whole meeting and chooses the language that is spoken, under **Language of the captions** in the panel. A change takes a few seconds. What is said appears as text over the picture. The panel beside it keeps everything since you joined. A sentence that is put right later changes its color for a moment; the switch above shows what was heard at first. Search the panel, press a name to give that person a name only you see, or save the text. **Show them on my picture** hides them for you only. Everyone sees a notice while captions are on. A computer writes the text, so words can be wrong.
 - **Recording:** while a meeting is recorded, a red bar with a blinking light says so at the top the whole time. It also says when the words are written down as text. You are not asked: by joining you agree, as the page to join says. You are recorded only while your page shows this bar.
 - **Your own small picture:** drag it wherever it is not in the way. The place is remembered. **Layout** > **My own picture** hides it completely; the others go on seeing you.
@@ -281,4 +285,4 @@ Each setting shows a suggestion and the risk of another choice.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 5.4.2
+FUBS Meet 5.4.3

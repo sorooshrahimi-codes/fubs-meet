@@ -2,7 +2,16 @@
 
 What each version brought, the newest first. The newest version is the one offered for download; every server updates to it from any earlier one.
 
-## 5.4.2 · 2026-12-30 · newest
+## 5.4.3 · 2026-12-30 · newest
+
+- Call somebody with "@" and their name in a group, in a chat of two or in the chat of a meeting: the message becomes a task for them, and they get a notice
+- My tasks: one list of what others asked of you, with who asked, where and until when; what you asked of others, and notes of your own, stand beside it
+- A day in the sentence, like "until Thursday", becomes the day of the task
+- Whoever is not in the group sees it from that message on, nothing older. Somebody called into a meeting gets a notice that leads there
+- People without an account can be called into a group by a link that ends by itself: they see the message and what follows, and may answer. Off at first; every visit is written down
+- At first only administrators of a group and hosts of a meeting call others; one switch lets everybody
+
+## 5.4.2 · 2026-12-30
 
 - Ask about a meeting while it runs, a recording or a chat, in your own words: the answer names who said it and when, and leads to the place
 - Answers come only from what you may see yourself. Nothing leaves the server, and nothing of questions and answers is kept
@@ -309,4 +318,4 @@ What each version brought, the newest first. The newest version is the one offer
 
 
 ---
-FUBS Meet 5.4.2
+FUBS Meet 5.4.3
