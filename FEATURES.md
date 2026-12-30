@@ -17,6 +17,7 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 - **Calendar and invitations:** Persian, Gregorian or both; invite people and whole groups, who hear of it in every program and by email, answer with one press, are reminded, and may wait in the room before the start. Everybody's meetings stand in Google, Outlook or Apple Calendar too, their other calendars here, and who plans sees when the invited are busy, never why
 - **Repeated meetings, agenda and minutes:** every day, week or month with one invitation; an agenda whose subject and time stand at the top; decisions written down in the meeting; minutes that make themselves and are confirmed by who was there; the next meeting begins with what is still open
 - **Reading aloud:** Persian messages, texts of files, summaries, minutes and texts of recordings can be listened to; the server reads by itself with a natural voice, says numbers, dates and amounts in words and stores nothing; a voice as a separate download, speed and a list for names in the panel
+- **One search for everything:** messages, texts of files, voice messages, recordings, meetings, minutes and tasks, by words and by meaning, in Persian, English and French and from one to the other; it opens the very place and shows only what a person may open; all on the server itself
 - Scheduled meetings with an invitation link, optional password and waiting room
 - Guests join from the link, without an account
 - Screen sharing with zoom, pointer, pen and highlighter, the name beside every mark, and question pins on the exact place; chat, raised hands and reactions
@@ -55,6 +56,7 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 
 - One-to-one and group chats with files, pictures, voice messages, emoji, reactions, answers and link previews; groups have a picture and pinned messages
 - Photos and films taken right in the chat; documents, tables, slides and PDF open in the page
+- **Every option on the phone too:** the menu of a message opens with the three dots beside it or by holding it
 - **Writing in pictures, scans and documents becomes text** on your own server (Persian, English, French), and the search of the chats leads to the place
 - **Voice messages become text** with one press, long ones with their main points, written by your own server
 - **"@" and a name calls somebody** and makes the message a task for them, with a day; **My tasks** is one list of what was asked, by whom, where and until when
@@ -139,4 +141,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 5.4.5
+FUBS Meet 5.5.0

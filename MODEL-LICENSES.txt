@@ -47,6 +47,15 @@ letters-a.onnx, letters-b.onnx
   HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
   IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
+Search by meaning 1: finds what means the same, on the server itself.
+
+sense.onnx, words.bin
+  multilingual-embedding-small by Horizon-Labs, https://huggingface.co/Horizon-Labs/multilingual-embedding-small
+  (revision 4537dda17aa65ff07d6af46f83ceb327ff329dd4), made from mmBERT-small (Johns Hopkins University CLSP, MIT) with BAAI/bge-m3 (MIT) as teacher.
+  Licence: Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+  Changes: only the pieces of words that Persian, English and French need; 384 numbers instead of 1024 with the same closeness; exported
+  to ONNX and stored with 8 bits.
+
 FUBS Meet is not made or endorsed by the makers of these files. The full text below belongs to the first two of them.
 
 ----------------------------------------------------------------------------------------------------

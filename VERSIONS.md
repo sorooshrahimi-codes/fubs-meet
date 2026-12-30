@@ -2,7 +2,18 @@
 
 What each version brought, the newest first. The newest version is the one offered for download; every server updates to it from any earlier one.
 
-## 5.4.5 · 2026-12-30 · newest
+## 5.5.0 · 2026-12-30 · newest
+
+- Repaired: after an update to 5.4.3, 5.4.4 or 5.4.5 the page could stay at “One moment…”. This version puts it right by itself, nothing was lost
+- The Android app keeps itself up to date: allow it once, and new versions come from your own server while you are not using the app. This version still comes the old way, one last time
+- On phones the three dots beside a message, or a finger held on it, open its menu
+- One search for everything: the box at the top (Ctrl K) also finds messages, texts of files, voice messages, recordings, meetings, minutes and tasks, and opens the very place
+- It understands the meaning: “rent” finds “the owner of the office asks for ten percent more”
+- A question in Persian, English or French also finds texts in the other two
+- Everybody finds only what they may open; choose chats, files, recordings, meetings or tasks with one press
+- It all runs on your own server; the model for the meaning is a download of its own (95 MB) that the owner adds with one press
+
+## 5.4.5 · 2026-12-30
 
 - Reading aloud in Persian: messages, texts of files, summaries, minutes and texts of recordings get a button Listen
 - The server reads by itself with a natural voice; numbers, dates, amounts and foreign words are said the way people say them
@@ -335,4 +346,4 @@ What each version brought, the newest first. The newest version is the one offer
 
 
 ---
-FUBS Meet 5.4.5
+FUBS Meet 5.5.0

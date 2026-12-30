@@ -1,4 +1,36 @@
 {
+ "5.5.0": {
+  "en": [
+   "Repaired: after an update to 5.4.3, 5.4.4 or 5.4.5 the page could stay at “One moment…”. This version puts it right by itself, nothing was lost",
+   "The Android app keeps itself up to date: allow it once, and new versions come from your own server while you are not using the app. This version still comes the old way, one last time",
+   "On phones the three dots beside a message, or a finger held on it, open its menu",
+   "One search for everything: the box at the top (Ctrl K) also finds messages, texts of files, voice messages, recordings, meetings, minutes and tasks, and opens the very place",
+   "It understands the meaning: “rent” finds “the owner of the office asks for ten percent more”",
+   "A question in Persian, English or French also finds texts in the other two",
+   "Everybody finds only what they may open; choose chats, files, recordings, meetings or tasks with one press",
+   "It all runs on your own server; the model for the meaning is a download of its own (95 MB) that the owner adds with one press"
+  ],
+  "fr": [
+   "Réparé : après une mise à jour vers 5.4.3, 5.4.4 ou 5.4.5, la page pouvait rester sur « Un instant… ». Cette version corrige cela d’elle-même, rien n’a été perdu",
+   "L’application Android se tient à jour elle-même : autorisez-la une fois, et les nouvelles versions arrivent de votre propre serveur pendant que vous ne l’utilisez pas. Cette version-ci passe encore une dernière fois par l’ancien chemin",
+   "Sur les téléphones, les trois points à côté d’un message, ou un doigt gardé dessus, ouvrent son menu",
+   "Une seule recherche pour tout : le champ en haut (Ctrl K) trouve aussi messages, textes de fichiers, messages vocaux, enregistrements, réunions, comptes rendus et tâches, et ouvre l’endroit exact",
+   "Elle comprend le sens : « loyer » trouve « le propriétaire du bureau demande dix pour cent de plus »",
+   "Une question en persan, en anglais ou en français trouve aussi les textes dans les deux autres langues",
+   "Chacun ne trouve que ce qu’il peut ouvrir ; discussions, fichiers, enregistrements, réunions ou tâches se choisissent d’un appui",
+   "Tout tourne sur votre propre serveur ; le modèle pour le sens est un téléchargement à part (95 Mo) que le propriétaire ajoute d’un appui"
+  ],
+  "fa": [
+   "رفع شد: بعد از به‌روزرسانی به ۵.۴.۳ تا ۵.۴.۵ صفحه ممکن بود روی «یک لحظه…» بماند. این نسخه خودش آن را درست می‌کند و چیزی از دست نرفته است",
+   "برنامهٔ اندروید خودش را به‌روز نگه می‌دارد: یک بار اجازه بدهید و بعد نسخه‌های تازه وقتی با برنامه کار نمی‌کنید از سرور خودتان می‌آیند. همین نسخه برای آخرین بار از راه قدیمی می‌آید",
+   "در گوشی، سه نقطهٔ کنار پیام یا نگه داشتن انگشت روی آن، منوی پیام را باز می‌کند",
+   "یک جستجو برای همه چیز: جعبهٔ بالای صفحه (Ctrl K) پیام‌ها، متن فایل‌ها، پیام‌های صوتی، ضبط‌ها، جلسه‌ها، صورت‌جلسه‌ها و کارها را هم پیدا می‌کند و همان‌جا را باز می‌کند",
+   "معنی را می‌فهمد: «اجاره» جملهٔ «مالک دفتر ده درصد بیشتر می‌خواهد» را پیدا می‌کند",
+   "پرسش به فارسی، انگلیسی یا فرانسه متن‌های دو زبان دیگر را هم پیدا می‌کند",
+   "هر کس فقط چیزی را پیدا می‌کند که اجازهٔ باز کردنش را دارد؛ چت، فایل، ضبط، جلسه یا کار با یک لمس انتخاب می‌شود",
+   "همه چیز روی سرور خودتان انجام می‌شود؛ مدل معنی دانلود جداگانه‌ای است (۹۵ مگابایت) که مالک با یک دکمه اضافه می‌کند"
+  ]
+ },
  "5.4.5": {
   "en": [
    "Reading aloud in Persian: messages, texts of files, summaries, minutes and texts of recordings get a button Listen",
