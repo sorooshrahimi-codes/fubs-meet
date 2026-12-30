@@ -72,6 +72,7 @@ Open **Chats**. Press a colleague to write to them, or make a group.
 - **Groups:** give a name, a picture and choose the people. Whoever made the group can add and remove people.
 - **Call somebody with @:** write `@` and choose the name. The person gets a notice, and the message becomes a **task** for them. A day in the sentence, like "until Thursday", becomes its day; the button above the field sets another one. In a group its administrators may do this; under the name of the group they can allow it to all members. A colleague who is not in the group joins it and sees it from this message on.
 - **Tasks:** the entry **Tasks** in the menu lists what others asked of you, what you asked of them, and what is done. Press a task to go to its message. You can also note something for yourself there.
+- **On the day a task is due** you get one notice in the morning.
 - **Somebody without an account:** if the owner has allowed it, administrators of a group choose **Somebody without an account** after `@`. They get a link to pass on. The guest sees this message and what follows, and may answer in words; the link ends after the days you set, or at once under the name of the group.
 - **Search** finds chats and words in them: in messages, in pictures, scans and documents, and in voice messages whose text was made. Below each find stands the place; a press leads there.
 - **Text of a picture or file:** press **Text** below it. Your server reads Persian, English and French, printed or typed; handwriting is not read. Check names and numbers: **(?)** stands after a number that was not sure. If your own files should not be read, switch it off under **Account** > **Profile**.
@@ -137,6 +138,9 @@ Admins and owners create meetings under **Meetings**:
 - Invited people are told when the meeting moves or is cancelled, and are reminded before it begins.
 - You may come early: the page waits with a clock, and lets you in by itself when the meeting starts.
 - **Remind who has not answered** sends one more notice. **To my own calendar** saves the meeting for Outlook, Google or the calendar of the phone.
+- **Repeated meetings:** choose under **Repeats** every day, week or month, and when it ends. People are invited once and can give one answer for all days. When you change or cancel a day, you decide whether it is for this day only or for all later ones too.
+- **Agenda:** write the subjects when you plan, one on each line, with minutes at the end if you like: `Budget 10`. In the meeting the subject and the time it still has stand at the top. Hosts open **More** > **Agenda and decisions**, go to the next subject and write down decisions and notes. In a repeated meeting you also see there what was decided last time and which tasks are still open.
+- **Minutes:** after the meeting press it in the calendar, then **Minutes**. Agenda, decisions, tasks and the people who were there are already in it; put it right and press **Send to be confirmed**. Everybody who was there with an account agrees or writes what is not right. If you change the minutes, send them again. **Print or save as PDF** makes a page of them.
 
 ### Calendars you use elsewhere
 
@@ -285,4 +289,4 @@ Each setting shows a suggestion and the risk of another choice.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 5.4.3
+FUBS Meet 5.4.4

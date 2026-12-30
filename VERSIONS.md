@@ -2,7 +2,16 @@
 
 What each version brought, the newest first. The newest version is the one offered for download; every server updates to it from any earlier one.
 
-## 5.4.3 · 2026-12-30 · newest
+## 5.4.4 · 2026-12-30 · newest
+
+- Meetings repeat: every day, week or month, on days you choose, by the Persian or the Gregorian calendar, with an end or without one
+- People are invited to a series once and answer once; one day can be changed alone, or that day and all later ones
+- An agenda with times: everybody sees at the top which subject is on and how long it still has; the host goes on with one press
+- Decisions and notes are written down beside the subject while the meeting runs, and the next meeting shows what was decided and which tasks are still open
+- Minutes grow by themselves from agenda, decisions, tasks and who was there. Everybody who was there agrees or says what is not right; print them or save them as PDF
+- A word in the morning on the day a task is due
+
+## 5.4.3 · 2026-12-30
 
 - Call somebody with "@" and their name in a group, in a chat of two or in the chat of a meeting: the message becomes a task for them, and they get a notice
 - My tasks: one list of what others asked of you, with who asked, where and until when; what you asked of others, and notes of your own, stand beside it
@@ -318,4 +327,4 @@ What each version brought, the newest first. The newest version is the one offer
 
 
 ---
-FUBS Meet 5.4.3
+FUBS Meet 5.4.4

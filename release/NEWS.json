@@ -1,4 +1,30 @@
 {
+ "5.4.4": {
+  "en": [
+   "Meetings repeat: every day, week or month, on days you choose, by the Persian or the Gregorian calendar, with an end or without one",
+   "People are invited to a series once and answer once; one day can be changed alone, or that day and all later ones",
+   "An agenda with times: everybody sees at the top which subject is on and how long it still has; the host goes on with one press",
+   "Decisions and notes are written down beside the subject while the meeting runs, and the next meeting shows what was decided and which tasks are still open",
+   "Minutes grow by themselves from agenda, decisions, tasks and who was there. Everybody who was there agrees or says what is not right; print them or save them as PDF",
+   "A word in the morning on the day a task is due"
+  ],
+  "fr": [
+   "Les réunions se répètent : chaque jour, semaine ou mois, les jours choisis, selon le calendrier persan ou grégorien, avec ou sans fin",
+   "On est invité une seule fois à une série et on répond une seule fois ; un jour se modifie seul, ou avec tous les suivants",
+   "Un ordre du jour avec des durées : chacun voit en haut le sujet en cours et le temps qui lui reste ; l’hôte passe au suivant d’un appui",
+   "Décisions et notes s’écrivent à côté du sujet pendant la réunion, et la réunion suivante montre ce qui a été décidé et les tâches encore ouvertes",
+   "Le compte rendu se forme tout seul : ordre du jour, décisions, tâches, personnes présentes. Chacune l’approuve ou dit ce qui n’est pas exact ; à imprimer ou à enregistrer en PDF",
+   "Un mot le matin, le jour où une tâche arrive à échéance"
+  ],
+  "fa": [
+   "جلسه تکرار می‌شود: هر روز، هفته یا ماه، در روزهایی که انتخاب می‌کنید، با تقویم شمسی یا میلادی، با پایان یا بی‌پایان",
+   "برای جلسهٔ تکراری یک بار دعوت می‌شوید و یک بار پاسخ می‌دهید؛ یک روز را تنها، یا همراه همهٔ روزهای بعد می‌شود تغییر داد",
+   "دستور جلسه با زمان: همه بالای صفحه می‌بینند کدام موضوع در جریان است و چقدر وقت دارد؛ میزبان با یک دکمه سراغ بعدی می‌رود",
+   "تصمیم و یادداشت همان وقت جلسه کنار موضوع نوشته می‌شود و جلسهٔ بعد نشان می‌دهد چه تصمیمی گرفته شده و کدام کار هنوز باز است",
+   "صورت‌جلسه خودش از دستور جلسه، تصمیم‌ها، کارها و حاضران ساخته می‌شود. هر حاضر تأیید می‌کند یا می‌گوید چه چیزی درست نیست؛ چاپ یا ذخیرهٔ PDF هم دارد",
+   "صبح روزی که مهلت یک کار است، خبر می‌گیرید"
+  ]
+ },
  "5.4.3": {
   "en": [
    "Call somebody with \"@\" and their name in a group, in a chat of two or in the chat of a meeting: the message becomes a task for them, and they get a notice",
