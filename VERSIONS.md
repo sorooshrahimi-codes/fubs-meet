@@ -2,7 +2,15 @@
 
 What each version brought, the newest first. The newest version is the one offered for download; every server updates to it from any earlier one.
 
-## 5.3.8 · 2026-12-30 · newest
+## 5.4.0 · 2026-12-30 · newest
+
+- Writing in pictures, photos, scans and documents of a chat is read on your own server, in Persian, English and French
+- The search of the chats finds words in messages, files and voice messages, shows the place and leads there
+- A number the reader is not sure of is marked, so that a wrong amount does not look like a right one
+- Everybody can leave their own files out; the owner decides whether files are read by themselves, on request or not at all
+- One table shows everything the server keeps, by kind: size, number, growth and how long it stays. A limit says what it would delete before you save it
+
+## 5.3.8 · 2026-12-30
 
 - The owner sees up to six running meetings side by side, with the sound of one. The notice to everybody and the audit log stay as they were
 - Quality of devices: which phones and computers do well, which have a weak line and which get warm, without any names
@@ -285,4 +293,4 @@ What each version brought, the newest first. The newest version is the one offer
 
 
 ---
-FUBS Meet 5.3.8
+FUBS Meet 5.4.0

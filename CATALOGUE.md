@@ -130,4 +130,4 @@
 30 days with every feature. The [installation guide](INSTALL.md) takes you from an empty server to the first meeting, the [license guide](LICENSE-GUIDE.md) shows what comes after.
 
 ---
-FUBS Meet 5.3.8
+FUBS Meet 5.4.0

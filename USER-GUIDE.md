@@ -70,7 +70,8 @@ Open **Chats**. Press a colleague to write to them, or make a group.
 - **Forward:** open the menu of a message and press **Forward**, or **Choose several** for up to 50 messages. Pick people and groups; files go along without being sent again, and the message says who wrote it first. On a phone, pull a message sideways to answer it.
 - **Call** from the chat with the voice or video button. Missed calls stand in the chat too.
 - **Groups:** give a name, a picture and choose the people. Whoever made the group can add and remove people.
-- **Search** finds chats and words in them.
+- **Search** finds chats and words in them: in messages, in pictures, scans and documents, and in voice messages whose text was made. Below each find stands the place; a press leads there.
+- **Text of a picture or file:** press **Text** below it. Your server reads Persian, English and French, printed or typed; handwriting is not read. Check names and numbers: **(?)** stands after a number that was not sure. If your own files should not be read, switch it off under **Account** > **Profile**.
 - New messages show a notice on all your devices, on phones also when the app is closed.
 
 What is possible, how large files may be and how long messages stay is decided by the owner.
@@ -243,13 +244,13 @@ Two pages answer who was there and when. **People** > **Who was here**: every si
 | Studio picture | **Settings** > **Picture and sound** > **Server help**. On at first: for every meeting, and administrators have nothing to choose. When the owner switches it off, each meeting gets its own switch (when planning it, and among the rules in the meeting), which is on until somebody turns it off. For no studio picture anywhere choose **Every device itself** on the same page |
 | Recording | Recording, film and where it is kept, how long recordings stay, work in progress |
 | Captions and text | Live captions, text and summary of recordings, knowledge base, models, online service |
-| Chat and apps | Chats, files and their limits, text of voice messages; installing the apps; settings of the phone app |
+| Chat and apps | Chats, files and their limits, text of voice messages, pictures and files; installing the apps; settings of the phone app |
 | Appearance | Name, logo and icon of your organization, on the picture in meetings, at the top of the sign-in page and in the tab of the browser: size, height, the web address that a press opens, and where they are shown. **Captions and titles** sets place, size, color, font and background of the captions and of your name and logo, and can make the plain background of a logo transparent. Also: whether administrators may change them; colors; languages; the standard layout and its lock |
 
 | Maintenance | What it is for |
 |---|---|
 | Updates | New versions are found and downloaded by themselves. You are told, and can install at once; otherwise it happens at midnight when nobody is in a meeting. Each of the three steps can be changed |
-| Storage | What uses the disk, when it will be full, a second disk, backups, how long things are kept; **Save and bring in**: settings, people, groups, words, planned meetings and logs in one locked file |
+| Storage | What uses the disk, kind by kind: size, number, growth and how long it stays. Pictures, documents, voice messages and films can have a limit in days or GB; what it would delete stands there before you save, and it acts at night. When the disk will be full, a second disk, backups, how long things are kept; **Save and bring in**: settings, people, groups, words, planned meetings and logs in one locked file |
 | Notifications | Email rules, mail server, password reset by email; invitations: notices, emails, reminders, how early the room opens |
 | Quick setup | Hardware found, what was set for it, what you can add; a few questions set up everything |
 | Connection guides | Network setup for each situation, with your server's values |
@@ -278,4 +279,4 @@ Each setting shows a suggestion and the risk of another choice.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 5.3.8
+FUBS Meet 5.4.0

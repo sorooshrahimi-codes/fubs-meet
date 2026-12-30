@@ -1,4 +1,27 @@
 {
+ "5.4.0": {
+  "en": [
+   "Writing in pictures, photos, scans and documents of a chat is read on your own server, in Persian, English and French",
+   "The search of the chats finds words in messages, files and voice messages, shows the place and leads there",
+   "A number the reader is not sure of is marked, so that a wrong amount does not look like a right one",
+   "Everybody can leave their own files out; the owner decides whether files are read by themselves, on request or not at all",
+   "One table shows everything the server keeps, by kind: size, number, growth and how long it stays. A limit says what it would delete before you save it"
+  ],
+  "fr": [
+   "Le texte des images, photos, scans et documents d'une discussion est lu sur votre propre serveur, en persan, anglais et français",
+   "La recherche des discussions trouve les mots des messages, des fichiers et des messages vocaux, montre l'endroit et y mène",
+   "Un nombre dont le lecteur n'est pas sûr est signalé, pour qu'un faux montant n'ait pas l'air juste",
+   "Chacun peut exclure ses propres fichiers ; le propriétaire décide si les fichiers sont lus d'eux-mêmes, sur demande ou jamais",
+   "Un seul tableau montre tout ce que le serveur conserve, par type : taille, nombre, croissance et durée. Une limite dit ce qu'elle supprimerait avant que vous l'enregistriez"
+  ],
+  "fa": [
+   "نوشتهٔ داخل عکس، اسکن و سندهای چت روی سرور خودتان خوانده می‌شود؛ فارسی، انگلیسی و فرانسوی",
+   "جستجوی چت واژه را در پیام‌ها، فایل‌ها و پیام‌های صوتی پیدا می‌کند، جایش را نشان می‌دهد و شما را همان‌جا می‌برد",
+   "عددی که برنامه از خواندنش مطمئن نیست علامت می‌خورد تا مبلغ اشتباه، درست به نظر نرسد",
+   "هر کس می‌تواند فایل‌های خودش را کنار بگذارد؛ مالک تعیین می‌کند فایل‌ها خودکار خوانده شوند، با درخواست یا اصلاً",
+   "یک جدول همهٔ چیزهایی را که سرور نگه می‌دارد نشان می‌دهد: حجم، تعداد، رشد و مدت ماندن هر نوع. سقف تازه پیش از ذخیره می‌گوید چه چیزی را حذف می‌کند"
+  ]
+ },
  "5.3.8": {
   "en": [
    "The owner sees up to six running meetings side by side, with the sound of one. The notice to everybody and the audit log stay as they were",
