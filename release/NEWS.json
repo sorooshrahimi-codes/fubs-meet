@@ -1,4 +1,24 @@
 {
+ "6.2.0": {
+  "en": [
+   "Files: a place for files besides the chats, with folders, older versions and a bin to take deleted files out of.",
+   "Open a file or folder to a person or a work group, to read or to change, with a last day if you like.",
+   "Every work group has its own files, and a leader can keep a folder for some people only.",
+   "Files go from a chat into Files and back with one press. The search also finds words inside them."
+  ],
+  "fa": [
+   "فایل‌ها: جایی برای فایل‌ها کنار گفتگوها، با پوشه، نسخه‌های قبلی و سطلی که فایل حذف‌شده را می‌شود از آن برداشت.",
+   "فایل یا پوشه را برای یک نفر یا یک گروه کاری باز کنید؛ برای خواندن یا تغییر، و اگر خواستید با روز پایان.",
+   "هر گروه کاری فایل‌های خودش را دارد و سرگروه می‌تواند پوشه‌ای را فقط برای چند نفر نگه دارد.",
+   "فایل با یک دکمه از گفتگو به فایل‌ها می‌رود و برعکس. جستجو کلمه‌های داخل فایل‌ها را هم پیدا می‌کند."
+  ],
+  "fr": [
+   "Fichiers : un endroit pour les fichiers, à côté des discussions, avec des dossiers, les anciennes versions et une corbeille où reprendre un fichier supprimé.",
+   "Ouvrez un fichier ou un dossier à une personne ou à un groupe de travail, en lecture ou en modification, avec un dernier jour si vous voulez.",
+   "Chaque groupe de travail a ses propres fichiers, et un responsable peut réserver un dossier à certaines personnes.",
+   "Un fichier passe d’une discussion à Fichiers, et inversement, en un appui. La recherche trouve aussi les mots qu’il contient."
+  ]
+ },
  "6.1.0": {
   "en": [
    "For me: one list of everything that waits for you: tasks, mentions, missed calls, invitations, minutes to confirm and what was newly opened to you. Do it right there, or put it off until later.",

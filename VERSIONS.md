@@ -2,7 +2,14 @@
 
 What each version brought, the newest first. The newest version is the one offered for download; every server updates to it from any earlier one.
 
-## 6.1.0 · 2026-12-31 · newest
+## 6.2.0 · 2026-12-31 · newest
+
+- Files: a place for files besides the chats, with folders, older versions and a bin to take deleted files out of.
+- Open a file or folder to a person or a work group, to read or to change, with a last day if you like.
+- Every work group has its own files, and a leader can keep a folder for some people only.
+- Files go from a chat into Files and back with one press. The search also finds words inside them.
+
+## 6.1.0 · 2026-12-31
 
 - For me: one list of everything that waits for you: tasks, mentions, missed calls, invitations, minutes to confirm and what was newly opened to you. Do it right there, or put it off until later.
 - Give a task from a message, a file, a meeting, a decision of the minutes or a recording. Take over, pass on, give back; who gave it is told.
@@ -406,4 +413,4 @@ What each version brought, the newest first. The newest version is the one offer
 
 
 ---
-FUBS Meet 6.1.0
+FUBS Meet 6.2.0

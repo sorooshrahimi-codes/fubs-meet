@@ -4,6 +4,7 @@
 - [Calls](#calls)
 - [Chats](#chats)
 - [For me, tasks and links](#for-me-tasks-and-links)
+- [Files](#files)
 - [Work groups](#work-groups)
 - [Join a meeting](#join-a-meeting)
 - [Host a meeting](#host-a-meeting)
@@ -116,14 +117,31 @@ What is possible, how large files may be and how long messages stay is decided b
 
 The owner decides under **Settings** > **Chat and apps** > **Chat & files** who may give tasks to others, and can switch the links, the tasks of work groups, the notices and the list **For me** off.
 
+## Files
+
+**Files** in the menu is a place for files besides the chats. It has three sides: **My files** is yours alone, **Opened to me** holds what others opened to you, and **Work groups** holds the files of your groups.
+
+- **Put files in:** press **Upload files**, or drop them on the page. **New folder** makes a folder; folders can lie in folders, up to ten deep.
+- **A newer version:** send a file with the same name again, or press **New version** in its menu. The older ones stay. **About it** in the menu shows them all: open one, save it, or press **Use again**. If somebody else was faster, you are told and choose: a new version, or keep both.
+- **Move, copy, rename, delete:** in the menu of the three dots. **Choose several things** does it for many at once.
+- **The bin:** what you delete lies in the bin for some days and then goes for good. Open the bin with the three dots at the top and press **Put back**. You see there what you deleted yourself; who looks after the files sees everything.
+- **Open something to others:** press **About it, and who may open it**. Choose **May read** or **May change**, a last day if you want one, then the name of a person or a work group. A folder is opened with everything in it. Take it back at any time; it ends at once. Who may change something also sees its older versions.
+- **Moving into a place that more people see:** you are asked first. What was deleted in a folder before does not go along to a work group; it stays in your bin.
+- **A file from a chat:** its menu has **Keep in Files**. The other way, **Send into a chat** in the menu of a file, or **From Files** at the paper clip of a chat. Deleting it in one place leaves it in the other.
+- The search finds files by their names and by the words in them, and a task or a link can start from a file or folder.
+
+**Files of a work group** stand in its tab **Files**. Leaders look after them, members add and change, readers read. A leader can make a folder narrower: **Only who is named here**. The other members do not see that such a folder is there. Files sent in the chats of the group stand below, as before.
+
+**When somebody leaves:** what they put into a work group stays there. Their own files wait for an owner of the server, who sees whose they were and how many, and hands them to somebody or deletes them. The same happens with the files of a work group that is deleted.
+
 ## Work groups
 
 A work group is one page for a subject: a project, a department, an event. It gathers the chats, meetings, recordings and files that belong to it. It owns nothing: everything goes on living where it is, can be in several groups, and works without any group too. The entry **Work groups** appears in the menu as soon as you are in one, or may make one.
 
 - **Make a group:** press **New work group**, give a name, what it is for and a color, then add the people. Who may make groups is a right, given under **People** > **Groups and rights**; administrators have it.
 - **Three parts:** a **leader** chooses the members and looks after the page, a **member** adds things and writes, a **reader** only opens and reads. A group can have several leaders.
-- **New in the group:** **New chat**, **New meeting** and **Send a file** make an ordinary chat, meeting or file that stands in the group as well. Files sent in the chats of the group stand under **Files** by themselves.
-- **Add what exists:** **Add a chat**, **Add a meeting**, **Add a recording** or **Add a file**. Or start from the thing itself: its menu has **Work groups**.
+- **New in the group:** **New chat** and **New meeting** make an ordinary chat or meeting that stands in the group as well. Under **Files** the group has files of its own ([Files](#files)); files sent in its chats stand below them by themselves.
+- **Add what exists:** **Add a chat**, **Add a meeting**, **Add a recording**, or under **Files** at the three dots **Add a file from a chat**. Or start from the thing itself: its menu has **Work groups**.
 - **Open it to all members:** with this switch the whole group may use what you add. You can give only what you may give anyway: a chat if you are its administrator, a meeting if you look after it, a file if it is from a group chat or you sent it, a recording if you are an owner. Without the switch it is shown only to members who have it already; the others do not learn its name. For a chat you also choose whether what was written before is shown.
 - **It ends by itself:** when the thing or the person is taken out of the group, or when the person who opened it may no longer do so. A leader then sees **No longer open to the group**, and whoever may opens it again.
 - **Always private:** a chat between two people cannot be put into a group. Opening a recording to a group is written down like every other access. Its leaders choose who is in the group, and so who sees the recording.
@@ -320,7 +338,7 @@ Two pages answer who was there and when. **People** > **Who was here**: every si
 | Studio picture | **Settings** > **Picture and sound** > **Server help**. On at first: for every meeting, and administrators have nothing to choose. When the owner switches it off, each meeting gets its own switch (when planning it, and among the rules in the meeting), which is on until somebody turns it off. For no studio picture anywhere choose **Every device itself** on the same page |
 | Recording | Recording, film and where it is kept, how long recordings stay, work in progress |
 | Captions and text | Live captions, text and summary of recordings, knowledge base, models, online service |
-| Chat and apps | Chats, files and their limits, work groups, text of voice messages, pictures and files; installing the apps; settings of the phone app |
+| Chat and apps | Chats, files and their limits, **Files and folders** (own spaces, room, bin, versions, who opens to others, what was left behind), work groups, text of voice messages, pictures and files; installing the apps; settings of the phone app |
 | Questions for Fubsy | **Settings** > **Chat and apps** > **Questions for Fubsy**: what Fubsy had no answer to, with how often it was asked and without who asked. Press **Answer**, write one or choose a page, and everybody gets it from then on. Under **Settings** there: whether questions are collected, and after how many days they are deleted |
 | Appearance | Name, logo and icon of your organization, on the picture in meetings, at the top of the sign-in page and in the tab of the browser: size, height, the web address that a press opens, and where they are shown. **Captions and titles** sets place, size, color, font and background of the captions and of your name and logo, and can make the plain background of a logo transparent. Also: whether administrators may change them; colors; languages; the standard layout and its lock |
 
@@ -356,4 +374,4 @@ Each setting shows a suggestion and the risk of another choice.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 6.1.0
+FUBS Meet 6.2.0
