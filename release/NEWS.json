@@ -1,4 +1,27 @@
 {
+ "6.3.0": {
+  "en": [
+   "Boards: cards in columns, for yourself or your work group. Move them with the mouse, a finger or the menu; the others see it at once.",
+   "A card is a task: finished on the board, it is finished in For me as well.",
+   "Make a card from a message, a file, a meeting or a decision.",
+   "You choose who sees a board. What is deleted can be brought back from the bin.",
+   "Android app: it opens again after a fault by itself and says what is wrong instead of a black page. Install the new app once from the page of your server; you stay signed in."
+  ],
+  "fa": [
+   "بردها: کارت در ستون، برای خودتان یا گروه کاری‌تان. با ماوس، انگشت یا منو جابه‌جایشان کنید؛ بقیه همان لحظه می‌بینند.",
+   "هر کارت یک کار است: چیزی که روی برد تمام شود، در «برای من» هم تمام است.",
+   "از روی پیام، فایل، جلسه یا تصمیم کارت بسازید.",
+   "خودتان تعیین می‌کنید چه کسی برد را ببیند. چیزی که حذف شود از سطل برمی‌گردد.",
+   "برنامهٔ اندروید: بعد از خطا خودش دوباره راه می‌افتد و به‌جای صفحهٔ سیاه می‌گوید چه شده. برنامهٔ تازه را یک بار از صفحهٔ سرورتان نصب کنید؛ ورودتان می‌ماند."
+  ],
+  "fr": [
+   "Tableaux : des cartes en colonnes, pour vous ou votre groupe de travail. Déplacez-les à la souris, au doigt ou par le menu ; les autres le voient aussitôt.",
+   "Une carte est une tâche : terminée sur le tableau, elle l’est aussi dans Pour moi.",
+   "Créez une carte à partir d’un message, d’un fichier, d’une réunion ou d’une décision.",
+   "Vous choisissez qui voit un tableau. Ce qui est supprimé se récupère dans la corbeille.",
+   "Application Android : après une erreur, elle redémarre d’elle-même et dit ce qui ne va pas au lieu d’une page noire. Installez une fois la nouvelle application depuis la page de votre serveur ; vous restez connecté."
+  ]
+ },
  "6.2.0": {
   "en": [
    "Files: a place for files besides the chats, with folders, older versions and a bin to take deleted files out of.",

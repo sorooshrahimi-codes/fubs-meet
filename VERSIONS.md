@@ -2,7 +2,15 @@
 
 What each version brought, the newest first. The newest version is the one offered for download; every server updates to it from any earlier one.
 
-## 6.2.0 · 2026-12-31 · newest
+## 6.3.0 · 2026-12-31 · newest
+
+- Boards: cards in columns, for yourself or your work group. Move them with the mouse, a finger or the menu; the others see it at once.
+- A card is a task: finished on the board, it is finished in For me as well.
+- Make a card from a message, a file, a meeting or a decision.
+- You choose who sees a board. What is deleted can be brought back from the bin.
+- Android app: it opens again after a fault by itself and says what is wrong instead of a black page. Install the new app once from the page of your server; you stay signed in.
+
+## 6.2.0 · 2026-12-31
 
 - Files: a place for files besides the chats, with folders, older versions and a bin to take deleted files out of.
 - Open a file or folder to a person or a work group, to read or to change, with a last day if you like.
@@ -413,4 +421,4 @@ What each version brought, the newest first. The newest version is the one offer
 
 
 ---
-FUBS Meet 6.2.0
+FUBS Meet 6.3.0

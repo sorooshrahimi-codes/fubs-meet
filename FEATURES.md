@@ -69,6 +69,7 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 - Calls straight from the chat; notices on every device
 - Forward one or many messages, with their files, to people and groups at once
 - **Work groups:** one page for a project or department that gathers its chats, meetings, recordings and files. Everything goes on living where it is and works without a group; leader, member and reader; nobody opens more than they may give, and it ends the moment the person or the thing leaves the group; the search can look in one group alone
+- **Boards:** cards in columns, for oneself or a work group, with a person, helpers, a day, labels, a checklist, comments and a history. A card is a task, so what is finished on the board is finished in everybody’s own list. Move by dragging, by menu or by keyboard, seen by the others at once; as a board, a list, by person or by date; ready to begin with for the follow-up of meetings, weekly work and requests; opened to people or groups, or kept to some of a group; archive and bin
 - **Files:** a place for files besides the chats: folders in folders, older versions kept, a bin to take things back from, and a space for every person and every work group. A folder or a single file is opened to people or work groups, to read or to change, with a last day if wanted; a folder of a work group can be for some alone. Search in names and contents, sending into chats and keeping from chats, tasks and links; the disk is of your choice
 - **For me:** one list of everything that waits for a person: tasks, mentions, missed calls, invitations, minutes to confirm, things newly opened to them; sorted by what is due, with one press to do it right there, and "later"
 - **Give a task from anywhere:** from a message, a file, a decision of the minutes, the second of a recording, a meeting or a work group; take over, pass on, give back, done, and who gave it is told
@@ -157,4 +158,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 6.2.0
+FUBS Meet 6.3.0

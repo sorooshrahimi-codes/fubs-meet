@@ -4,6 +4,7 @@
 - [Calls](#calls)
 - [Chats](#chats)
 - [For me, tasks and links](#for-me-tasks-and-links)
+- [Boards](#boards)
 - [Files](#files)
 - [Work groups](#work-groups)
 - [Join a meeting](#join-a-meeting)
@@ -32,7 +33,7 @@ Your administrator gives you the address, a user name and a password.
 - **Your profile:** under **Account** > **Profile** choose a picture and the name others read, and fill in what your organization asks for. The page says beside each field who sees it. Your username stays the same; you still sign in with it. If something must be filled in, the program asks for it after signing in, never in front of a call or a meeting.
 - **One place for each account:** an account is signed in on one phone and one computer at most. Signing in at another place tells you where the account is in use; sign out there first. If you cannot get to it, an owner signs you out under **People** > **Accounts** > **Where signed in**. A browser that nobody has used for ten minutes does not count. The owner chooses the rule under **People** > **Signing in**: one phone and one computer, one place only, or no limit. When an owner signs in somewhere else, their earlier place is signed out.
 - **Leaving the program without signing out:** in the apps for Android and Windows, **Back** on the first page asks whether to exit, and **Back** once more exits. **Exit** is also offered by the button for signing out and under **Account** > **This phone** (or **This computer**). You stay signed in. On Android calls still ring if that is on; on Windows a program that was exited does not ring.
-- **Stays where you were:** another app in front changes nothing. The program closes only with the cross or by pressing back twice, and comes back to the same page, with what you were typing. If you want it to close by itself after some time in the background, set that at the same place; never during a meeting.
+- **Stays where you were:** another app in front changes nothing. The program closes only with the cross or by pressing back twice quickly, from any page (in Android), and comes back to the same page, with what you were typing. If you want it to close by itself after some time in the background, set that at the same place; never during a meeting.
 
 **Find anything:** press Ctrl+K or the search button and type the name of a page, setting, person or meeting.
 
@@ -117,6 +118,27 @@ What is possible, how large files may be and how long messages stay is decided b
 
 The owner decides under **Settings** > **Chat and apps** > **Chat & files** who may give tasks to others, and can switch the links, the tasks of work groups, the notices and the list **For me** off.
 
+## Boards
+
+**Boards** in the menu shows cards in columns, for yourself or for a work group. **A card is a task:** what is finished on the board is finished in **For me** as well, and the other way round.
+
+- **Make a board:** press **New board**, write a name and choose what to begin with: simple, after a meeting, weekly work or requests. It belongs to you or to a work group.
+- **Cards:** **New card** puts one into the column you see. Press a card for everything on it: title, who does it, who helps, until when, labels, a text, a checklist, comments, what it is linked with, and at the end what happened to it.
+- **Move a card:** drag it with the mouse; on a phone hold it for a moment first. Without dragging: the three dots of the card, **Move to another column**. With the keyboard: Alt and the arrow keys; Enter opens the card. When somebody else moves a card, you see it at once.
+- **Done:** a column can mean done, and has a tick then. A card that is put there is finished; a card that is finished in **For me** goes there by itself.
+- **See it another way:** as a list, by person or by date. **Filter** leaves only the cards of one person, with one label, with a word in the title, or those that are overdue.
+- **Columns and labels:** the three dots at the top, **Name, columns and labels**. A column can have a color and a number of cards it should not go beyond; when it is full, you are asked.
+- **A card from something else:** in the menu of a message, a file or a meeting, or beside a decision in the minutes, press **Give as a task** and choose the board. **Put tasks here that exist** shows tasks on the board that are there already; they are not copied.
+- **Put away:** **Into the archive** at a card, or the whole column at its three dots. **Archive** and **Bin** at the three dots of the board show what was put away or deleted, and give it back. In the bin you see what you deleted yourself; who looks after the board sees everything. After some days what lies in the bin goes for good.
+
+**Who sees a board.** Your own board is yours alone. A board of a work group is seen by the group: leaders look after it, members change cards, readers read. Under **Who sees this board** whoever looks after it opens it to people or work groups, to change cards or only to read, with a last day if wanted. A leader can also keep it to the people named there; the others in the group do not see that it exists.
+
+**Who can have a card.** Only somebody who sees the board can be given its cards. Who may not open the board any more does not see the card in their list either; it stays on the board and is marked there, so that somebody else can take it. A task that two people have between them and that one of them puts on a board stays with both; the others on the board see it as well.
+
+**When a card goes to a board that other people see,** you are asked first. Its text and comments go along, its older history does not.
+
+**When somebody leaves:** cards on the boards of others stay there, without a person. Their own boards wait for an owner of the server, who sees whose they were and how many, and hands them to somebody or deletes them. The same happens with the boards of a work group that is deleted.
+
 ## Files
 
 **Files** in the menu is a place for files besides the chats. It has three sides: **My files** is yours alone, **Opened to me** holds what others opened to you, and **Work groups** holds the files of your groups.
@@ -146,6 +168,7 @@ A work group is one page for a subject: a project, a department, an event. It ga
 - **It ends by itself:** when the thing or the person is taken out of the group, or when the person who opened it may no longer do so. A leader then sees **No longer open to the group**, and whoever may opens it again.
 - **Always private:** a chat between two people cannot be put into a group. Opening a recording to a group is written down like every other access. Its leaders choose who is in the group, and so who sees the recording.
 - **Calendars stay as they are:** a meeting that was added stands in the group and in nobody's calendar; whoever is invited has it there as before. A meeting with a password still asks for it.
+- **Boards of the group:** under **Boards** stand its boards ([Boards](#boards)); cards of a board that the whole group sees are tasks of the group as well.
 - **Tasks of the group:** under **Tasks** its members see what is to be done. **New task** without a name is for whoever presses **Take over**. Members take over and pass on, leaders also change the day and take a task away, readers only read. Who leaves the group leaves its tasks there.
 - **Find something in a group:** open the search at the top and press the name of the group below the box.
 - **Close a group:** under the three dots at the top. Nothing is deleted. What the group opened ends; chats that were made in the group stay with their people. A leader can open the group again, or delete it.
@@ -338,8 +361,8 @@ Two pages answer who was there and when. **People** > **Who was here**: every si
 | Studio picture | **Settings** > **Picture and sound** > **Server help**. On at first: for every meeting, and administrators have nothing to choose. When the owner switches it off, each meeting gets its own switch (when planning it, and among the rules in the meeting), which is on until somebody turns it off. For no studio picture anywhere choose **Every device itself** on the same page |
 | Recording | Recording, film and where it is kept, how long recordings stay, work in progress |
 | Captions and text | Live captions, text and summary of recordings, knowledge base, models, online service |
-| Chat and apps | Chats, files and their limits, **Files and folders** (own spaces, room, bin, versions, who opens to others, what was left behind), work groups, text of voice messages, pictures and files; installing the apps; settings of the phone app |
-| Questions for Fubsy | **Settings** > **Chat and apps** > **Questions for Fubsy**: what Fubsy had no answer to, with how often it was asked and without who asked. Press **Answer**, write one or choose a page, and everybody gets it from then on. Under **Settings** there: whether questions are collected, and after how many days they are deleted |
+| Chat and apps | Chats, files and their limits, **Files and folders** (own spaces, room, bin, versions, who opens to others, what was left behind), **Boards and cards** (who makes them, who opens them to others, size, archive, bin, what was left behind), work groups, text of voice messages, pictures and files; installing the apps; settings of the phone app |
+| Questions for Fubsy | **Maintenance** > **Quick setup** > **Questions for Fubsy**: what Fubsy had no answer to, with how often it was asked and without who asked. Press **Answer**, write one or choose a page, and everybody gets it from then on. Under **Settings** there: whether questions are collected, and after how many days they are deleted |
 | Appearance | Name, logo and icon of your organization, on the picture in meetings, at the top of the sign-in page and in the tab of the browser: size, height, the web address that a press opens, and where they are shown. **Captions and titles** sets place, size, color, font and background of the captions and of your name and logo, and can make the plain background of a logo transparent. Also: whether administrators may change them; colors; languages; the standard layout and its lock |
 
 | Maintenance | What it is for |
@@ -363,6 +386,7 @@ Each setting shows a suggestion and the risk of another choice.
 | The phone does not ring, or messages come late | Open **Account** > **This phone** and press the button beside each point that is not in order, then **Test calls and messages**. On Samsung, add the app to “Never sleeping apps”. On iPhone open the app from the Home Screen |
 | The Android app says the certificate is not trusted | The app then shows whose certificate it is and asks once. Ask your administrator before you accept. With a certificate of a known authority the question does not appear |
 | The code of the authenticator app is refused | Set the phone's clock to automatic and enter the newest code, or use a backup code |
+| The app stays dark, or closes by itself | Wait a few seconds: the app then says what stands in the way. **Try again** starts it anew, **Repair** erases what the web engine of the phone keeps; you stay signed in. If the app does not open at all, open the address of your server in the browser of the phone, download the app there and install it over the old one: the sign-in stays. In the settings of the phone, **Force stop** the app before you open it again |
 | Android does not install the new app version | Apps before 3.11 were signed differently: remove the old app once, then install the new one and sign in again. Nothing is lost on the server |
 | Poor picture | Move closer to the Wi-Fi, or turn your camera off to keep the sound smooth |
 | The connection keeps breaking | Try another network and tell your administrator |
@@ -374,4 +398,4 @@ Each setting shows a suggestion and the risk of another choice.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 6.2.0
+FUBS Meet 6.3.0
