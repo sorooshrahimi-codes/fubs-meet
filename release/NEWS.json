@@ -1,4 +1,15 @@
 {
+ "6.3.1": {
+  "en": [
+   "Reading aloud sounds like a person: whole sentences in one go, with the right stops and stress, letters formally and chats the way people talk. A server that has the voice fetches the addition by itself (about 160 MB)."
+  ],
+  "fa": [
+   "خواندن با صدا حالا مثل حرف زدن آدم است: هر جمله یک‌جا، با مکث و تکیهٔ درست؛ نامه‌ها رسمی و گفتگوها خودمانی. سروری که صدا را دارد، افزونه را خودش می‌گیرد (حدود ۱۶۰ مگابایت)."
+  ],
+  "fr": [
+   "La lecture à voix haute sonne comme une personne : des phrases entières d’un trait, avec les bonnes pauses et accents, les lettres d’une manière formelle et les discussions comme on parle. Un serveur qui a déjà la voix télécharge le complément de lui-même (environ 160 Mo)."
+  ]
+ },
  "6.3.0": {
   "en": [
    "Boards: cards in columns, for yourself or your work group. Move them with the mouse, a finger or the menu; the others see it at once.",

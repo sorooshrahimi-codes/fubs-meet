@@ -2,7 +2,11 @@
 
 What each version brought, the newest first. The newest version is the one offered for download; every server updates to it from any earlier one.
 
-## 6.3.0 · 2026-12-31 · newest
+## 6.3.1 · 2026-12-31 · newest
+
+- Reading aloud sounds like a person: whole sentences in one go, with the right stops and stress, letters formally and chats the way people talk. A server that has the voice fetches the addition by itself (about 160 MB).
+
+## 6.3.0 · 2026-12-31
 
 - Boards: cards in columns, for yourself or your work group. Move them with the mouse, a finger or the menu; the others see it at once.
 - A card is a task: finished on the board, it is finished in For me as well.
@@ -421,4 +425,4 @@ What each version brought, the newest first. The newest version is the one offer
 
 
 ---
-FUBS Meet 6.3.0
+FUBS Meet 6.3.1

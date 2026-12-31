@@ -16,7 +16,7 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 
 - **Calendar and invitations:** Persian, Gregorian or both; invite people and whole groups, who hear of it in every program and by email, answer with one press, are reminded, and may wait in the room before the start. Everybody's meetings stand in Google, Outlook or Apple Calendar too, their other calendars here, and who plans sees when the invited are busy, never why
 - **Repeated meetings, agenda and minutes:** every day, week or month with one invitation; an agenda whose subject and time stand at the top; decisions written down in the meeting; minutes that make themselves and are confirmed by who was there; the next meeting begins with what is still open
-- **Reading aloud:** Persian messages, texts of files, summaries, minutes and texts of recordings can be listened to; the server reads by itself with a natural voice, says numbers, dates and amounts in words and stores nothing; a voice as a separate download, speed, cleaning of the sound, a natural flow with breaths and a list for names in the panel; listeners report a word that is read wrongly, the owner accepts it with one press
+- **Reading aloud:** Persian messages, texts of files, summaries, minutes and texts of recordings can be listened to; the server reads by itself with a natural voice, says numbers, dates and amounts in words and stores nothing; a voice as a separate download, speed, cleaning of the sound, a natural flow with breaths, whole sentences in one go, formal texts in a formal manner and everyday ones the way people talk, and a list for names in the panel; listeners report a word that is read wrongly, the owner accepts it with one press
 - **Summary on the spot:** long messages, documents, scans and pictures with writing get their main points at one press, written by the language model on the server and kept for the whole chat; each point is compared with the text it comes from
 - **Write by speaking:** in chats, minutes, tasks, the search and questions; Persian, English and French, words while you speak, with the names and terms of the organization; the sound goes to your own server only and is stored nowhere
 - **Talk with the assistants:** speak with Dana and Fubsy; the question is asked after a pause, the answer is written and read aloud (Persian), steps one by one, with spoken orders in three languages; speaking stops the voice, writing is possible at any time, nothing is stored
@@ -158,4 +158,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 6.3.0
+FUBS Meet 6.3.1
