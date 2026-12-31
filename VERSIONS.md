@@ -2,7 +2,15 @@
 
 What each version brought, the newest first. The newest version is the one offered for download; every server updates to it from any earlier one.
 
-## 5.5.3 · 2026-12-31 · newest
+## 5.6.0 · 2026-12-31 · newest
+
+- Shield, the last line of defence: it notices who guesses passwords, meetings and codes, looks for weak places or floods the server. At first it only watches and shows what it would have done; you decide when it stops attackers
+- Close or allow addresses yourself, with a note and an end; use lists of known attackers; hand the closed addresses to your firewall
+- Many people behind one address are never shut out for ordinary mistakes, and owners not at all
+- You are told when your account is used on an unknown device in an unknown network
+- Events for the log system of your organization also as CEF
+
+## 5.5.3 · 2026-12-31
 
 - Talk with Dana and Fubsy: press Talk, speak, and the answer is written and, in Persian, read aloud, step by step
 - Say “next”, “repeat” or “stop”, interrupt by speaking, or type at any time; the conversation stays readable and can be copied
@@ -367,4 +375,4 @@ What each version brought, the newest first. The newest version is the one offer
 
 
 ---
-FUBS Meet 5.5.3
+FUBS Meet 5.6.0

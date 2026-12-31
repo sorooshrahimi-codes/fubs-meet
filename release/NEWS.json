@@ -1,4 +1,27 @@
 {
+ "5.6.0": {
+  "en": [
+   "Shield, the last line of defence: it notices who guesses passwords, meetings and codes, looks for weak places or floods the server. At first it only watches and shows what it would have done; you decide when it stops attackers",
+   "Close or allow addresses yourself, with a note and an end; use lists of known attackers; hand the closed addresses to your firewall",
+   "Many people behind one address are never shut out for ordinary mistakes, and owners not at all",
+   "You are told when your account is used on an unknown device in an unknown network",
+   "Events for the log system of your organization also as CEF"
+  ],
+  "fr": [
+   "Shield, la dernière ligne de défense : il remarque qui devine des mots de passe, des réunions et des codes, cherche des points faibles ou inonde le serveur. Au départ il observe seulement et montre ce qu’il aurait fait ; vous décidez quand il arrête les attaquants",
+   "Fermez ou autorisez vous-même des adresses, avec une note et une fin ; utilisez des listes d’attaquants connus ; transmettez les adresses fermées à votre pare-feu",
+   "Plusieurs personnes derrière une même adresse ne sont jamais exclues pour des erreurs ordinaires, et les propriétaires jamais",
+   "Vous êtes averti quand votre compte est utilisé sur un appareil inconnu dans un réseau inconnu",
+   "Les événements pour le système de journaux de votre organisation existent aussi en CEF"
+  ],
+  "fa": [
+   "سپر، آخرین خط دفاع: می‌بیند چه کسی رمز و جلسه و کد حدس می‌زند، دنبال نقطه‌ضعف می‌گردد یا سرور را با درخواست غرق می‌کند. در آغاز فقط تماشا می‌کند و نشان می‌دهد چه می‌کرد؛ شما تصمیم می‌گیرید کی جلوی مهاجم را بگیرد",
+   "آدرس‌ها را خودتان ببندید یا آزاد کنید، با یادداشت و تاریخ پایان؛ از فهرست مهاجمان شناخته‌شده استفاده کنید؛ آدرس‌های بسته را به فایروال بدهید",
+   "افراد زیادی که پشت یک آدرس‌اند برای اشتباه‌های معمولی بیرون نمی‌مانند و مالک هیچ‌وقت",
+   "وقتی حسابتان روی دستگاهی ناشناس در شبکه‌ای ناشناس استفاده شود، خبردار می‌شوید",
+   "رویدادها برای سیستم لاگ سازمان با قالب CEF هم فرستاده می‌شوند"
+  ]
+ },
  "5.5.3": {
   "en": [
    "Talk with Dana and Fubsy: press Talk, speak, and the answer is written and, in Persian, read aloud, step by step",

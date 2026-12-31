@@ -117,6 +117,8 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 | **History of people and meetings** | Who signed in and who was in which meeting, from when to when, from which address and with which device; when people were there or busy; search, days, export. Behind a WAF or proxy with the visitor's own address, the WAF's in brackets |
 | **People behind strict networks** | Relays for closed ports; and where only web pages get through, the programs for Android and Windows carry sound and picture over the same address |
 | **Logs** | In plain words, searchable, with export; recent days at hand, older ones in an archive, the oldest deleted on your schedule. Passwords and messages are never written |
+| **Shield, the last line of defence** | Notices who guesses passwords, meetings and codes, searches for weak places or floods the server, from one address or many. At first it only watches and says what it would have done. When you switch it on, attackers are slowed down, then stopped, longer each time; ordinary mistakes of an office behind one address have no effect, and owners at work are never shut out. Own lists with note and end, lists of known attackers, the closed addresses for your firewall, a message to another system for each event |
+| **Sign-in from a new place** | Whoever's account is used on an unknown device in an unknown network is told, by email and on the other devices |
 | **Events to your log system** | For organizations that collect the logs of all servers in one place (syslog, SIEM): every event is sent there at once, encrypted if you like, with topics and level of your choice. When that system is away, events wait and follow later. Off at first |
 | **Everything in one file** | Settings, accounts, groups, name and logo, words, planned meetings and logs in one locked file, to keep or to bring to another server |
 | **Backups and updates** | Every night, and before each update |
@@ -145,4 +147,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 5.5.3
+FUBS Meet 5.6.0

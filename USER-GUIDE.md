@@ -265,6 +265,7 @@ Two pages answer who was there and when. **People** > **Who was here**: every si
 | Overview | State of the server at a glance; **Services**: every part of the server with its state and the button that helps; charts of load, people, network and quality; what most likely lowered quality; values with export; reports by email |
 | Troubleshooter | **Step by step** asks what you notice, who and since when, tests at once, names the likeliest cause, repairs after your yes and looks whether it helped. Beside it: problems by importance, with cause and solution; location of the server; ports; **One person**: what went wrong for a single account or guest, step by step; solved problems; repairs done; switches for self-repair and warnings |
 | Events | **What happened** in plain words, day by day; then a summary, then all events with search, filters and export; addresses people come from; the audit log. Lines that belong together stand together, technical ones only with **Technical lines too**. Recent days are searched at once, older ones go to a small archive, the oldest are deleted: you set the times. **Log system** sends every event to the log system of your organization (syslog, SIEM) as well |
+| Security | **Shield** shows who attacks this server, hour by hour and address by address, and what was done. It starts with **Only watch: nobody is stopped**; look for some days at what it would have done, then set **Strength** to usual or strict. Points fade within hours, a closed address opens by itself, and **Open** opens it at once. **Own addresses**: what is always or never closed, with a note and an end, also from a file; and whether people are told about a sign-in from a new place. **Other systems**: lists of known attackers, the list of closed addresses for your firewall, a message for each event. Behind a WAF or proxy enter its address first (**Settings** > **Network** > **Reverse proxy / WAF**), otherwise everybody looks like one visitor. It does not replace your firewall, and a flood that fills the internet line can only be stopped by your provider |
 
 | Settings | What it is for |
 |---|---|
@@ -313,4 +314,4 @@ Each setting shows a suggestion and the risk of another choice.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 5.5.3
+FUBS Meet 5.6.0

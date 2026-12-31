@@ -10,7 +10,7 @@
 #   FUBS_DIR=/opt/fubs-meet where data, backups and settings are kept
 set -euo pipefail
 
-FUBS_VERSION_DEFAULT=5.5.3
+FUBS_VERSION_DEFAULT=5.6.0
 REPO=sorooshrahimi-codes/fubs-meet
 DIR=${FUBS_DIR:-/opt/fubs-meet}
 IMAGE_FILE=""
