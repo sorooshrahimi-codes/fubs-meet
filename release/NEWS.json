@@ -1,4 +1,24 @@
 {
+ "5.8.0": {
+  "en": [
+   "Recordings, films, files, backups and models can each lie on the disk of your choice: Maintenance > Storage > Places. The program moves them by itself, compares every file, and goes on after a restart or a power cut",
+   "Before a move you see whether there is room, how fast the disk is and how long it will take; pause and way back at any time, and meetings come first",
+   "A disk that is missing: the page shows what lies on it, and new recordings go to the server’s own disk (or are refused, as you choose)",
+   "Nothing moves by itself after the update"
+  ],
+  "fr": [
+   "Enregistrements, films, fichiers, sauvegardes et modèles peuvent chacun se trouver sur le disque de votre choix. Le programme les déplace de lui-même, compare chaque fichier et reprend après un redémarrage ou une coupure de courant",
+   "Avant un déplacement, vous voyez s’il y a assez de place, la vitesse du disque et la durée ; pause et retour à tout moment, et les réunions passent d’abord",
+   "Un disque absent : la page montre ce qui s’y trouve, et les nouveaux enregistrements vont sur le disque du serveur (ou sont refusés, à votre choix)",
+   "Rien ne se déplace de soi-même après la mise à jour"
+  ],
+  "fa": [
+   "ضبط‌ها، فیلم‌ها، فایل‌ها، پشتیبان‌ها و مدل‌ها هر کدام می‌توانند روی دیسک دلخواه شما باشند. برنامه خودش جابه‌جایشان می‌کند، هر فایل را مقایسه می‌کند و بعد از راه‌اندازی دوباره یا قطع برق ادامه می‌دهد",
+   "پیش از جابه‌جایی می‌بینید جا کافی است یا نه، دیسک چقدر سریع است و چقدر طول می‌کشد؛ هر لحظه می‌شود مکث کرد یا برگشت، و جلسه‌ها مقدم‌اند",
+   "اگر دیسکی نباشد، صفحه نشان می‌دهد چه چیزی روی آن است و ضبط‌های تازه روی دیسک خود سرور می‌روند (یا اگر بخواهید رد می‌شوند)",
+   "بعد از به‌روزرسانی هیچ چیز خودش جابه‌جا نمی‌شود"
+  ]
+ },
  "5.7.0": {
   "en": [
    "Rights in plain words: “Rights” beside every account says what somebody may do and why; everybody finds their own under Account",

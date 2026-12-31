@@ -291,7 +291,7 @@ Two pages answer who was there and when. **People** > **Who was here**: every si
 | Maintenance | What it is for |
 |---|---|
 | Updates | New versions are found and downloaded by themselves. You are told, and can install at once; otherwise it happens at midnight when nobody is in a meeting. Each of the three steps can be changed |
-| Storage | What uses the disk, kind by kind: size, number, growth and how long it stays. Pictures, documents, voice messages and films can have a limit in days or GB; what it would delete stands there before you save, and it acts at night. When the disk will be full, a second disk, backups, how long things are kept; **Save and bring in**: settings, people, groups, words, planned meetings and logs in one locked file |
+| Storage | What uses the disk, kind by kind: size, number, growth and how long it stays. Pictures, documents, voice messages and films can have a limit in days or GB; what it would delete stands there before you save, and it acts at night. **Places** puts recordings, their films, files of the chats, backups and models each on the disk you choose and moves what is there by itself, while everything can be used; a pause and a way back are beside it. When the disk will be full, a second disk, backups, how long things are kept; **Save and bring in**: settings, people, groups, words, planned meetings and logs in one locked file |
 | Notifications | Email rules, mail server, password reset by email; invitations: notices, emails, reminders, how early the room opens |
 | Quick setup | Hardware found, what was set for it, what you can add; a few questions set up everything |
 | Connection guides | Network setup for each situation, with your server's values |
@@ -320,4 +320,4 @@ Each setting shows a suggestion and the risk of another choice.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 5.7.0
+FUBS Meet 5.8.0

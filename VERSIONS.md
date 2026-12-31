@@ -2,7 +2,14 @@
 
 What each version brought, the newest first. The newest version is the one offered for download; every server updates to it from any earlier one.
 
-## 5.7.0 · 2026-12-31 · newest
+## 5.8.0 · 2026-12-31 · newest
+
+- Recordings, films, files, backups and models can each lie on the disk of your choice: Maintenance > Storage > Places. The program moves them by itself, compares every file, and goes on after a restart or a power cut
+- Before a move you see whether there is room, how fast the disk is and how long it will take; pause and way back at any time, and meetings come first
+- A disk that is missing: the page shows what lies on it, and new recordings go to the server’s own disk (or are refused, as you choose)
+- Nothing moves by itself after the update
+
+## 5.7.0 · 2026-12-31
 
 - Rights in plain words: “Rights” beside every account says what somebody may do and why; everybody finds their own under Account
 - Give a role or a single right for a time, for one group or for one meeting; it ends by itself, and one press takes it back at once
@@ -383,4 +390,4 @@ What each version brought, the newest first. The newest version is the one offer
 
 
 ---
-FUBS Meet 5.7.0
+FUBS Meet 5.8.0

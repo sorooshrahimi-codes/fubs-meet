@@ -260,11 +260,11 @@ python3 -m zipfile -e main.zip . && cd fubs-meet-main/release
 ```
 
 ```bash
-cat fubs-meet-5.7.0-amd64.tar.gz.part[0-9]* > fubs-meet-5.7.0-amd64.tar.gz
+cat fubs-meet-5.8.0-amd64.tar.gz.part[0-9]* > fubs-meet-5.8.0-amd64.tar.gz
 ```
 
 ```bash
-sudo bash install.sh --image fubs-meet-5.7.0-amd64.tar.gz
+sudo bash install.sh --image fubs-meet-5.8.0-amd64.tar.gz
 ```
 
 Nobody can change the file on the way: the server checks the signature of the maker and every part before it uses anything.
@@ -287,6 +287,19 @@ Send the server's ID to your vendor and import the license file you receive, als
 | `sudo fubs-meet recordings /mnt/disk2` | Write new recordings to another disk; `default` goes back. The server restarts |
 | `sudo fubs-meet disks`, `prepare-disk <name>` | Show the disks; format an empty one for recordings ([details](#a-second-disk-for-recordings)) |
 | `sudo fubs-meet grow-disk` | Let the server use the free rest of its own disk |
+
+### Contents on the disk of your choice
+
+**Maintenance → Storage → Places** shows where recordings, their films, files of the chats, backups and models lie. After an update nothing moves; it begins with your choice.
+
+1. Press **Move…** beside a kind and choose the disk. The page first says whether there is enough room with a reserve, whether the disk can be written to, how fast it is and how long it will take.
+2. Press **Move everything there**. The rest goes by itself, slowly during meetings, or not at all then if you want that. Meanwhile everything can be opened, recorded and deleted. **Pause** and **Back** are beside it.
+
+- **Nothing is lost.** Each file is copied, read back from the new disk and compared before the old one goes. After a restart, a power cut, a full disk or a disk that is missing for a while, it goes on where it was.
+- **When a disk is missing**, the page shows what lies on it; it comes back with the disk. New contents go to the disk of the server meanwhile, or are refused if you choose that. Backups are always made.
+- **Restoring a backup that lies on the second disk:** give its whole path, `sudo fubs-meet restore <folder on the second disk>/backups/<file>`.
+- **A full copy** (`sudo fubs-meet snapshot`) holds what lies on the disk of the server. Files of the chats on another disk are not in it.
+- **Before the second disk is exchanged or taken out**, bring back what is not a recording; the panel asks for it.
 | `sudo fubs-meet backup`, `backups`, `restore` | Back up the database, list backups, restore one |
 | `sudo fubs-meet snapshot`, `restore-all` | Full copy with settings and certificates, restore it |
 | `sudo fubs-meet update`, `rollback` | Install the newest version, go back to the previous one |
@@ -299,7 +312,7 @@ Send the server's ID to your vendor and import the license file you receive, als
 
 - **Only empty disks are offered.** The disk of the system, and disks with partitions, files or other data, are shown with the reason but cannot be chosen. A disk that was used before counts as not empty.
 - **Older recordings** on the server's own disk stay there and open as before. Recordings on a second disk can be opened only while that disk is in use.
-- **If the disk is missing** after a restart, the server runs without it and starts no recording until it is back.
+- **If the disk is missing** after a restart, the server runs without it; new recordings go to the disk of the server until it is back, or are refused if you choose that under **Places**.
 - **Without the panel** (for example without systemd): `sudo fubs-meet disks`, then `sudo fubs-meet prepare-disk <name>`.
 - **A disk that already has files:** `sudo fubs-meet recordings <folder>`. Nothing is formatted.
 - **The server's own disk was enlarged**, or the installation of Linux took only a part of it: the same page shows how much is not used, and **Use all of it** adds it. The server keeps running and nothing is deleted. Make a snapshot of a virtual machine first; without the panel: `sudo fubs-meet grow-disk`.
@@ -331,4 +344,4 @@ Send the server's ID to your vendor and import the license file you receive, als
 - [ ] Test meeting held
 
 ---
-FUBS Meet 5.7.0
+FUBS Meet 5.8.0

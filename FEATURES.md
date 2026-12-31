@@ -115,7 +115,7 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 | **Video formats** | Chooses the most economical format every device in the meeting can play; can be fixed by hand |
 | **Troubleshooter** | Finds out where your server stands (own address, hosting, router, WAF, office only), shows the most important problem first with its cause, and opens the setting to correct. Looks at one person's trouble step by step, and follows recordings, captions and films too |
 | **Self-repair** | Restarts a service that hangs, follows a changed internet address, retries a late certificate; warns before the disk, certificate or processor becomes a problem. Every part can be switched off |
-| **Storage** | What uses the disk kind by kind, its growth and how long it stays, when the disk will be full, cleanup and retention; an empty second disk is prepared for recordings from the panel |
+| **Storage** | What uses the disk kind by kind, its growth and how long it stays, when the disk will be full, cleanup and retention; an empty second disk is prepared for recordings from the panel; recordings, films, files, backups and models each lie on the disk of your choice, and the program moves them by itself, compares every file and loses nothing when the power fails |
 | **Notifications** | Email for the events you choose, at once or as a summary |
 | **History of people and meetings** | Who signed in and who was in which meeting, from when to when, from which address and with which device; when people were there or busy; search, days, export. Behind a WAF or proxy with the visitor's own address, the WAF's in brackets |
 | **People behind strict networks** | Relays for closed ports; and where only web pages get through, the programs for Android and Windows carry sound and picture over the same address |
@@ -150,4 +150,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 5.7.0
+FUBS Meet 5.8.0
