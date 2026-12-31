@@ -63,9 +63,12 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 - **Writing in pictures, scans and documents becomes text** on your own server (Persian, English, French), and the search of the chats leads to the place
 - **Voice messages become text** with one press, long ones with their main points, written by your own server
 - **"@" and a name calls somebody** and makes the message a task for them, with a day; **My tasks** is one list of what was asked, by whom, where and until when
+- **"@" also without a task:** calls the attention of a person or of everyone in the group, also in a muted chat unless they do not want it; only people of the same chat, with a limit for calling everyone
+- **Topics in a group:** threads with a name in one line above the messages, open or done
 - **Guests in a group without an account**, by a link that ends by itself: they see only from the message they were called to; off at first, every visit written down
 - Calls straight from the chat; notices on every device
 - Forward one or many messages, with their files, to people and groups at once
+- **Work groups:** one page for a project or department that gathers its chats, meetings, recordings and files. Everything goes on living where it is and works without a group; leader, member and reader; nobody opens more than they may give, and it ends the moment the person or the thing leaves the group; the search can look in one group alone
 - **Profiles:** picture, display name and the fields your organization needs, each with who sees it, who changes it and whether it is required
 - Everything stays on your server; the owner sets limits and how long messages are kept
 
@@ -75,7 +78,7 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 |---|---|
 | **People** | Owner, admin and user roles; disable an account without deleting it; password reset by email |
 | **Speaking in turns** | One microphone for the meeting: people stand in a line and the turn goes on by itself, or a host gives it; set for all meetings, for one, or during a meeting |
-| **Groups and rights** | Decide for everybody or for a group who may call, write, send files, share, make meetings and see all accounts; meetings only for chosen groups |
+| **Groups and rights** | Decide for everybody or for a group who may call, write, send files, share, make meetings, make work groups and see all accounts; meetings only for chosen groups |
 | **Roles** | Make roles of your own, choose what each may do in the panel, and set how much may be passed on; nobody can give more than they have |
 | **Rights for a time or a place** | Give a role or a single right until a day, for one group or for one meeting; it ends by itself, and one press takes it back at once |
 | **Why may somebody do that?** | A page for each person says what they may do and by what: role, group, or given by whom and until when |
@@ -150,4 +153,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 5.8.0
+FUBS Meet 6.0.0

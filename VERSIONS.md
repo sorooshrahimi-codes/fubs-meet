@@ -2,7 +2,16 @@
 
 What each version brought, the newest first. The newest version is the one offered for download; every server updates to it from any earlier one.
 
-## 5.8.0 · 2026-12-31 · newest
+## 6.0.0 · 2026-12-31 · newest
+
+- Work groups: one page for a project or department that gathers its chats, meetings, recordings and files. Everything stays where it is and works without a group too
+- Leader, member, reader: nobody opens more to a group than they may give, and it ends the moment the person or the thing leaves the group
+- @ without a task, and @everyone: also reaches people in a muted chat, unless they do not want it
+- Topics in chat groups: threads with a name, open or done
+- Search in one work group alone
+- Repaired: whoever was added to a chat group from now on could get at older messages of it in a roundabout way
+
+## 5.8.0 · 2026-12-31
 
 - Recordings, films, files, backups and models can each lie on the disk of your choice: Maintenance > Storage > Places. The program moves them by itself, compares every file, and goes on after a restart or a power cut
 - Before a move you see whether there is room, how fast the disk is and how long it will take; pause and way back at any time, and meetings come first
@@ -390,4 +399,4 @@ What each version brought, the newest first. The newest version is the one offer
 
 
 ---
-FUBS Meet 5.8.0
+FUBS Meet 6.0.0

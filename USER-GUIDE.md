@@ -3,6 +3,7 @@
 - [Start](#start)
 - [Calls](#calls)
 - [Chats](#chats)
+- [Work groups](#work-groups)
 - [Join a meeting](#join-a-meeting)
 - [Host a meeting](#host-a-meeting)
 - [Manage people](#manage-people)
@@ -74,6 +75,9 @@ Open **Chats**. Press a colleague to write to them, or make a group.
 - **Call** from the chat with the voice or video button. Missed calls stand in the chat too.
 - **Groups:** give a name, a picture and choose the people. Whoever made the group can add and remove people.
 - **Call somebody with @:** write `@` and choose the name. The person gets a notice, and the message becomes a **task** for them. A day in the sentence, like "until Thursday", becomes its day; the button above the field sets another one. In a group its administrators may do this; under the name of the group they can allow it to all members. A colleague who is not in the group joins it and sees it from this message on.
+- **Only call attention, without a task:** choose the name and press **Without a task** above the field. Members who may give no tasks write to others this way by themselves. In the list of chats an **@** shows that you were called. It also reaches people who muted the chat; whoever does not want that opens the three dots of the muted chat and presses **Not even when I am called with @**. Only people of the same chat are offered.
+- **Everyone at once:** `@everyone` reaches all members of a group. At first its administrators may write it, at most five times an hour in one chat; the owner decides under **Settings** > **Chat and apps** > **Chat & files**.
+- **Topics in a group:** open the three dots of the group and press **New topic**. The topics stand in one line above the messages. Press one to see it alone; what you write then goes into it, and **All** shows everything again. **Into a topic** in the menu of a message moves it there. When the subject is finished, open the topic, press the three dots and **The topic is done**; it can be opened again.
 - **Tasks:** the entry **Tasks** in the menu lists what others asked of you, what you asked of them, and what is done. Press a task to go to its message. You can also note something for yourself there.
 - **On the day a task is due** you get one notice in the morning.
 - **Listen to texts:** when the owner has added the voice, open the menu of a Persian message and press **Listen**. The same button stands beside the text of a file, a summary, minutes and the text of a recording. A line at the top shows how far it is; there you pause, change the speed or stop. English and French texts are not read yet. Owners add the voice under **Settings** > **Chat and apps** > **Reading aloud**: one press on **Download to the server**. The same page has the speed of the voice and a list for names that are read wrongly, for example `Razavi = razavi`; a phrase of several words counts before the single word. **When a word is read wrongly**, press the pencil in the line at the top while the text is read, choose the word and, if you like, write how it is said. Only this word reaches the owner, who finds it on the same page and takes it into the list with **Accept**. Names are also said as the accounts spell them in Latin letters. Under **The voice** owners can **clean the sound** (light or strong) and switch on a **natural flow** with breaths in long sentences and the melody of a question; both are on (strong cleaning) at first, and **Try it** plays the choices before they are saved. Without internet, copy the three files of the voice into the folder `models/voice-fa` of the data folder; the server checks them at its next start.
@@ -98,6 +102,24 @@ Open **Chats**. Press a colleague to write to them, or make a group.
 - New messages show a notice on all your devices, on phones also when the app is closed.
 
 What is possible, how large files may be and how long messages stay is decided by the owner.
+
+## Work groups
+
+A work group is one page for a subject: a project, a department, an event. It gathers the chats, meetings, recordings and files that belong to it. It owns nothing: everything goes on living where it is, can be in several groups, and works without any group too. The entry **Work groups** appears in the menu as soon as you are in one, or may make one.
+
+- **Make a group:** press **New work group**, give a name, what it is for and a color, then add the people. Who may make groups is a right, given under **People** > **Groups and rights**; administrators have it.
+- **Three parts:** a **leader** chooses the members and looks after the page, a **member** adds things and writes, a **reader** only opens and reads. A group can have several leaders.
+- **New in the group:** **New chat**, **New meeting** and **Send a file** make an ordinary chat, meeting or file that stands in the group as well. Files sent in the chats of the group stand under **Files** by themselves.
+- **Add what exists:** **Add a chat**, **Add a meeting**, **Add a recording** or **Add a file**. Or start from the thing itself: its menu has **Work groups**.
+- **Open it to all members:** with this switch the whole group may use what you add. You can give only what you may give anyway: a chat if you are its administrator, a meeting if you look after it, a file if it is from a group chat or you sent it, a recording if you are an owner. Without the switch it is shown only to members who have it already; the others do not learn its name. For a chat you also choose whether what was written before is shown.
+- **It ends by itself:** when the thing or the person is taken out of the group, or when the person who opened it may no longer do so. A leader then sees **No longer open to the group**, and whoever may opens it again.
+- **Always private:** a chat between two people cannot be put into a group. Opening a recording to a group is written down like every other access. Its leaders choose who is in the group, and so who sees the recording.
+- **Calendars stay as they are:** a meeting that was added stands in the group and in nobody's calendar; whoever is invited has it there as before. A meeting with a password still asks for it.
+- **Find something in a group:** open the search at the top and press the name of the group below the box.
+- **Close a group:** under the three dots at the top. Nothing is deleted. What the group opened ends; chats that were made in the group stay with their people. A leader can open the group again, or delete it.
+- **Groups that exist under People** can get such a page too: an administrator who may look after groups finds them under **Other groups you look after**. Members and rights stay the same. If a group brings rights, its members are still chosen under **People** > **Groups and rights**.
+
+The owner can switch work groups off under **Settings** > **Chat and apps** > **Chat & files**. Nothing is deleted by that either.
 
 ## Join a meeting
 
@@ -195,7 +217,7 @@ The button beside the calendar, or **Account → Calendars**, opens **Set up cal
 | Admin | The same, plus create meetings and user accounts |
 | Owner | Everything: admins, roles, deleting accounts, the system |
 
-- **Groups and rights:** the owner makes groups under **People** > **Groups and rights** and sets for everybody or for a group who may call, write, send files, make groups, share the screen, make meetings and see all accounts. Admins choose the members among ordinary users.
+- **Groups and rights:** the owner makes groups under **People** > **Groups and rights** and sets for everybody or for a group who may call, write, send files, make groups, share the screen, make meetings, make work groups and see all accounts. Admins choose the members among ordinary users.
 - **Roles:** under **People** > **Roles** the owner makes roles, for example a help desk that only resets passwords, and gives them in the list of accounts. For each right the owner also sets whether it may be passed on. Nobody can give more than they have, and **Limit** beside an administrator sets a lower limit for that one person. The role Admin is there from the beginning and can be changed too.
 - **Why may somebody do that?** **Rights** beside an account shows what the person may do and by what: the role, a group, everybody, or given by whom and until when. Everybody finds the same for themselves under **Account** > **Profile** with **What I may do, and why**.
 - **More than the role, or only for a time:** on the same page **Give something more** gives a role or a single right: everywhere, for one group or for one meeting, without an end or until the end of a day. It ends by itself, and **Take back** ends it at once, also where the person is signed in. What ends cannot be passed on. The owner can switch all of this off under **People** > **Roles**.
@@ -284,7 +306,7 @@ Two pages answer who was there and when. **People** > **Who was here**: every si
 | Studio picture | **Settings** > **Picture and sound** > **Server help**. On at first: for every meeting, and administrators have nothing to choose. When the owner switches it off, each meeting gets its own switch (when planning it, and among the rules in the meeting), which is on until somebody turns it off. For no studio picture anywhere choose **Every device itself** on the same page |
 | Recording | Recording, film and where it is kept, how long recordings stay, work in progress |
 | Captions and text | Live captions, text and summary of recordings, knowledge base, models, online service |
-| Chat and apps | Chats, files and their limits, text of voice messages, pictures and files; installing the apps; settings of the phone app |
+| Chat and apps | Chats, files and their limits, work groups, text of voice messages, pictures and files; installing the apps; settings of the phone app |
 | Questions for Fubsy | **Settings** > **Chat and apps** > **Questions for Fubsy**: what Fubsy had no answer to, with how often it was asked and without who asked. Press **Answer**, write one or choose a page, and everybody gets it from then on. Under **Settings** there: whether questions are collected, and after how many days they are deleted |
 | Appearance | Name, logo and icon of your organization, on the picture in meetings, at the top of the sign-in page and in the tab of the browser: size, height, the web address that a press opens, and where they are shown. **Captions and titles** sets place, size, color, font and background of the captions and of your name and logo, and can make the plain background of a logo transparent. Also: whether administrators may change them; colors; languages; the standard layout and its lock |
 
@@ -320,4 +342,4 @@ Each setting shows a suggestion and the risk of another choice.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 5.8.0
+FUBS Meet 6.0.0
