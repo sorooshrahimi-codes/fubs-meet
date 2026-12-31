@@ -1,4 +1,27 @@
 {
+ "5.7.0": {
+  "en": [
+   "Rights in plain words: “Rights” beside every account says what somebody may do and why; everybody finds their own under Account",
+   "Give a role or a single right for a time, for one group or for one meeting; it ends by itself, and one press takes it back at once",
+   "Groups can have leaders who choose the members and look after the group’s meetings, without the panel",
+   "Every change of rights stands in the audit log, nobody passes on more than they have, and an owner always remains",
+   "After the update everybody may do exactly what they could before"
+  ],
+  "fr": [
+   "Des droits en mots simples : « Droits » à côté de chaque compte dit ce que la personne peut faire et pourquoi ; chacun trouve les siens sous Compte",
+   "Donnez un rôle ou un seul droit pour un temps, pour un groupe ou pour une réunion ; il prend fin de lui-même, et un appui le reprend aussitôt",
+   "Les groupes peuvent avoir des responsables qui choisissent les membres et s’occupent des réunions du groupe, sans le panneau",
+   "Chaque changement de droits figure dans le journal d’audit, personne ne transmet plus qu’il n’a, et il reste toujours un propriétaire",
+   "Après la mise à jour, chacun peut faire exactement ce qu’il pouvait avant"
+  ],
+  "fa": [
+   "دسترسی‌ها با زبان ساده: «دسترسی‌ها» کنار هر حساب می‌گوید آن شخص چه کاری می‌تواند بکند و چرا؛ هر کس دسترسی‌های خودش را در بخش حساب می‌بیند",
+   "یک نقش یا فقط یک دسترسی را برای مدتی، برای یک گروه یا یک جلسه بدهید؛ خودش تمام می‌شود و با یک لمس همان لحظه پس گرفته می‌شود",
+   "گروه‌ها می‌توانند سرپرست داشته باشند: اعضا را انتخاب می‌کند و به جلسه‌های گروه رسیدگی می‌کند، بدون نیاز به پنل",
+   "هر تغییر دسترسی ثبت می‌شود، هیچ‌کس بیشتر از آنچه دارد نمی‌تواند بدهد و همیشه یک مالک می‌ماند",
+   "بعد از به‌روزرسانی هر کس دقیقاً همان کارهایی را می‌تواند بکند که قبلاً می‌توانست"
+  ]
+ },
  "5.6.0": {
   "en": [
    "Shield, the last line of defence: it notices who guesses passwords, meetings and codes, looks for weak places or floods the server. At first it only watches and shows what it would have done; you decide when it stops attackers",

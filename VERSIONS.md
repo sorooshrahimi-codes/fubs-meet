@@ -2,7 +2,15 @@
 
 What each version brought, the newest first. The newest version is the one offered for download; every server updates to it from any earlier one.
 
-## 5.6.0 · 2026-12-31 · newest
+## 5.7.0 · 2026-12-31 · newest
+
+- Rights in plain words: “Rights” beside every account says what somebody may do and why; everybody finds their own under Account
+- Give a role or a single right for a time, for one group or for one meeting; it ends by itself, and one press takes it back at once
+- Groups can have leaders who choose the members and look after the group’s meetings, without the panel
+- Every change of rights stands in the audit log, nobody passes on more than they have, and an owner always remains
+- After the update everybody may do exactly what they could before
+
+## 5.6.0 · 2026-12-31
 
 - Shield, the last line of defence: it notices who guesses passwords, meetings and codes, looks for weak places or floods the server. At first it only watches and shows what it would have done; you decide when it stops attackers
 - Close or allow addresses yourself, with a note and an end; use lists of known attackers; hand the closed addresses to your firewall
@@ -375,4 +383,4 @@ What each version brought, the newest first. The newest version is the one offer
 
 
 ---
-FUBS Meet 5.6.0
+FUBS Meet 5.7.0

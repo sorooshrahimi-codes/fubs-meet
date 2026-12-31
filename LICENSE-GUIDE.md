@@ -75,4 +75,4 @@ The menu of administrators and the sign-in page show who the license was made fo
 **"The server's clock was set back."** Correct the server's date and time.
 
 ---
-FUBS Meet 5.6.0
+FUBS Meet 5.7.0

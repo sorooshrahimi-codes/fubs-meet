@@ -191,11 +191,17 @@ The button beside the calendar, or **Account → Calendars**, opens **Set up cal
 | Role | Can do |
 |---|---|
 | User | Call and join meetings |
+| Leader of a group | The same, plus choose the members of that group and look after its meetings |
 | Admin | The same, plus create meetings and user accounts |
 | Owner | Everything: admins, roles, deleting accounts, the system |
 
 - **Groups and rights:** the owner makes groups under **People** > **Groups and rights** and sets for everybody or for a group who may call, write, send files, make groups, share the screen, make meetings and see all accounts. Admins choose the members among ordinary users.
 - **Roles:** under **People** > **Roles** the owner makes roles, for example a help desk that only resets passwords, and gives them in the list of accounts. For each right the owner also sets whether it may be passed on. Nobody can give more than they have, and **Limit** beside an administrator sets a lower limit for that one person. The role Admin is there from the beginning and can be changed too.
+- **Why may somebody do that?** **Rights** beside an account shows what the person may do and by what: the role, a group, everybody, or given by whom and until when. Everybody finds the same for themselves under **Account** > **Profile** with **What I may do, and why**.
+- **More than the role, or only for a time:** on the same page **Give something more** gives a role or a single right: everywhere, for one group or for one meeting, without an end or until the end of a day. It ends by itself, and **Take back** ends it at once, also where the person is signed in. What ends cannot be passed on. The owner can switch all of this off under **People** > **Roles**.
+- **Leaders of a group:** under **Groups and rights** press **Leaders and more** beside the group and make somebody a leader. A leader has no panel, finds only the own group under **People**, chooses its members and looks after the meetings that are only for this group.
+- **An owner always remains:** the last one can be neither removed nor disabled nor given another role.
+- **Written down:** every giving and taking of rights stands under **Events** > **Who changed what**.
 - **Create an account:** under **People** > **Accounts**, with **Add account**. A user name has 3 to 32 English letters or digits.
 - **Profiles:** under **People** > **Profiles** decide which fields the profiles have, for example staff number, national ID, mobile or address, and add your own. For each field choose who sees it, who changes it and whether it must be filled in; beside it you see at once how it looks. **Profile** beside an account opens the profile of that person. Administrators need the right **Profiles** for this. The same page sets whether pictures are shown in meetings while a camera is off, and whether guests see them.
 - **Disable:** the person is signed out everywhere and nothing is deleted.
@@ -314,4 +320,4 @@ Each setting shows a suggestion and the risk of another choice.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 5.6.0
+FUBS Meet 5.7.0

@@ -77,6 +77,9 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 | **Speaking in turns** | One microphone for the meeting: people stand in a line and the turn goes on by itself, or a host gives it; set for all meetings, for one, or during a meeting |
 | **Groups and rights** | Decide for everybody or for a group who may call, write, send files, share, make meetings and see all accounts; meetings only for chosen groups |
 | **Roles** | Make roles of your own, choose what each may do in the panel, and set how much may be passed on; nobody can give more than they have |
+| **Rights for a time or a place** | Give a role or a single right until a day, for one group or for one meeting; it ends by itself, and one press takes it back at once |
+| **Why may somebody do that?** | A page for each person says what they may do and by what: role, group, or given by whom and until when |
+| **Leaders of groups** | Somebody chooses the members of one group and looks after its meetings, without the panel |
 | **Accounts of the organization** | Sign in with Active Directory or another LDAP directory, also without internet, or through the organization's own sign-in page (OpenID Connect); who leaves is signed out |
 | **One place for each account** | One phone and one computer at the same time, one place only, or no limit; owners see where an account is signed in and sign it out |
 | **Updates from a file** | A server without internet gets a new version from one file, chosen in the panel; its signature is checked |
@@ -147,4 +150,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 5.6.0
+FUBS Meet 5.7.0
