@@ -62,13 +62,16 @@ FUBS Meet is a complete meeting and calling service for one organization, on a s
 - **Every option on the phone too:** the menu of a message opens with the three dots beside it or by holding it
 - **Writing in pictures, scans and documents becomes text** on your own server (Persian, English, French), and the search of the chats leads to the place
 - **Voice messages become text** with one press, long ones with their main points, written by your own server
-- **"@" and a name calls somebody** and makes the message a task for them, with a day; **My tasks** is one list of what was asked, by whom, where and until when
+- **"@" and a name calls somebody** and makes the message a task for them, with a day; **Asked by me** shows what became of it
 - **"@" also without a task:** calls the attention of a person or of everyone in the group, also in a muted chat unless they do not want it; only people of the same chat, with a limit for calling everyone
 - **Topics in a group:** threads with a name in one line above the messages, open or done
 - **Guests in a group without an account**, by a link that ends by itself: they see only from the message they were called to; off at first, every visit written down
 - Calls straight from the chat; notices on every device
 - Forward one or many messages, with their files, to people and groups at once
 - **Work groups:** one page for a project or department that gathers its chats, meetings, recordings and files. Everything goes on living where it is and works without a group; leader, member and reader; nobody opens more than they may give, and it ends the moment the person or the thing leaves the group; the search can look in one group alone
+- **For me:** one list of everything that waits for a person: tasks, mentions, missed calls, invitations, minutes to confirm, things newly opened to them; sorted by what is due, with one press to do it right there, and "later"
+- **Give a task from anywhere:** from a message, a file, a decision of the minutes, the second of a recording, a meeting or a work group; take over, pass on, give back, done, and who gave it is told
+- **Links between things:** tasks, messages, files, meetings, minutes, recordings and work groups; both ends show the link, a press goes to the very place, and only people who may open both ends learn of it
 - **Profiles:** picture, display name and the fields your organization needs, each with who sees it, who changes it and whether it is required
 - Everything stays on your server; the owner sets limits and how long messages are kept
 
@@ -153,4 +156,4 @@ One server with a public IP, a server behind a router, a WAF, several firewalls 
 30 days free with every feature. Then a license for a period or without an end, with the limits you need: [License guide](LICENSE-GUIDE.md).
 
 ---
-FUBS Meet 6.0.0
+FUBS Meet 6.1.0

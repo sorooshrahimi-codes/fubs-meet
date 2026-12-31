@@ -2,7 +2,14 @@
 
 What each version brought, the newest first. The newest version is the one offered for download; every server updates to it from any earlier one.
 
-## 6.0.0 · 2026-12-31 · newest
+## 6.1.0 · 2026-12-31 · newest
+
+- For me: one list of everything that waits for you: tasks, mentions, missed calls, invitations, minutes to confirm and what was newly opened to you. Do it right there, or put it off until later.
+- Give a task from a message, a file, a meeting, a decision of the minutes or a recording. Take over, pass on, give back; who gave it is told.
+- Work groups have a tab for their tasks.
+- Link what belongs together: tasks, messages, files, meetings, minutes, recordings and work groups. Only people who may open both ends see the link.
+
+## 6.0.0 · 2026-12-31
 
 - Work groups: one page for a project or department that gathers its chats, meetings, recordings and files. Everything stays where it is and works without a group too
 - Leader, member, reader: nobody opens more to a group than they may give, and it ends the moment the person or the thing leaves the group
@@ -399,4 +406,4 @@ What each version brought, the newest first. The newest version is the one offer
 
 
 ---
-FUBS Meet 6.0.0
+FUBS Meet 6.1.0

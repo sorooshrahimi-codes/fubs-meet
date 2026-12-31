@@ -3,6 +3,7 @@
 - [Start](#start)
 - [Calls](#calls)
 - [Chats](#chats)
+- [For me, tasks and links](#for-me-tasks-and-links)
 - [Work groups](#work-groups)
 - [Join a meeting](#join-a-meeting)
 - [Host a meeting](#host-a-meeting)
@@ -78,7 +79,7 @@ Open **Chats**. Press a colleague to write to them, or make a group.
 - **Only call attention, without a task:** choose the name and press **Without a task** above the field. Members who may give no tasks write to others this way by themselves. In the list of chats an **@** shows that you were called. It also reaches people who muted the chat; whoever does not want that opens the three dots of the muted chat and presses **Not even when I am called with @**. Only people of the same chat are offered.
 - **Everyone at once:** `@everyone` reaches all members of a group. At first its administrators may write it, at most five times an hour in one chat; the owner decides under **Settings** > **Chat and apps** > **Chat & files**.
 - **Topics in a group:** open the three dots of the group and press **New topic**. The topics stand in one line above the messages. Press one to see it alone; what you write then goes into it, and **All** shows everything again. **Into a topic** in the menu of a message moves it there. When the subject is finished, open the topic, press the three dots and **The topic is done**; it can be opened again.
-- **Tasks:** the entry **Tasks** in the menu lists what others asked of you, what you asked of them, and what is done. Press a task to go to its message. You can also note something for yourself there.
+- **What others ask of you** stands under **For me** in the menu, see [For me, tasks and links](#for-me-tasks-and-links).
 - **On the day a task is due** you get one notice in the morning.
 - **Listen to texts:** when the owner has added the voice, open the menu of a Persian message and press **Listen**. The same button stands beside the text of a file, a summary, minutes and the text of a recording. A line at the top shows how far it is; there you pause, change the speed or stop. English and French texts are not read yet. Owners add the voice under **Settings** > **Chat and apps** > **Reading aloud**: one press on **Download to the server**. The same page has the speed of the voice and a list for names that are read wrongly, for example `Razavi = razavi`; a phrase of several words counts before the single word. **When a word is read wrongly**, press the pencil in the line at the top while the text is read, choose the word and, if you like, write how it is said. Only this word reaches the owner, who finds it on the same page and takes it into the list with **Accept**. Names are also said as the accounts spell them in Latin letters. Under **The voice** owners can **clean the sound** (light or strong) and switch on a **natural flow** with breaths in long sentences and the melody of a question; both are on (strong cleaning) at first, and **Try it** plays the choices before they are saved. Without internet, copy the three files of the voice into the folder `models/voice-fa` of the data folder; the server checks them at its next start.
 - **Summary and Listen on the message itself:** under a long message, a document, a scan and a picture with writing stand **Summary** and **Listen**; you do not have to open the file. Both are in the menu of the message too, on a phone behind the three dots. The summary is written by the language model on your server, takes some seconds up to a few minutes and is then there for the whole chat; without a model there is no button. It can misunderstand: check what matters. A very long text is read aloud part after part while you work elsewhere in the program. Guides and **What is new** can be listened to as well.
@@ -103,6 +104,18 @@ Open **Chats**. Press a colleague to write to them, or make a group.
 
 What is possible, how large files may be and how long messages stay is decided by the owner.
 
+## For me, tasks and links
+
+**For me** in the menu is one list of what waits for you: tasks, places where you were mentioned and have not read yet, missed calls, invitations without an answer, minutes to confirm, and what was newly opened to you. What is overdue stands first, then today, then what comes. The number beside it says how many lines there are. Messages, calls and meetings also stay in their own places.
+
+- **Do it right there:** tick a task, call back, press **I will come** or **I agree**. **Seen** takes a line away. A press on the line opens the thing itself.
+- **Later:** the three dots of a line, then **Later**: in an hour, tomorrow morning, in a week or on a day you choose. Until then it stands under **put off** at the end of the list.
+- **Give a task:** open the menu of a message or file, or the page of a meeting or recording, and press **Give as a task** or **Tasks and links**. In minutes the button stands beside each decision. Write what is to be done, choose who does it, and a day if you like; a day in the text counts by itself. The task leads back to where it came from: the message, the point of the minutes, the second of the recording. Who may not open that sees only your words.
+- **When you have a task:** **Give back** returns it with a few words, **Give to somebody else** passes it on. Who gave it is told, also when it is done. Under **Asked by me** you see what you gave to others, under **Done** what is finished.
+- **Links:** **Tasks and links** shows what belongs together. Press **Link with…** and look for a task, message, file, meeting, minutes, recording or work group. Both ends show the link, a message by a small sign with the number. A link is seen only by people who may open both ends; nobody else learns of it. When one of the things is deleted, the link goes too.
+
+The owner decides under **Settings** > **Chat and apps** > **Chat & files** who may give tasks to others, and can switch the links, the tasks of work groups, the notices and the list **For me** off.
+
 ## Work groups
 
 A work group is one page for a subject: a project, a department, an event. It gathers the chats, meetings, recordings and files that belong to it. It owns nothing: everything goes on living where it is, can be in several groups, and works without any group too. The entry **Work groups** appears in the menu as soon as you are in one, or may make one.
@@ -115,6 +128,7 @@ A work group is one page for a subject: a project, a department, an event. It ga
 - **It ends by itself:** when the thing or the person is taken out of the group, or when the person who opened it may no longer do so. A leader then sees **No longer open to the group**, and whoever may opens it again.
 - **Always private:** a chat between two people cannot be put into a group. Opening a recording to a group is written down like every other access. Its leaders choose who is in the group, and so who sees the recording.
 - **Calendars stay as they are:** a meeting that was added stands in the group and in nobody's calendar; whoever is invited has it there as before. A meeting with a password still asks for it.
+- **Tasks of the group:** under **Tasks** its members see what is to be done. **New task** without a name is for whoever presses **Take over**. Members take over and pass on, leaders also change the day and take a task away, readers only read. Who leaves the group leaves its tasks there.
 - **Find something in a group:** open the search at the top and press the name of the group below the box.
 - **Close a group:** under the three dots at the top. Nothing is deleted. What the group opened ends; chats that were made in the group stay with their people. A leader can open the group again, or delete it.
 - **Groups that exist under People** can get such a page too: an administrator who may look after groups finds them under **Other groups you look after**. Members and rights stay the same. If a group brings rights, its members are still chosen under **People** > **Groups and rights**.
@@ -342,4 +356,4 @@ Each setting shows a suggestion and the risk of another choice.
 | "License needed" | The owner has to enter a license |
 
 ---
-FUBS Meet 6.0.0
+FUBS Meet 6.1.0

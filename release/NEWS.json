@@ -1,4 +1,24 @@
 {
+ "6.1.0": {
+  "en": [
+   "For me: one list of everything that waits for you: tasks, mentions, missed calls, invitations, minutes to confirm and what was newly opened to you. Do it right there, or put it off until later.",
+   "Give a task from a message, a file, a meeting, a decision of the minutes or a recording. Take over, pass on, give back; who gave it is told.",
+   "Work groups have a tab for their tasks.",
+   "Link what belongs together: tasks, messages, files, meetings, minutes, recordings and work groups. Only people who may open both ends see the link."
+  ],
+  "fa": [
+   "برای من: یک فهرست از هر چه منتظر شماست؛ کارها، پیام‌هایی که از شما نام برده‌اند، تماس‌های بی‌پاسخ، دعوت‌ها، صورت‌جلسه‌های منتظر تأیید و چیزهایی که تازه برایتان باز شده. همان‌جا انجامش دهید یا به بعد بیندازید.",
+   "از روی پیام، فایل، جلسه، تصمیم صورت‌جلسه یا ضبط کار بسپارید. می‌شود کار را برداشت، به دیگری سپرد یا پس داد؛ به کسی که آن را سپرده خبر می‌رسد.",
+   "گروه‌های کاری یک زبانه برای کارهایشان دارند.",
+   "چیزهای مربوط را به هم پیوند دهید: کار، پیام، فایل، جلسه، صورت‌جلسه، ضبط و گروه کاری. پیوند را فقط کسی می‌بیند که بتواند هر دو سر آن را باز کند."
+  ],
+  "fr": [
+   "Pour moi : une seule liste de tout ce qui vous attend : tâches, mentions, appels manqués, invitations, comptes rendus à confirmer et ce qui vient de vous être ouvert. Agissez sur place ou remettez à plus tard.",
+   "Donnez une tâche depuis un message, un fichier, une réunion, une décision du compte rendu ou un enregistrement. On peut la prendre, la transmettre ou la rendre ; la personne qui l’a donnée est prévenue.",
+   "Les groupes de travail ont un onglet pour leurs tâches.",
+   "Reliez ce qui va ensemble : tâches, messages, fichiers, réunions, comptes rendus, enregistrements et groupes de travail. Seules les personnes qui peuvent ouvrir les deux bouts voient le lien."
+  ]
+ },
  "6.0.0": {
   "en": [
    "Work groups: one page for a project or department that gathers its chats, meetings, recordings and files. Everything stays where it is and works without a group too",
